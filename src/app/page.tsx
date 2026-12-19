@@ -323,7 +323,10 @@ export default function Home() {
         const cleanedLogin = login.replace(/[^\d+]/g, "");
         const phone = cleanedLogin.startsWith("+") ? cleanedLogin : `+91${cleanedLogin}`;
         if (!otpSent) {
-          const { error } = await supabase.auth.signInWithOtp({ phone, options: { shouldCreateUser: false } });
+          const { error } = await supabase.auth.signInWithOtp({
+            phone,
+            options: { shouldCreateUser: process.env.NEXT_PUBLIC_ALLOW_QA_SIGNUPS === "true" },
+          });
           if (error) throw error;
           setOtpSent(true);
           setMessage("Enter the one-time code sent to your phone.");

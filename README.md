@@ -45,6 +45,8 @@ All eight accounts are created by the local seed. Demo credentials are documente
 
 These are disposable development credentials. `scripts/seed-demo.mjs` refuses non-local Supabase URLs and production mode.
 
+For isolated QA deployments, `NEXT_PUBLIC_ALLOW_QA_SIGNUPS=true` lets customers create accounts with configured Supabase test phone numbers. It defaults to false and must remain unset outside QA. Supabase test phone mappings skip SMS delivery only for the listed numbers.
+
 ## Install on mobile or desktop
 
 LastMinute is an installable Progressive Web App. Serve the production app over HTTPS (localhost is allowed for development), open it in a supported browser, and choose **Install app** in the top bar. Browsers with a native install prompt open it directly. On iPhone/iPad, use Safari's **Share → Add to Home Screen** flow. The install action is hidden once the browser reports that the app is installed.
