@@ -43,7 +43,7 @@ All eight accounts are created by the local seed. Demo credentials are documente
 | Admin 1 | `admin1@lastminute.local` | `LastMinuteDemo!2026` |
 | Admin 2 | `admin2@lastminute.local` | `LastMinuteDemo!2026` |
 
-These are disposable development credentials. `scripts/seed-demo.mjs` refuses non-local Supabase URLs and production mode.
+These are disposable development credentials. `scripts/seed-demo.mjs` refuses non-local Supabase URLs and production mode. For isolated QA deployments, `NEXT_PUBLIC_ALLOW_QA_SIGNUPS=true` lets customers create accounts with configured Supabase test phone numbers. It defaults to false and must remain unset outside QA. Supabase test phone mappings skip SMS delivery only for the listed numbers.
 
 ## Install on mobile or desktop
 
