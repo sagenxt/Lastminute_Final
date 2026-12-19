@@ -1,0 +1,3463 @@
+{
+  "brand_id": "maama",
+  "source_branch": "Uppal",
+  "currency": "INR",
+  "products": [
+    {
+      "product_id": 1,
+      "product_key": "maama-001",
+      "category": "Puffs",
+      "name": "Veg Puff",
+      "image_url": "/images/maama/001-veg-puff.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 1,
+          "image_name": "Veg Puff",
+          "filename": "001-veg-puff.webp",
+          "image_path": "images/maama/001-veg-puff.webp",
+          "image_url": "/images/maama/001-veg-puff.webp",
+          "sha256": "70eb44624867946f83077e59e717808a235dace4b447786a56f77b8156a475ed"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 1,
+          "product_key": "maama-001",
+          "variant_key": "maama-001-regular",
+          "variant": "Regular",
+          "price_inr": 25,
+          "price_paise": 2500
+        }
+      ]
+    },
+    {
+      "product_id": 2,
+      "product_key": "maama-002",
+      "category": "Puffs",
+      "name": "Paneer Puff",
+      "image_url": "/images/maama/002-paneer-puff.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 2,
+          "image_name": "Paneer Puff",
+          "filename": "002-paneer-puff.webp",
+          "image_path": "images/maama/002-paneer-puff.webp",
+          "image_url": "/images/maama/002-paneer-puff.webp",
+          "sha256": "582f41f2f145dec2b3e5f76ebbcad187ec4728381bc14ac8d864e1a8f3daee51"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 2,
+          "product_key": "maama-002",
+          "variant_key": "maama-002-regular",
+          "variant": "Regular",
+          "price_inr": 30,
+          "price_paise": 3000
+        }
+      ]
+    },
+    {
+      "product_id": 3,
+      "product_key": "maama-003",
+      "category": "Puffs",
+      "name": "Egg Puff",
+      "image_url": "/images/maama/003-egg-puff.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 3,
+          "image_name": "Egg Puff",
+          "filename": "003-egg-puff.webp",
+          "image_path": "images/maama/003-egg-puff.webp",
+          "image_url": "/images/maama/003-egg-puff.webp",
+          "sha256": "c76a363d7dffcb66c3c4674db560e3b546b0377e374c61dcf95aa475597d3877"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 3,
+          "product_key": "maama-003",
+          "variant_key": "maama-003-regular",
+          "variant": "Regular",
+          "price_inr": 25,
+          "price_paise": 2500
+        }
+      ]
+    },
+    {
+      "product_id": 4,
+      "product_key": "maama-004",
+      "category": "Puffs",
+      "name": "Chicken Puff",
+      "image_url": "/images/maama/004-chicken-puff.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 4,
+          "image_name": "Chicken Puff",
+          "filename": "004-chicken-puff.webp",
+          "image_path": "images/maama/004-chicken-puff.webp",
+          "image_url": "/images/maama/004-chicken-puff.webp",
+          "sha256": "8b8a5cfb0d7c3603121767edb02d09c645f4028323b8b48badbb2988a263129f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 4,
+          "product_key": "maama-004",
+          "variant_key": "maama-004-regular",
+          "variant": "Regular",
+          "price_inr": 30,
+          "price_paise": 3000
+        }
+      ]
+    },
+    {
+      "product_id": 5,
+      "product_key": "maama-005",
+      "category": "Rolls & Hot Dogs",
+      "name": "Veg Spring Roll",
+      "image_url": "/images/maama/005-veg-spring-roll.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 5,
+          "image_name": "Veg Spring Roll",
+          "filename": "005-veg-spring-roll.webp",
+          "image_path": "images/maama/005-veg-spring-roll.webp",
+          "image_url": "/images/maama/005-veg-spring-roll.webp",
+          "sha256": "4dfaf2fe0d5e9e1757cebf58470c4048156c9867227beb73290b1ac9686aa2d7"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 5,
+          "product_key": "maama-005",
+          "variant_key": "maama-005-regular",
+          "variant": "Regular",
+          "price_inr": 55,
+          "price_paise": 5500
+        }
+      ]
+    },
+    {
+      "product_id": 6,
+      "product_key": "maama-006",
+      "category": "Rolls & Hot Dogs",
+      "name": "Veg Hot Dog",
+      "image_url": "/images/maama/006-veg-hot-dog.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 6,
+          "image_name": "Veg Hot Dog",
+          "filename": "006-veg-hot-dog.webp",
+          "image_path": "images/maama/006-veg-hot-dog.webp",
+          "image_url": "/images/maama/006-veg-hot-dog.webp",
+          "sha256": "236e1b9a292591cc3b089ddea7bf68fa7027de388bdc03168229ccacab08e123"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 6,
+          "product_key": "maama-006",
+          "variant_key": "maama-006-regular",
+          "variant": "Regular",
+          "price_inr": 75,
+          "price_paise": 7500
+        }
+      ]
+    },
+    {
+      "product_id": 7,
+      "product_key": "maama-007",
+      "category": "Rolls & Hot Dogs",
+      "name": "Paneer Hot Dog",
+      "image_url": "/images/maama/007-paneer-hot-dog.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 7,
+          "image_name": "Paneer Hot Dog",
+          "filename": "007-paneer-hot-dog.webp",
+          "image_path": "images/maama/007-paneer-hot-dog.webp",
+          "image_url": "/images/maama/007-paneer-hot-dog.webp",
+          "sha256": "f91bcfc5c1e824d84863ff6e8a40f625a50038cf5775b652175915029b6eaa22"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 7,
+          "product_key": "maama-007",
+          "variant_key": "maama-007-regular",
+          "variant": "Regular",
+          "price_inr": 85,
+          "price_paise": 8500
+        }
+      ]
+    },
+    {
+      "product_id": 8,
+      "product_key": "maama-008",
+      "category": "Rolls & Hot Dogs",
+      "name": "Chicken Spring Roll",
+      "image_url": "/images/maama/008-chicken-spring-roll.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 8,
+          "image_name": "Chicken Spring Roll",
+          "filename": "008-chicken-spring-roll.webp",
+          "image_path": "images/maama/008-chicken-spring-roll.webp",
+          "image_url": "/images/maama/008-chicken-spring-roll.webp",
+          "sha256": "248ae0a206e222eacebab053d2d38953b72a1dea607fe7bf9576d9602c024623"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 8,
+          "product_key": "maama-008",
+          "variant_key": "maama-008-regular",
+          "variant": "Regular",
+          "price_inr": 70,
+          "price_paise": 7000
+        }
+      ]
+    },
+    {
+      "product_id": 9,
+      "product_key": "maama-009",
+      "category": "Rolls & Hot Dogs",
+      "name": "Chicken Hot Dog",
+      "image_url": "/images/maama/009-chicken-hot-dog.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 9,
+          "image_name": "Chicken Hot Dog",
+          "filename": "009-chicken-hot-dog.webp",
+          "image_path": "images/maama/009-chicken-hot-dog.webp",
+          "image_url": "/images/maama/009-chicken-hot-dog.webp",
+          "sha256": "0276ea4ee2c9f07333e8657a81324c251c32f7f1af0f64cb28257109846e5d35"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 9,
+          "product_key": "maama-009",
+          "variant_key": "maama-009-regular",
+          "variant": "Regular",
+          "price_inr": 90,
+          "price_paise": 9000
+        }
+      ]
+    },
+    {
+      "product_id": 10,
+      "product_key": "maama-010",
+      "category": "Snacks",
+      "name": "Veg Samosa",
+      "image_url": "/images/maama/010-veg-samosa.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 10,
+          "image_name": "Veg Samosa",
+          "filename": "010-veg-samosa.webp",
+          "image_path": "images/maama/010-veg-samosa.webp",
+          "image_url": "/images/maama/010-veg-samosa.webp",
+          "sha256": "0c332daaa2a7695b1d4b7ea16be43d45bed2c47b256f9f60c47692f2eb288318"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 10,
+          "product_key": "maama-010",
+          "variant_key": "maama-010-regular",
+          "variant": "Regular",
+          "price_inr": 25,
+          "price_paise": 2500
+        }
+      ]
+    },
+    {
+      "product_id": 11,
+      "product_key": "maama-011",
+      "category": "Snacks",
+      "name": "Veg Toast",
+      "image_url": "/images/maama/011-veg-toast.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 11,
+          "image_name": "Veg Toast",
+          "filename": "011-veg-toast.webp",
+          "image_path": "images/maama/011-veg-toast.webp",
+          "image_url": "/images/maama/011-veg-toast.webp",
+          "sha256": "ed6bb96c42c3fcb2c512c2a180b5656d0f33faf39f5d2139d5bc324a72f26ce7"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 11,
+          "product_key": "maama-011",
+          "variant_key": "maama-011-regular",
+          "variant": "Regular",
+          "price_inr": 55,
+          "price_paise": 5500
+        }
+      ]
+    },
+    {
+      "product_id": 12,
+      "product_key": "maama-012",
+      "category": "Snacks",
+      "name": "Veg Cheese Wheel",
+      "image_url": "/images/maama/012-veg-cheese-wheel.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 12,
+          "image_name": "Veg Cheese Wheel",
+          "filename": "012-veg-cheese-wheel.webp",
+          "image_path": "images/maama/012-veg-cheese-wheel.webp",
+          "image_url": "/images/maama/012-veg-cheese-wheel.webp",
+          "sha256": "a802829bf98c69b6b0312657870edcdf0d3f45161bee0435e454e184ecf306b4"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 12,
+          "product_key": "maama-012",
+          "variant_key": "maama-012-regular",
+          "variant": "Regular",
+          "price_inr": 65,
+          "price_paise": 6500
+        }
+      ]
+    },
+    {
+      "product_id": 13,
+      "product_key": "maama-013",
+      "category": "Snacks",
+      "name": "Chicken Toast",
+      "image_url": "/images/maama/013-chicken-toast.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 13,
+          "image_name": "Chicken Toast",
+          "filename": "013-chicken-toast.webp",
+          "image_path": "images/maama/013-chicken-toast.webp",
+          "image_url": "/images/maama/013-chicken-toast.webp",
+          "sha256": "7c312f808c4b0dab0d6126414945f0833434d8185cbe693a81b938e5b8812dc9"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 13,
+          "product_key": "maama-013",
+          "variant_key": "maama-013-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 14,
+      "product_key": "maama-014",
+      "category": "Snacks",
+      "name": "Chicken Cheese Wheel",
+      "image_url": "/images/maama/014-chicken-cheese-wheel.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 14,
+          "image_name": "Chicken Cheese Wheel",
+          "filename": "014-chicken-cheese-wheel.webp",
+          "image_path": "images/maama/014-chicken-cheese-wheel.webp",
+          "image_url": "/images/maama/014-chicken-cheese-wheel.webp",
+          "sha256": "0a52e00d334abff7bed4163091bc3962d3c15291fb5db98a40259ea80be24a72"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 14,
+          "product_key": "maama-014",
+          "variant_key": "maama-014-regular",
+          "variant": "Regular",
+          "price_inr": 80,
+          "price_paise": 8000
+        }
+      ]
+    },
+    {
+      "product_id": 15,
+      "product_key": "maama-015",
+      "category": "Snacks",
+      "name": "French Fries Salt",
+      "image_url": "/images/maama/015-french-fries-salt.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 15,
+          "image_name": "French Fries Salt",
+          "filename": "015-french-fries-salt.webp",
+          "image_path": "images/maama/015-french-fries-salt.webp",
+          "image_url": "/images/maama/015-french-fries-salt.webp",
+          "sha256": "7e6b89df72bcf8ea8c8289d5abc87676b40a4bd1e3614051546df912420ea024"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 15,
+          "product_key": "maama-015",
+          "variant_key": "maama-015-regular",
+          "variant": "Regular",
+          "price_inr": 70,
+          "price_paise": 7000
+        }
+      ]
+    },
+    {
+      "product_id": 16,
+      "product_key": "maama-016",
+      "category": "Snacks",
+      "name": "French Fries Peri Peri",
+      "image_url": "/images/maama/016-french-fries-peri-peri.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 16,
+          "image_name": "French Fries Peri Peri",
+          "filename": "016-french-fries-peri-peri.webp",
+          "image_path": "images/maama/016-french-fries-peri-peri.webp",
+          "image_url": "/images/maama/016-french-fries-peri-peri.webp",
+          "sha256": "9245a288bc8ad5745e19b116c3b4e748f15eae1cd1c8686dcfeb1c8f48533f53"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 16,
+          "product_key": "maama-016",
+          "variant_key": "maama-016-regular",
+          "variant": "Regular",
+          "price_inr": 80,
+          "price_paise": 8000
+        }
+      ]
+    },
+    {
+      "product_id": 17,
+      "product_key": "maama-017",
+      "category": "Burgers & Sandwiches",
+      "name": "Veg Burger",
+      "image_url": "/images/maama/017-veg-burger.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 17,
+          "image_name": "Veg Burger",
+          "filename": "017-veg-burger.webp",
+          "image_path": "images/maama/017-veg-burger.webp",
+          "image_url": "/images/maama/017-veg-burger.webp",
+          "sha256": "e89b63d3ba8ea1ad2ef3c7b6c41a18b2dbfa2fac1d3dae9880909db163e684bc"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 17,
+          "product_key": "maama-017",
+          "variant_key": "maama-017-regular",
+          "variant": "Regular",
+          "price_inr": 75,
+          "price_paise": 7500
+        }
+      ]
+    },
+    {
+      "product_id": 18,
+      "product_key": "maama-018",
+      "category": "Burgers & Sandwiches",
+      "name": "Veg Manchuria Burger",
+      "image_url": "/images/maama/018-veg-manchuria-burger.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 18,
+          "image_name": "Veg Manchuria Burger",
+          "filename": "018-veg-manchuria-burger.webp",
+          "image_path": "images/maama/018-veg-manchuria-burger.webp",
+          "image_url": "/images/maama/018-veg-manchuria-burger.webp",
+          "sha256": "3fdcc0d1350a8e2705369b1775c825642bca93e3ef850a5e9773a9308341dae8"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 18,
+          "product_key": "maama-018",
+          "variant_key": "maama-018-regular",
+          "variant": "Regular",
+          "price_inr": 85,
+          "price_paise": 8500
+        }
+      ]
+    },
+    {
+      "product_id": 19,
+      "product_key": "maama-019",
+      "category": "Burgers & Sandwiches",
+      "name": "Paneer Burger",
+      "image_url": "/images/maama/019-paneer-burger.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 19,
+          "image_name": "Paneer Burger",
+          "filename": "019-paneer-burger.webp",
+          "image_path": "images/maama/019-paneer-burger.webp",
+          "image_url": "/images/maama/019-paneer-burger.webp",
+          "sha256": "2669afaf8840c9b16419748b5d635aa0675234a725ba55a0f7745867a54db27c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 19,
+          "product_key": "maama-019",
+          "variant_key": "maama-019-regular",
+          "variant": "Regular",
+          "price_inr": 85,
+          "price_paise": 8500
+        }
+      ]
+    },
+    {
+      "product_id": 20,
+      "product_key": "maama-020",
+      "category": "Burgers & Sandwiches",
+      "name": "Egg Burger",
+      "image_url": "/images/maama/020-egg-burger.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 20,
+          "image_name": "Egg Burger",
+          "filename": "020-egg-burger.webp",
+          "image_path": "images/maama/020-egg-burger.webp",
+          "image_url": "/images/maama/020-egg-burger.webp",
+          "sha256": "2e56247c51a240baff13b6fd65f648787eee4e35f0c3e61ed6ed6eaa4ef54362"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 20,
+          "product_key": "maama-020",
+          "variant_key": "maama-020-regular",
+          "variant": "Regular",
+          "price_inr": 80,
+          "price_paise": 8000
+        }
+      ]
+    },
+    {
+      "product_id": 21,
+      "product_key": "maama-021",
+      "category": "Burgers & Sandwiches",
+      "name": "Chicken Burger",
+      "image_url": "/images/maama/021-chicken-burger.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 21,
+          "image_name": "Chicken Burger",
+          "filename": "021-chicken-burger.webp",
+          "image_path": "images/maama/021-chicken-burger.webp",
+          "image_url": "/images/maama/021-chicken-burger.webp",
+          "sha256": "552fe5c2eceac8428b8ab3b19b779322b427f663c9946b4f3c119e26bb825987"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 21,
+          "product_key": "maama-021",
+          "variant_key": "maama-021-regular",
+          "variant": "Regular",
+          "price_inr": 90,
+          "price_paise": 9000
+        }
+      ]
+    },
+    {
+      "product_id": 22,
+      "product_key": "maama-022",
+      "category": "Burgers & Sandwiches",
+      "name": "Chicken 65 Burger",
+      "image_url": "/images/maama/022-chicken-65-burger.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 22,
+          "image_name": "Chicken 65 Burger",
+          "filename": "022-chicken-65-burger.webp",
+          "image_path": "images/maama/022-chicken-65-burger.webp",
+          "image_url": "/images/maama/022-chicken-65-burger.webp",
+          "sha256": "694c9b006c91cb295ffb1e23c6c859d2220e42dfecbc55fb885c98bb1d013591"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 22,
+          "product_key": "maama-022",
+          "variant_key": "maama-022-regular",
+          "variant": "Regular",
+          "price_inr": 100,
+          "price_paise": 10000
+        }
+      ]
+    },
+    {
+      "product_id": 23,
+      "product_key": "maama-023",
+      "category": "Burgers & Sandwiches",
+      "name": "Veg Grilled Sandwich",
+      "image_url": "/images/maama/023-veg-grilled-sandwich.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 23,
+          "image_name": "Veg Grilled Sandwich",
+          "filename": "023-veg-grilled-sandwich.webp",
+          "image_path": "images/maama/023-veg-grilled-sandwich.webp",
+          "image_url": "/images/maama/023-veg-grilled-sandwich.webp",
+          "sha256": "b5573cc2396690d38407477875053ef5dd6fd69102d7f6d491950b0783dd592d"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 23,
+          "product_key": "maama-023",
+          "variant_key": "maama-023-regular",
+          "variant": "Regular",
+          "price_inr": 80,
+          "price_paise": 8000
+        }
+      ]
+    },
+    {
+      "product_id": 24,
+      "product_key": "maama-024",
+      "category": "Burgers & Sandwiches",
+      "name": "Chicken Grilled Sandwich",
+      "image_url": "/images/maama/024-chicken-grilled-sandwich.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 24,
+          "image_name": "Chicken Grilled Sandwich",
+          "filename": "024-chicken-grilled-sandwich.webp",
+          "image_path": "images/maama/024-chicken-grilled-sandwich.webp",
+          "image_url": "/images/maama/024-chicken-grilled-sandwich.webp",
+          "sha256": "5f610202d5aa87949d7745e6b14509d5313742bd2029d55870ab4c46d12c42f2"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 24,
+          "product_key": "maama-024",
+          "variant_key": "maama-024-regular",
+          "variant": "Regular",
+          "price_inr": 90,
+          "price_paise": 9000
+        }
+      ]
+    },
+    {
+      "product_id": 25,
+      "product_key": "maama-025",
+      "category": "Fried Rice – Veg",
+      "name": "Veg Fried Rice",
+      "image_url": "/images/maama/025-veg-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 25,
+          "image_name": "Veg Fried Rice",
+          "filename": "025-veg-fried-rice.webp",
+          "image_path": "images/maama/025-veg-fried-rice.webp",
+          "image_url": "/images/maama/025-veg-fried-rice.webp",
+          "sha256": "9cd3153c226944c4a54783243a5dd655008c5a8a1589c1964ddadfe8841f9a5c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 25,
+          "product_key": "maama-025",
+          "variant_key": "maama-025-half",
+          "variant": "Half",
+          "price_inr": 75,
+          "price_paise": 7500
+        },
+        {
+          "product_id": 25,
+          "product_key": "maama-025",
+          "variant_key": "maama-025-full",
+          "variant": "Full",
+          "price_inr": 130,
+          "price_paise": 13000
+        }
+      ]
+    },
+    {
+      "product_id": 26,
+      "product_key": "maama-026",
+      "category": "Fried Rice – Veg",
+      "name": "Jeera Rice",
+      "image_url": "/images/maama/026-jeera-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 26,
+          "image_name": "Jeera Rice",
+          "filename": "026-jeera-rice.webp",
+          "image_path": "images/maama/026-jeera-rice.webp",
+          "image_url": "/images/maama/026-jeera-rice.webp",
+          "sha256": "99f91dd783a44f6629c88674bf2ebee39b46a4057b2d97af14b86f27db477d0d"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 26,
+          "product_key": "maama-026",
+          "variant_key": "maama-026-half",
+          "variant": "Half",
+          "price_inr": 75,
+          "price_paise": 7500
+        },
+        {
+          "product_id": 26,
+          "product_key": "maama-026",
+          "variant_key": "maama-026-full",
+          "variant": "Full",
+          "price_inr": 130,
+          "price_paise": 13000
+        }
+      ]
+    },
+    {
+      "product_id": 27,
+      "product_key": "maama-027",
+      "category": "Fried Rice – Veg",
+      "name": "Veg Paneer Fried Rice",
+      "image_url": "/images/maama/027-veg-paneer-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 27,
+          "image_name": "Veg Paneer Fried Rice",
+          "filename": "027-veg-paneer-fried-rice.webp",
+          "image_path": "images/maama/027-veg-paneer-fried-rice.webp",
+          "image_url": "/images/maama/027-veg-paneer-fried-rice.webp",
+          "sha256": "1aac4c33eb992facfde0dd99f86a5483a03aeb172850d5313acb817c72c3f201"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 27,
+          "product_key": "maama-027",
+          "variant_key": "maama-027-half",
+          "variant": "Half",
+          "price_inr": 95,
+          "price_paise": 9500
+        },
+        {
+          "product_id": 27,
+          "product_key": "maama-027",
+          "variant_key": "maama-027-full",
+          "variant": "Full",
+          "price_inr": 150,
+          "price_paise": 15000
+        }
+      ]
+    },
+    {
+      "product_id": 28,
+      "product_key": "maama-028",
+      "category": "Fried Rice – Veg",
+      "name": "Veg Manchuria Fried Rice",
+      "image_url": "/images/maama/028-veg-manchuria-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 28,
+          "image_name": "Veg Manchuria Fried Rice",
+          "filename": "028-veg-manchuria-fried-rice.webp",
+          "image_path": "images/maama/028-veg-manchuria-fried-rice.webp",
+          "image_url": "/images/maama/028-veg-manchuria-fried-rice.webp",
+          "sha256": "40579a637306f2c3ce58b954c04cfee4fa5071ca544e32b66573975bdd79805c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 28,
+          "product_key": "maama-028",
+          "variant_key": "maama-028-half",
+          "variant": "Half",
+          "price_inr": 95,
+          "price_paise": 9500
+        },
+        {
+          "product_id": 28,
+          "product_key": "maama-028",
+          "variant_key": "maama-028-full",
+          "variant": "Full",
+          "price_inr": 150,
+          "price_paise": 15000
+        }
+      ]
+    },
+    {
+      "product_id": 29,
+      "product_key": "maama-029",
+      "category": "Fried Rice – Veg",
+      "name": "Veg Kaju Fried Rice",
+      "image_url": "/images/maama/029-veg-kaju-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 29,
+          "image_name": "Veg Kaju Fried Rice",
+          "filename": "029-veg-kaju-fried-rice.webp",
+          "image_path": "images/maama/029-veg-kaju-fried-rice.webp",
+          "image_url": "/images/maama/029-veg-kaju-fried-rice.webp",
+          "sha256": "20ba87eca49e4b2112c054abe5bb7e1ebb86b379f311d17c457bcb2c7a927c68"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 29,
+          "product_key": "maama-029",
+          "variant_key": "maama-029-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 29,
+          "product_key": "maama-029",
+          "variant_key": "maama-029-full",
+          "variant": "Full",
+          "price_inr": 160,
+          "price_paise": 16000
+        }
+      ]
+    },
+    {
+      "product_id": 30,
+      "product_key": "maama-030",
+      "category": "Fried Rice – Veg",
+      "name": "Veg Kaju Paneer Fried Rice",
+      "image_url": "/images/maama/030-veg-kaju-paneer-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 30,
+          "image_name": "Veg Kaju Paneer Fried Rice",
+          "filename": "030-veg-kaju-paneer-fried-rice.webp",
+          "image_path": "images/maama/030-veg-kaju-paneer-fried-rice.webp",
+          "image_url": "/images/maama/030-veg-kaju-paneer-fried-rice.webp",
+          "sha256": "df66cc3d8b1a185034c47a2302653ec69175623f9de7cd38f4d83ab5281c80b4"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 30,
+          "product_key": "maama-030",
+          "variant_key": "maama-030-half",
+          "variant": "Half",
+          "price_inr": 110,
+          "price_paise": 11000
+        },
+        {
+          "product_id": 30,
+          "product_key": "maama-030",
+          "variant_key": "maama-030-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 31,
+      "product_key": "maama-031",
+      "category": "Fried Rice – Non-Veg",
+      "name": "Egg Fried Rice",
+      "image_url": "/images/maama/031-egg-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 31,
+          "image_name": "Egg Fried Rice",
+          "filename": "031-egg-fried-rice.webp",
+          "image_path": "images/maama/031-egg-fried-rice.webp",
+          "image_url": "/images/maama/031-egg-fried-rice.webp",
+          "sha256": "a7a7c4be571ce70865c7f62bef2b9e4ab14f287a7aa76f2c1402bad5a0ee046a"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 31,
+          "product_key": "maama-031",
+          "variant_key": "maama-031-half",
+          "variant": "Half",
+          "price_inr": 85,
+          "price_paise": 8500
+        },
+        {
+          "product_id": 31,
+          "product_key": "maama-031",
+          "variant_key": "maama-031-full",
+          "variant": "Full",
+          "price_inr": 140,
+          "price_paise": 14000
+        }
+      ]
+    },
+    {
+      "product_id": 32,
+      "product_key": "maama-032",
+      "category": "Fried Rice – Non-Veg",
+      "name": "Double Egg Fried Rice",
+      "image_url": "/images/maama/032-double-egg-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 32,
+          "image_name": "Double Egg Fried Rice",
+          "filename": "032-double-egg-fried-rice.webp",
+          "image_path": "images/maama/032-double-egg-fried-rice.webp",
+          "image_url": "/images/maama/032-double-egg-fried-rice.webp",
+          "sha256": "85c7140cc38d62366c332f097286f7c005a869ddf53495e629ddb0ae37535412"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 32,
+          "product_key": "maama-032",
+          "variant_key": "maama-032-half",
+          "variant": "Half",
+          "price_inr": 95,
+          "price_paise": 9500
+        },
+        {
+          "product_id": 32,
+          "product_key": "maama-032",
+          "variant_key": "maama-032-full",
+          "variant": "Full",
+          "price_inr": 150,
+          "price_paise": 15000
+        }
+      ]
+    },
+    {
+      "product_id": 33,
+      "product_key": "maama-033",
+      "category": "Fried Rice – Non-Veg",
+      "name": "Chicken Fried Rice",
+      "image_url": "/images/maama/033-chicken-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 33,
+          "image_name": "Chicken Fried Rice",
+          "filename": "033-chicken-fried-rice.webp",
+          "image_path": "images/maama/033-chicken-fried-rice.webp",
+          "image_url": "/images/maama/033-chicken-fried-rice.webp",
+          "sha256": "83c41730b1b67bc3671032da09e343cd3593c94f14250b6f10f069931bc2d827"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 33,
+          "product_key": "maama-033",
+          "variant_key": "maama-033-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 33,
+          "product_key": "maama-033",
+          "variant_key": "maama-033-full",
+          "variant": "Full",
+          "price_inr": 160,
+          "price_paise": 16000
+        }
+      ]
+    },
+    {
+      "product_id": 34,
+      "product_key": "maama-034",
+      "category": "Fried Rice – Non-Veg",
+      "name": "Double Egg Chicken Rice",
+      "image_url": "/images/maama/034-double-egg-chicken-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 34,
+          "image_name": "Double Egg Chicken Rice",
+          "filename": "034-double-egg-chicken-rice.webp",
+          "image_path": "images/maama/034-double-egg-chicken-rice.webp",
+          "image_url": "/images/maama/034-double-egg-chicken-rice.webp",
+          "sha256": "29ef7ccf19c84d80a5e57dc3c675ce5e875a97b35933bc2de8dbe33c62a9e33c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 34,
+          "product_key": "maama-034",
+          "variant_key": "maama-034-half",
+          "variant": "Half",
+          "price_inr": 110,
+          "price_paise": 11000
+        },
+        {
+          "product_id": 34,
+          "product_key": "maama-034",
+          "variant_key": "maama-034-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 35,
+      "product_key": "maama-035",
+      "category": "Fried Rice – Non-Veg",
+      "name": "Chicken Manchuria Fried Rice",
+      "image_url": "/images/maama/035-chicken-manchuria-fried-rice.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 35,
+          "image_name": "Chicken Manchuria Fried Rice",
+          "filename": "035-chicken-manchuria-fried-rice.webp",
+          "image_path": "images/maama/035-chicken-manchuria-fried-rice.webp",
+          "image_url": "/images/maama/035-chicken-manchuria-fried-rice.webp",
+          "sha256": "dfaec11f04e96ff7317c0e45548bdfcc00b4a4ef14c45203d0ce9ad2d812b6ce"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 35,
+          "product_key": "maama-035",
+          "variant_key": "maama-035-half",
+          "variant": "Half",
+          "price_inr": 110,
+          "price_paise": 11000
+        },
+        {
+          "product_id": 35,
+          "product_key": "maama-035",
+          "variant_key": "maama-035-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 36,
+      "product_key": "maama-036",
+      "category": "Starters – Veg",
+      "name": "Veg Manchuria",
+      "image_url": "/images/maama/036-veg-manchuria.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 36,
+          "image_name": "Veg Manchuria",
+          "filename": "036-veg-manchuria.webp",
+          "image_path": "images/maama/036-veg-manchuria.webp",
+          "image_url": "/images/maama/036-veg-manchuria.webp",
+          "sha256": "162b22cc4531e9c9275cf8fab36db6e39197d5f881039669444a3196115e49bf"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 36,
+          "product_key": "maama-036",
+          "variant_key": "maama-036-half",
+          "variant": "Half",
+          "price_inr": 80,
+          "price_paise": 8000
+        },
+        {
+          "product_id": 36,
+          "product_key": "maama-036",
+          "variant_key": "maama-036-full",
+          "variant": "Full",
+          "price_inr": 140,
+          "price_paise": 14000
+        }
+      ]
+    },
+    {
+      "product_id": 37,
+      "product_key": "maama-037",
+      "category": "Starters – Veg",
+      "name": "Paneer Manchuria",
+      "image_url": "/images/maama/037-paneer-manchuria.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 37,
+          "image_name": "Paneer Manchuria",
+          "filename": "037-paneer-manchuria.webp",
+          "image_path": "images/maama/037-paneer-manchuria.webp",
+          "image_url": "/images/maama/037-paneer-manchuria.webp",
+          "sha256": "e65927f85c5afb22cb3817ff14160e354294f12bebef0edd23c81642c19e7e13"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 37,
+          "product_key": "maama-037",
+          "variant_key": "maama-037-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 37,
+          "product_key": "maama-037",
+          "variant_key": "maama-037-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 38,
+      "product_key": "maama-038",
+      "category": "Starters – Veg",
+      "name": "Paneer 65",
+      "image_url": "/images/maama/038-paneer-65.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 38,
+          "image_name": "Paneer 65",
+          "filename": "038-paneer-65.webp",
+          "image_path": "images/maama/038-paneer-65.webp",
+          "image_url": "/images/maama/038-paneer-65.webp",
+          "sha256": "a7008cc71704481b056b62b4b46306a7e006eff5531c349692153a896d6b0a21"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 38,
+          "product_key": "maama-038",
+          "variant_key": "maama-038-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 38,
+          "product_key": "maama-038",
+          "variant_key": "maama-038-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 39,
+      "product_key": "maama-039",
+      "category": "Starters – Veg",
+      "name": "Chilli Paneer",
+      "image_url": "/images/maama/039-chilli-paneer.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 39,
+          "image_name": "Chilli Paneer",
+          "filename": "039-chilli-paneer.webp",
+          "image_path": "images/maama/039-chilli-paneer.webp",
+          "image_url": "/images/maama/039-chilli-paneer.webp",
+          "sha256": "f305a3ddbaa115bf9e9a82284d4087a7c4355472e4263e031aa51e2ea307aab0"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 39,
+          "product_key": "maama-039",
+          "variant_key": "maama-039-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 39,
+          "product_key": "maama-039",
+          "variant_key": "maama-039-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 40,
+      "product_key": "maama-040",
+      "category": "Starters – Non-Veg",
+      "name": "Chicken Manchuria",
+      "image_url": "/images/maama/040-chicken-manchuria.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 40,
+          "image_name": "Chicken Manchuria",
+          "filename": "040-chicken-manchuria.webp",
+          "image_path": "images/maama/040-chicken-manchuria.webp",
+          "image_url": "/images/maama/040-chicken-manchuria.webp",
+          "sha256": "ba64763d9e57ba7d7cc807cac21e0538efea97a51e4203e70def7b6e580889af"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 40,
+          "product_key": "maama-040",
+          "variant_key": "maama-040-regular",
+          "variant": "Regular",
+          "price_inr": 120,
+          "price_paise": 12000
+        }
+      ]
+    },
+    {
+      "product_id": 41,
+      "product_key": "maama-041",
+      "category": "Starters – Non-Veg",
+      "name": "Chicken 65",
+      "image_url": "/images/maama/041-chicken-65.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 41,
+          "image_name": "Chicken 65",
+          "filename": "041-chicken-65.webp",
+          "image_path": "images/maama/041-chicken-65.webp",
+          "image_url": "/images/maama/041-chicken-65.webp",
+          "sha256": "772e5f5573de0be0f590da604196ece2d127cee652650ac2c66f1ca3a4e63696"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 41,
+          "product_key": "maama-041",
+          "variant_key": "maama-041-regular",
+          "variant": "Regular",
+          "price_inr": 120,
+          "price_paise": 12000
+        }
+      ]
+    },
+    {
+      "product_id": 42,
+      "product_key": "maama-042",
+      "category": "Starters – Non-Veg",
+      "name": "Chilli Chicken",
+      "image_url": "/images/maama/042-chilli-chicken.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 42,
+          "image_name": "Chilli Chicken",
+          "filename": "042-chilli-chicken.webp",
+          "image_path": "images/maama/042-chilli-chicken.webp",
+          "image_url": "/images/maama/042-chilli-chicken.webp",
+          "sha256": "c22d9c95776296a23575d71848215d110aafcf9191f236480414abd7b920f03c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 42,
+          "product_key": "maama-042",
+          "variant_key": "maama-042-regular",
+          "variant": "Regular",
+          "price_inr": 120,
+          "price_paise": 12000
+        }
+      ]
+    },
+    {
+      "product_id": 43,
+      "product_key": "maama-043",
+      "category": "Starters – Non-Veg",
+      "name": "Ginger Chicken",
+      "image_url": "/images/maama/043-ginger-chicken.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 43,
+          "image_name": "Ginger Chicken",
+          "filename": "043-ginger-chicken.webp",
+          "image_path": "images/maama/043-ginger-chicken.webp",
+          "image_url": "/images/maama/043-ginger-chicken.webp",
+          "sha256": "5318f917915b1335eab15781ca5ec59d14c53a03652343dff073325a0aea91d3"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 43,
+          "product_key": "maama-043",
+          "variant_key": "maama-043-regular",
+          "variant": "Regular",
+          "price_inr": 120,
+          "price_paise": 12000
+        }
+      ]
+    },
+    {
+      "product_id": 44,
+      "product_key": "maama-044",
+      "category": "Noodles – Veg",
+      "name": "Veg Noodles",
+      "image_url": "/images/maama/044-veg-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 44,
+          "image_name": "Veg Noodles",
+          "filename": "044-veg-noodles.webp",
+          "image_path": "images/maama/044-veg-noodles.webp",
+          "image_url": "/images/maama/044-veg-noodles.webp",
+          "sha256": "3654f6dcc2e25b99e62b3295a2b83594da2a2686272f799899c818fd45130482"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 44,
+          "product_key": "maama-044",
+          "variant_key": "maama-044-half",
+          "variant": "Half",
+          "price_inr": 75,
+          "price_paise": 7500
+        },
+        {
+          "product_id": 44,
+          "product_key": "maama-044",
+          "variant_key": "maama-044-full",
+          "variant": "Full",
+          "price_inr": 130,
+          "price_paise": 13000
+        }
+      ]
+    },
+    {
+      "product_id": 45,
+      "product_key": "maama-045",
+      "category": "Noodles – Veg",
+      "name": "Veg Manchuria Noodles",
+      "image_url": "/images/maama/045-veg-manchuria-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 45,
+          "image_name": "Veg Manchuria Noodles",
+          "filename": "045-veg-manchuria-noodles.webp",
+          "image_path": "images/maama/045-veg-manchuria-noodles.webp",
+          "image_url": "/images/maama/045-veg-manchuria-noodles.webp",
+          "sha256": "3b5313165b56977fb06afa04e4b609c4135c762e4ca64335e3647bc8d51cb127"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 45,
+          "product_key": "maama-045",
+          "variant_key": "maama-045-half",
+          "variant": "Half",
+          "price_inr": 95,
+          "price_paise": 9500
+        },
+        {
+          "product_id": 45,
+          "product_key": "maama-045",
+          "variant_key": "maama-045-full",
+          "variant": "Full",
+          "price_inr": 150,
+          "price_paise": 15000
+        }
+      ]
+    },
+    {
+      "product_id": 46,
+      "product_key": "maama-046",
+      "category": "Noodles – Veg",
+      "name": "Veg Paneer Noodles",
+      "image_url": "/images/maama/046-veg-paneer-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 46,
+          "image_name": "Veg Paneer Noodles",
+          "filename": "046-veg-paneer-noodles.webp",
+          "image_path": "images/maama/046-veg-paneer-noodles.webp",
+          "image_url": "/images/maama/046-veg-paneer-noodles.webp",
+          "sha256": "2373db44c91445e5c172746065ab69402344fe55160ef378d4dd87a059be6cd3"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 46,
+          "product_key": "maama-046",
+          "variant_key": "maama-046-half",
+          "variant": "Half",
+          "price_inr": 95,
+          "price_paise": 9500
+        },
+        {
+          "product_id": 46,
+          "product_key": "maama-046",
+          "variant_key": "maama-046-full",
+          "variant": "Full",
+          "price_inr": 150,
+          "price_paise": 15000
+        }
+      ]
+    },
+    {
+      "product_id": 47,
+      "product_key": "maama-047",
+      "category": "Noodles – Veg",
+      "name": "Veg Kaju Noodles",
+      "image_url": "/images/maama/047-veg-kaju-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 47,
+          "image_name": "Veg Kaju Noodles",
+          "filename": "047-veg-kaju-noodles.webp",
+          "image_path": "images/maama/047-veg-kaju-noodles.webp",
+          "image_url": "/images/maama/047-veg-kaju-noodles.webp",
+          "sha256": "7554af34798714d49a27b46e31ad0535561db7c2ed267c8136f27ff964adc6fe"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 47,
+          "product_key": "maama-047",
+          "variant_key": "maama-047-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 47,
+          "product_key": "maama-047",
+          "variant_key": "maama-047-full",
+          "variant": "Full",
+          "price_inr": 160,
+          "price_paise": 16000
+        }
+      ]
+    },
+    {
+      "product_id": 48,
+      "product_key": "maama-048",
+      "category": "Noodles – Veg",
+      "name": "Veg Kaju Paneer Noodles",
+      "image_url": "/images/maama/048-veg-kaju-paneer-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 48,
+          "image_name": "Veg Kaju Paneer Noodles",
+          "filename": "048-veg-kaju-paneer-noodles.webp",
+          "image_path": "images/maama/048-veg-kaju-paneer-noodles.webp",
+          "image_url": "/images/maama/048-veg-kaju-paneer-noodles.webp",
+          "sha256": "391fe86814d41f51ff38ee67f1b1b431755cf458b5475d38fc0820b755b0cfe4"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 48,
+          "product_key": "maama-048",
+          "variant_key": "maama-048-half",
+          "variant": "Half",
+          "price_inr": 110,
+          "price_paise": 11000
+        },
+        {
+          "product_id": 48,
+          "product_key": "maama-048",
+          "variant_key": "maama-048-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 49,
+      "product_key": "maama-049",
+      "category": "Noodles – Non-Veg",
+      "name": "Egg Noodles",
+      "image_url": "/images/maama/049-egg-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 49,
+          "image_name": "Egg Noodles",
+          "filename": "049-egg-noodles.webp",
+          "image_path": "images/maama/049-egg-noodles.webp",
+          "image_url": "/images/maama/049-egg-noodles.webp",
+          "sha256": "200612b76a85e84c9d3f9d764f3c7dcb302ff88bb1376deb37bdc617897defdb"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 49,
+          "product_key": "maama-049",
+          "variant_key": "maama-049-half",
+          "variant": "Half",
+          "price_inr": 85,
+          "price_paise": 8500
+        },
+        {
+          "product_id": 49,
+          "product_key": "maama-049",
+          "variant_key": "maama-049-full",
+          "variant": "Full",
+          "price_inr": 140,
+          "price_paise": 14000
+        }
+      ]
+    },
+    {
+      "product_id": 50,
+      "product_key": "maama-050",
+      "category": "Noodles – Non-Veg",
+      "name": "Double Egg Noodles",
+      "image_url": "/images/maama/050-double-egg-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 50,
+          "image_name": "Double Egg Noodles",
+          "filename": "050-double-egg-noodles.webp",
+          "image_path": "images/maama/050-double-egg-noodles.webp",
+          "image_url": "/images/maama/050-double-egg-noodles.webp",
+          "sha256": "c85e8d8424657ad591c8ab79cfe07c1580f52c54329b56784877f3ba0817e919"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 50,
+          "product_key": "maama-050",
+          "variant_key": "maama-050-half",
+          "variant": "Half",
+          "price_inr": 95,
+          "price_paise": 9500
+        },
+        {
+          "product_id": 50,
+          "product_key": "maama-050",
+          "variant_key": "maama-050-full",
+          "variant": "Full",
+          "price_inr": 150,
+          "price_paise": 15000
+        }
+      ]
+    },
+    {
+      "product_id": 51,
+      "product_key": "maama-051",
+      "category": "Noodles – Non-Veg",
+      "name": "Chicken Noodles",
+      "image_url": "/images/maama/051-chicken-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 51,
+          "image_name": "Chicken Noodles",
+          "filename": "051-chicken-noodles.webp",
+          "image_path": "images/maama/051-chicken-noodles.webp",
+          "image_url": "/images/maama/051-chicken-noodles.webp",
+          "sha256": "01b4cdb895631ce84d477b0e1b6bf209f7d9d9be9435acab4d54a86f95b243e3"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 51,
+          "product_key": "maama-051",
+          "variant_key": "maama-051-half",
+          "variant": "Half",
+          "price_inr": 100,
+          "price_paise": 10000
+        },
+        {
+          "product_id": 51,
+          "product_key": "maama-051",
+          "variant_key": "maama-051-full",
+          "variant": "Full",
+          "price_inr": 160,
+          "price_paise": 16000
+        }
+      ]
+    },
+    {
+      "product_id": 52,
+      "product_key": "maama-052",
+      "category": "Noodles – Non-Veg",
+      "name": "Double Egg Chicken Noodles",
+      "image_url": "/images/maama/052-double-egg-chicken-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 52,
+          "image_name": "Double Egg Chicken Noodles",
+          "filename": "052-double-egg-chicken-noodles.webp",
+          "image_path": "images/maama/052-double-egg-chicken-noodles.webp",
+          "image_url": "/images/maama/052-double-egg-chicken-noodles.webp",
+          "sha256": "78670980a8097ec7cc01a7431c72d2a0c4f111396402f7da41e8f9eca5eb127f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 52,
+          "product_key": "maama-052",
+          "variant_key": "maama-052-half",
+          "variant": "Half",
+          "price_inr": 110,
+          "price_paise": 11000
+        },
+        {
+          "product_id": 52,
+          "product_key": "maama-052",
+          "variant_key": "maama-052-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 53,
+      "product_key": "maama-053",
+      "category": "Noodles – Non-Veg",
+      "name": "Chicken Manchuria Noodles",
+      "image_url": "/images/maama/053-chicken-manchuria-noodles.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 53,
+          "image_name": "Chicken Manchuria Noodles",
+          "filename": "053-chicken-manchuria-noodles.webp",
+          "image_path": "images/maama/053-chicken-manchuria-noodles.webp",
+          "image_url": "/images/maama/053-chicken-manchuria-noodles.webp",
+          "sha256": "0e8979d4106fabf4b27c58541a53e26b377694c64225b5f6116c609980942f1f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 53,
+          "product_key": "maama-053",
+          "variant_key": "maama-053-half",
+          "variant": "Half",
+          "price_inr": 110,
+          "price_paise": 11000
+        },
+        {
+          "product_id": 53,
+          "product_key": "maama-053",
+          "variant_key": "maama-053-full",
+          "variant": "Full",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 54,
+      "product_key": "maama-054",
+      "category": "Pastries",
+      "name": "Pineapple Pastry",
+      "image_url": "/images/maama/054-pineapple-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 54,
+          "image_name": "Pineapple Pastry",
+          "filename": "054-pineapple-pastry.webp",
+          "image_path": "images/maama/054-pineapple-pastry.webp",
+          "image_url": "/images/maama/054-pineapple-pastry.webp",
+          "sha256": "cfa1d0ba719a62099fce0a4f5279198dbc23baa1e8a01d2b57c0e83980a14619"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 54,
+          "product_key": "maama-054",
+          "variant_key": "maama-054-regular",
+          "variant": "Regular",
+          "price_inr": 45,
+          "price_paise": 4500
+        }
+      ]
+    },
+    {
+      "product_id": 55,
+      "product_key": "maama-055",
+      "category": "Pastries",
+      "name": "Honey Cake Pastry",
+      "image_url": "/images/maama/055-honey-cake-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 55,
+          "image_name": "Honey Cake Pastry",
+          "filename": "055-honey-cake-pastry.webp",
+          "image_path": "images/maama/055-honey-cake-pastry.webp",
+          "image_url": "/images/maama/055-honey-cake-pastry.webp",
+          "sha256": "659a677254aa7dc528d5373316268c94ff9499daa721f15015bd915e062939ec"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 55,
+          "product_key": "maama-055",
+          "variant_key": "maama-055-regular",
+          "variant": "Regular",
+          "price_inr": 45,
+          "price_paise": 4500
+        }
+      ]
+    },
+    {
+      "product_id": 56,
+      "product_key": "maama-056",
+      "category": "Pastries",
+      "name": "Donut",
+      "image_url": "/images/maama/056-donut.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 56,
+          "image_name": "Donut",
+          "filename": "056-donut.webp",
+          "image_path": "images/maama/056-donut.webp",
+          "image_url": "/images/maama/056-donut.webp",
+          "sha256": "ada658ffac4003350428c4280ce4fb0131e5b2c3b03e69a21aebec56e027a344"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 56,
+          "product_key": "maama-056",
+          "variant_key": "maama-056-regular",
+          "variant": "Regular",
+          "price_inr": 50,
+          "price_paise": 5000
+        }
+      ]
+    },
+    {
+      "product_id": 57,
+      "product_key": "maama-057",
+      "category": "Pastries",
+      "name": "Butter Scotch Pastry",
+      "image_url": "/images/maama/057-butter-scotch-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 57,
+          "image_name": "Butter Scotch Pastry",
+          "filename": "057-butter-scotch-pastry.webp",
+          "image_path": "images/maama/057-butter-scotch-pastry.webp",
+          "image_url": "/images/maama/057-butter-scotch-pastry.webp",
+          "sha256": "b8a4e7c086b6ed83323d973ac85e91d51f24c8872b5f0d405d59408ca620f5b8"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 57,
+          "product_key": "maama-057",
+          "variant_key": "maama-057-regular",
+          "variant": "Regular",
+          "price_inr": 50,
+          "price_paise": 5000
+        }
+      ]
+    },
+    {
+      "product_id": 58,
+      "product_key": "maama-058",
+      "category": "Pastries",
+      "name": "Black Forest Pastry",
+      "image_url": "/images/maama/058-black-forest-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 58,
+          "image_name": "Black Forest Pastry",
+          "filename": "058-black-forest-pastry.webp",
+          "image_path": "images/maama/058-black-forest-pastry.webp",
+          "image_url": "/images/maama/058-black-forest-pastry.webp",
+          "sha256": "5f0e296fc815de583776b9790e3dbaed50f532ca141ac23e7512f0ada1cdad8e"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 58,
+          "product_key": "maama-058",
+          "variant_key": "maama-058-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 59,
+      "product_key": "maama-059",
+      "category": "Pastries",
+      "name": "White Forest Pastry",
+      "image_url": "/images/maama/059-white-forest-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 59,
+          "image_name": "White Forest Pastry",
+          "filename": "059-white-forest-pastry.webp",
+          "image_path": "images/maama/059-white-forest-pastry.webp",
+          "image_url": "/images/maama/059-white-forest-pastry.webp",
+          "sha256": "0a8290ef7e78191e67c40f08e3395ad8891c266595ab579cf2109524aac65adb"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 59,
+          "product_key": "maama-059",
+          "variant_key": "maama-059-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 60,
+      "product_key": "maama-060",
+      "category": "Pastries",
+      "name": "Chocolate Pastry",
+      "image_url": "/images/maama/060-chocolate-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 60,
+          "image_name": "Chocolate Pastry",
+          "filename": "060-chocolate-pastry.webp",
+          "image_path": "images/maama/060-chocolate-pastry.webp",
+          "image_url": "/images/maama/060-chocolate-pastry.webp",
+          "sha256": "89a06172697c6bbacc6a447f5c062ecae6915e23aa53182418cdd06c1afe2c56"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 60,
+          "product_key": "maama-060",
+          "variant_key": "maama-060-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 61,
+      "product_key": "maama-061",
+      "category": "Pastries",
+      "name": "Red Velvet Pastry",
+      "image_url": "/images/maama/061-red-velvet-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 61,
+          "image_name": "Red Velvet Pastry",
+          "filename": "061-red-velvet-pastry.webp",
+          "image_path": "images/maama/061-red-velvet-pastry.webp",
+          "image_url": "/images/maama/061-red-velvet-pastry.webp",
+          "sha256": "63372d9323c58280a2ac401994a583ffb906140e97f5f2fbe35e7b1e47018e6b"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 61,
+          "product_key": "maama-061",
+          "variant_key": "maama-061-regular",
+          "variant": "Regular",
+          "price_inr": 65,
+          "price_paise": 6500
+        }
+      ]
+    },
+    {
+      "product_id": 62,
+      "product_key": "maama-062",
+      "category": "Pastries",
+      "name": "Oreo Chocolate Pastry",
+      "image_url": "/images/maama/062-oreo-chocolate-pastry.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 62,
+          "image_name": "Oreo Chocolate Pastry",
+          "filename": "062-oreo-chocolate-pastry.webp",
+          "image_path": "images/maama/062-oreo-chocolate-pastry.webp",
+          "image_url": "/images/maama/062-oreo-chocolate-pastry.webp",
+          "sha256": "501055992d377007f25028e638ab518df69aaae1b643fc7ab9229a2f26684609"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 62,
+          "product_key": "maama-062",
+          "variant_key": "maama-062-regular",
+          "variant": "Regular",
+          "price_inr": 65,
+          "price_paise": 6500
+        }
+      ]
+    },
+    {
+      "product_id": 63,
+      "product_key": "maama-063",
+      "category": "Pastries",
+      "name": "Choco Lava Cake",
+      "image_url": "/images/maama/063-choco-lava-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 63,
+          "image_name": "Choco Lava Cake",
+          "filename": "063-choco-lava-cake.webp",
+          "image_path": "images/maama/063-choco-lava-cake.webp",
+          "image_url": "/images/maama/063-choco-lava-cake.webp",
+          "sha256": "83b3e7076035c3ee379ff991ed9861b6978398438577aecbbbcb90721512b89f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 63,
+          "product_key": "maama-063",
+          "variant_key": "maama-063-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 64,
+      "product_key": "maama-064",
+      "category": "Cakes",
+      "name": "Vanilla Cake",
+      "image_url": "/images/maama/064-vanilla-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 64,
+          "image_name": "Vanilla Cake",
+          "filename": "064-vanilla-cake.webp",
+          "image_path": "images/maama/064-vanilla-cake.webp",
+          "image_url": "/images/maama/064-vanilla-cake.webp",
+          "sha256": "989e91b355fa907c6033c2bfedd5834b682e346768e42753e6843ce31b4e7b92"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 64,
+          "product_key": "maama-064",
+          "variant_key": "maama-064-500g",
+          "variant": "½ kg",
+          "price_inr": 250,
+          "price_paise": 25000
+        },
+        {
+          "product_id": 64,
+          "product_key": "maama-064",
+          "variant_key": "maama-064-1kg",
+          "variant": "1 kg",
+          "price_inr": 450,
+          "price_paise": 45000
+        }
+      ]
+    },
+    {
+      "product_id": 65,
+      "product_key": "maama-065",
+      "category": "Cakes",
+      "name": "Pineapple Cake",
+      "image_url": "/images/maama/065-pineapple-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 65,
+          "image_name": "Pineapple Cake",
+          "filename": "065-pineapple-cake.webp",
+          "image_path": "images/maama/065-pineapple-cake.webp",
+          "image_url": "/images/maama/065-pineapple-cake.webp",
+          "sha256": "4636f914998acdd728a625578c4ce45ba45d532639aa7d7c9d1d45fc650c9206"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 65,
+          "product_key": "maama-065",
+          "variant_key": "maama-065-500g",
+          "variant": "½ kg",
+          "price_inr": 250,
+          "price_paise": 25000
+        },
+        {
+          "product_id": 65,
+          "product_key": "maama-065",
+          "variant_key": "maama-065-1kg",
+          "variant": "1 kg",
+          "price_inr": 450,
+          "price_paise": 45000
+        }
+      ]
+    },
+    {
+      "product_id": 66,
+      "product_key": "maama-066",
+      "category": "Cakes",
+      "name": "Strawberry Cake",
+      "image_url": "/images/maama/066-strawberry-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 66,
+          "image_name": "Strawberry Cake",
+          "filename": "066-strawberry-cake.webp",
+          "image_path": "images/maama/066-strawberry-cake.webp",
+          "image_url": "/images/maama/066-strawberry-cake.webp",
+          "sha256": "b09a46237a991048ed426c7c0e85dfe7b28f0b85f2ed7f855dabfa570ac1d477"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 66,
+          "product_key": "maama-066",
+          "variant_key": "maama-066-500g",
+          "variant": "½ kg",
+          "price_inr": 250,
+          "price_paise": 25000
+        },
+        {
+          "product_id": 66,
+          "product_key": "maama-066",
+          "variant_key": "maama-066-1kg",
+          "variant": "1 kg",
+          "price_inr": 450,
+          "price_paise": 45000
+        }
+      ]
+    },
+    {
+      "product_id": 67,
+      "product_key": "maama-067",
+      "category": "Cakes",
+      "name": "Blueberry Cake",
+      "image_url": "/images/maama/067-blueberry-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 67,
+          "image_name": "Blueberry Cake",
+          "filename": "067-blueberry-cake.webp",
+          "image_path": "images/maama/067-blueberry-cake.webp",
+          "image_url": "/images/maama/067-blueberry-cake.webp",
+          "sha256": "ea96456b5ce501a45572c4898ef66bff8fde4dc9e5f6d91c84727329205d83fd"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 67,
+          "product_key": "maama-067",
+          "variant_key": "maama-067-500g",
+          "variant": "½ kg",
+          "price_inr": 300,
+          "price_paise": 30000
+        },
+        {
+          "product_id": 67,
+          "product_key": "maama-067",
+          "variant_key": "maama-067-1kg",
+          "variant": "1 kg",
+          "price_inr": 550,
+          "price_paise": 55000
+        }
+      ]
+    },
+    {
+      "product_id": 68,
+      "product_key": "maama-068",
+      "category": "Cakes",
+      "name": "Butter Scotch Cake",
+      "image_url": "/images/maama/068-butter-scotch-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 68,
+          "image_name": "Butter Scotch Cake",
+          "filename": "068-butter-scotch-cake.webp",
+          "image_path": "images/maama/068-butter-scotch-cake.webp",
+          "image_url": "/images/maama/068-butter-scotch-cake.webp",
+          "sha256": "fc077d252d13aacccd2306dd9a1ec790ee9ee6b2dce745b3178f89992d774185"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 68,
+          "product_key": "maama-068",
+          "variant_key": "maama-068-500g",
+          "variant": "½ kg",
+          "price_inr": 300,
+          "price_paise": 30000
+        },
+        {
+          "product_id": 68,
+          "product_key": "maama-068",
+          "variant_key": "maama-068-1kg",
+          "variant": "1 kg",
+          "price_inr": 550,
+          "price_paise": 55000
+        }
+      ]
+    },
+    {
+      "product_id": 69,
+      "product_key": "maama-069",
+      "category": "Cakes",
+      "name": "Mango Cake",
+      "image_url": "/images/maama/069-mango-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 69,
+          "image_name": "Mango Cake",
+          "filename": "069-mango-cake.webp",
+          "image_path": "images/maama/069-mango-cake.webp",
+          "image_url": "/images/maama/069-mango-cake.webp",
+          "sha256": "ac21e375a745cb6d75ee3eae453c13a64100473622fe4f74864103fc88f88695"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 69,
+          "product_key": "maama-069",
+          "variant_key": "maama-069-500g",
+          "variant": "½ kg",
+          "price_inr": 300,
+          "price_paise": 30000
+        },
+        {
+          "product_id": 69,
+          "product_key": "maama-069",
+          "variant_key": "maama-069-1kg",
+          "variant": "1 kg",
+          "price_inr": 550,
+          "price_paise": 55000
+        }
+      ]
+    },
+    {
+      "product_id": 70,
+      "product_key": "maama-070",
+      "category": "Cakes",
+      "name": "Lichi / Kiwi Cake",
+      "image_url": "/images/maama/070-lichi-cake.webp",
+      "image_count": 2,
+      "images": [
+        {
+          "product_id": 70,
+          "image_name": "Lichi Cake",
+          "filename": "070-lichi-cake.webp",
+          "image_path": "images/maama/070-lichi-cake.webp",
+          "image_url": "/images/maama/070-lichi-cake.webp",
+          "sha256": "9db469a4d18cb2d4994d9240ca8a146fa62100f8989b276de41aa9e8d34990f6"
+        },
+        {
+          "product_id": 70,
+          "image_name": "Kiwi Cake",
+          "filename": "070-kiwi-cake.webp",
+          "image_path": "images/maama/070-kiwi-cake.webp",
+          "image_url": "/images/maama/070-kiwi-cake.webp",
+          "sha256": "748d3350ace35d53ccd3cf49f447c145f86ef8d4040553a439fead9cf5c46c7c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 70,
+          "product_key": "maama-070",
+          "variant_key": "maama-070-500g",
+          "variant": "½ kg",
+          "price_inr": 300,
+          "price_paise": 30000
+        },
+        {
+          "product_id": 70,
+          "product_key": "maama-070",
+          "variant_key": "maama-070-1kg",
+          "variant": "1 kg",
+          "price_inr": 550,
+          "price_paise": 55000
+        }
+      ]
+    },
+    {
+      "product_id": 71,
+      "product_key": "maama-071",
+      "category": "Cakes",
+      "name": "Black Current Cake",
+      "image_url": "/images/maama/071-black-current-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 71,
+          "image_name": "Black Current Cake",
+          "filename": "071-black-current-cake.webp",
+          "image_path": "images/maama/071-black-current-cake.webp",
+          "image_url": "/images/maama/071-black-current-cake.webp",
+          "sha256": "a3e8f28cdebb51ca10c4f9b50d2a1a301989b5888851b6212c0d3bbd41f12f38"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 71,
+          "product_key": "maama-071",
+          "variant_key": "maama-071-500g",
+          "variant": "½ kg",
+          "price_inr": 300,
+          "price_paise": 30000
+        },
+        {
+          "product_id": 71,
+          "product_key": "maama-071",
+          "variant_key": "maama-071-1kg",
+          "variant": "1 kg",
+          "price_inr": 550,
+          "price_paise": 55000
+        }
+      ]
+    },
+    {
+      "product_id": 72,
+      "product_key": "maama-072",
+      "category": "Cakes",
+      "name": "Black Forest Cake",
+      "image_url": "/images/maama/072-black-forest-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 72,
+          "image_name": "Black Forest Cake",
+          "filename": "072-black-forest-cake.webp",
+          "image_path": "images/maama/072-black-forest-cake.webp",
+          "image_url": "/images/maama/072-black-forest-cake.webp",
+          "sha256": "12d7bc01024ba9ad5027eeba1c06686d9a9b4bdf222a68eab3822296f4fa2d15"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 72,
+          "product_key": "maama-072",
+          "variant_key": "maama-072-500g",
+          "variant": "½ kg",
+          "price_inr": 350,
+          "price_paise": 35000
+        },
+        {
+          "product_id": 72,
+          "product_key": "maama-072",
+          "variant_key": "maama-072-1kg",
+          "variant": "1 kg",
+          "price_inr": 650,
+          "price_paise": 65000
+        }
+      ]
+    },
+    {
+      "product_id": 73,
+      "product_key": "maama-073",
+      "category": "Cakes",
+      "name": "Black Forest Cake (Eggless)",
+      "image_url": "/images/maama/073-black-forest-cake-eggless.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 73,
+          "image_name": "Black Forest Cake (Eggless)",
+          "filename": "073-black-forest-cake-eggless.webp",
+          "image_path": "images/maama/073-black-forest-cake-eggless.webp",
+          "image_url": "/images/maama/073-black-forest-cake-eggless.webp",
+          "sha256": "1e5ad5dfa4b5a56b3f3eae16b8eb14523b062e7fb3fdfbfa972befd6690c46b6"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 73,
+          "product_key": "maama-073",
+          "variant_key": "maama-073-500g",
+          "variant": "½ kg",
+          "price_inr": 400,
+          "price_paise": 40000
+        },
+        {
+          "product_id": 73,
+          "product_key": "maama-073",
+          "variant_key": "maama-073-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 74,
+      "product_key": "maama-074",
+      "category": "Cakes",
+      "name": "White Forest Cake",
+      "image_url": "/images/maama/074-white-forest-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 74,
+          "image_name": "White Forest Cake",
+          "filename": "074-white-forest-cake.webp",
+          "image_path": "images/maama/074-white-forest-cake.webp",
+          "image_url": "/images/maama/074-white-forest-cake.webp",
+          "sha256": "2332d2129201ca0e751ec6802a35ed7f4efca94662dda85a71428db1a55bc184"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 74,
+          "product_key": "maama-074",
+          "variant_key": "maama-074-500g",
+          "variant": "½ kg",
+          "price_inr": 350,
+          "price_paise": 35000
+        },
+        {
+          "product_id": 74,
+          "product_key": "maama-074",
+          "variant_key": "maama-074-1kg",
+          "variant": "1 kg",
+          "price_inr": 650,
+          "price_paise": 65000
+        }
+      ]
+    },
+    {
+      "product_id": 75,
+      "product_key": "maama-075",
+      "category": "Cakes",
+      "name": "Chocolate Cake",
+      "image_url": "/images/maama/075-chocolate-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 75,
+          "image_name": "Chocolate Cake",
+          "filename": "075-chocolate-cake.webp",
+          "image_path": "images/maama/075-chocolate-cake.webp",
+          "image_url": "/images/maama/075-chocolate-cake.webp",
+          "sha256": "479fc502cc4c5aca6d07b0fa345bd088c624933118df73984ec17882e2a1c5a2"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 75,
+          "product_key": "maama-075",
+          "variant_key": "maama-075-500g",
+          "variant": "½ kg",
+          "price_inr": 350,
+          "price_paise": 35000
+        },
+        {
+          "product_id": 75,
+          "product_key": "maama-075",
+          "variant_key": "maama-075-1kg",
+          "variant": "1 kg",
+          "price_inr": 650,
+          "price_paise": 65000
+        }
+      ]
+    },
+    {
+      "product_id": 76,
+      "product_key": "maama-076",
+      "category": "Cakes",
+      "name": "Chocolate Cake (Eggless)",
+      "image_url": "/images/maama/076-chocolate-cake-eggless.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 76,
+          "image_name": "Chocolate Cake (Eggless)",
+          "filename": "076-chocolate-cake-eggless.webp",
+          "image_path": "images/maama/076-chocolate-cake-eggless.webp",
+          "image_url": "/images/maama/076-chocolate-cake-eggless.webp",
+          "sha256": "6a8f639eeb8df7ad4789255912ef6b442bd5fa1de203a52636609b3dfafaba83"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 76,
+          "product_key": "maama-076",
+          "variant_key": "maama-076-500g",
+          "variant": "½ kg",
+          "price_inr": 400,
+          "price_paise": 40000
+        },
+        {
+          "product_id": 76,
+          "product_key": "maama-076",
+          "variant_key": "maama-076-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 77,
+      "product_key": "maama-077",
+      "category": "Cakes",
+      "name": "Red Velvet Cake",
+      "image_url": "/images/maama/077-red-velvet-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 77,
+          "image_name": "Red Velvet Cake",
+          "filename": "077-red-velvet-cake.webp",
+          "image_path": "images/maama/077-red-velvet-cake.webp",
+          "image_url": "/images/maama/077-red-velvet-cake.webp",
+          "sha256": "d77b1b15fa8d9ebdd7241bb9067cc2dac3b662c039ba0046f496f6be9e276323"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 77,
+          "product_key": "maama-077",
+          "variant_key": "maama-077-500g",
+          "variant": "½ kg",
+          "price_inr": 400,
+          "price_paise": 40000
+        },
+        {
+          "product_id": 77,
+          "product_key": "maama-077",
+          "variant_key": "maama-077-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 78,
+      "product_key": "maama-078",
+      "category": "Cakes",
+      "name": "Red Velvet Cake (Eggless)",
+      "image_url": "/images/maama/078-red-velvet-cake-eggless.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 78,
+          "image_name": "Red Velvet Cake (Eggless)",
+          "filename": "078-red-velvet-cake-eggless.webp",
+          "image_path": "images/maama/078-red-velvet-cake-eggless.webp",
+          "image_url": "/images/maama/078-red-velvet-cake-eggless.webp",
+          "sha256": "b8f4825451041f79aba81c3a1b216c47e1fed98e30f387c8979b9456f25f002f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 78,
+          "product_key": "maama-078",
+          "variant_key": "maama-078-500g",
+          "variant": "½ kg",
+          "price_inr": 450,
+          "price_paise": 45000
+        },
+        {
+          "product_id": 78,
+          "product_key": "maama-078",
+          "variant_key": "maama-078-1kg",
+          "variant": "1 kg",
+          "price_inr": 800,
+          "price_paise": 80000
+        }
+      ]
+    },
+    {
+      "product_id": 79,
+      "product_key": "maama-079",
+      "category": "Cakes",
+      "name": "Oreo Chocolate Cake",
+      "image_url": "/images/maama/079-oreo-chocolate-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 79,
+          "image_name": "Oreo Chocolate Cake",
+          "filename": "079-oreo-chocolate-cake.webp",
+          "image_path": "images/maama/079-oreo-chocolate-cake.webp",
+          "image_url": "/images/maama/079-oreo-chocolate-cake.webp",
+          "sha256": "889dfefb5137f067e6c6baabc5fee1500be52d073a464fda82ab4fe544fe62d1"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 79,
+          "product_key": "maama-079",
+          "variant_key": "maama-079-500g",
+          "variant": "½ kg",
+          "price_inr": 400,
+          "price_paise": 40000
+        },
+        {
+          "product_id": 79,
+          "product_key": "maama-079",
+          "variant_key": "maama-079-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 80,
+      "product_key": "maama-080",
+      "category": "Cakes",
+      "name": "Oreo Chocolate Cake (Eggless)",
+      "image_url": "/images/maama/080-oreo-chocolate-cake-eggless.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 80,
+          "image_name": "Oreo Chocolate Cake (Eggless)",
+          "filename": "080-oreo-chocolate-cake-eggless.webp",
+          "image_path": "images/maama/080-oreo-chocolate-cake-eggless.webp",
+          "image_url": "/images/maama/080-oreo-chocolate-cake-eggless.webp",
+          "sha256": "ea5658085d9e2908dd6a4f5bb0e29cd6c439b9d643ad828944943e6287de4089"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 80,
+          "product_key": "maama-080",
+          "variant_key": "maama-080-500g",
+          "variant": "½ kg",
+          "price_inr": 450,
+          "price_paise": 45000
+        },
+        {
+          "product_id": 80,
+          "product_key": "maama-080",
+          "variant_key": "maama-080-1kg",
+          "variant": "1 kg",
+          "price_inr": 800,
+          "price_paise": 80000
+        }
+      ]
+    },
+    {
+      "product_id": 81,
+      "product_key": "maama-081",
+      "category": "Cakes",
+      "name": "Pista / Almond Cake",
+      "image_url": "/images/maama/081-pista-cake.webp",
+      "image_count": 2,
+      "images": [
+        {
+          "product_id": 81,
+          "image_name": "Pista Cake",
+          "filename": "081-pista-cake.webp",
+          "image_path": "images/maama/081-pista-cake.webp",
+          "image_url": "/images/maama/081-pista-cake.webp",
+          "sha256": "ec4728caba2e1fcc8dff3f13ef8e193d0b92647dcecafaad517369ecd8aacafc"
+        },
+        {
+          "product_id": 81,
+          "image_name": "Almond Cake",
+          "filename": "081-almond-cake.webp",
+          "image_path": "images/maama/081-almond-cake.webp",
+          "image_url": "/images/maama/081-almond-cake.webp",
+          "sha256": "89d08747aae14918cb6aacb966c0e0342206651bd72e8e7eca2fdfa92543f7c9"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 81,
+          "product_key": "maama-081",
+          "variant_key": "maama-081-500g",
+          "variant": "½ kg",
+          "price_inr": 400,
+          "price_paise": 40000
+        },
+        {
+          "product_id": 81,
+          "product_key": "maama-081",
+          "variant_key": "maama-081-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 82,
+      "product_key": "maama-082",
+      "category": "Cakes",
+      "name": "Dry Fruit Cake",
+      "image_url": "/images/maama/082-dry-fruit-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 82,
+          "image_name": "Dry Fruit Cake",
+          "filename": "082-dry-fruit-cake.webp",
+          "image_path": "images/maama/082-dry-fruit-cake.webp",
+          "image_url": "/images/maama/082-dry-fruit-cake.webp",
+          "sha256": "8dc5e57c3f51550b9c4239a766da6e61fb934f9a43c3153b0923a8edee41323a"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 82,
+          "product_key": "maama-082",
+          "variant_key": "maama-082-500g",
+          "variant": "½ kg",
+          "price_inr": 450,
+          "price_paise": 45000
+        },
+        {
+          "product_id": 82,
+          "product_key": "maama-082",
+          "variant_key": "maama-082-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 83,
+      "product_key": "maama-083",
+      "category": "Cakes",
+      "name": "Rasmalai Cake",
+      "image_url": "/images/maama/083-rasmalai-cake.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 83,
+          "image_name": "Rasmalai Cake",
+          "filename": "083-rasmalai-cake.webp",
+          "image_path": "images/maama/083-rasmalai-cake.webp",
+          "image_url": "/images/maama/083-rasmalai-cake.webp",
+          "sha256": "57fb94f7d86d8996fdd25de2e483cd37d7f48d54e26e4d9b29c41875c4e94cbe"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 83,
+          "product_key": "maama-083",
+          "variant_key": "maama-083-500g",
+          "variant": "½ kg",
+          "price_inr": 400,
+          "price_paise": 40000
+        },
+        {
+          "product_id": 83,
+          "product_key": "maama-083",
+          "variant_key": "maama-083-1kg",
+          "variant": "1 kg",
+          "price_inr": 750,
+          "price_paise": 75000
+        }
+      ]
+    },
+    {
+      "product_id": 84,
+      "product_key": "maama-084",
+      "category": "Pizza",
+      "name": "Plain Cheese Pizza",
+      "image_url": "/images/maama/084-plain-cheese-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 84,
+          "image_name": "Plain Cheese Pizza",
+          "filename": "084-plain-cheese-pizza.webp",
+          "image_path": "images/maama/084-plain-cheese-pizza.webp",
+          "image_url": "/images/maama/084-plain-cheese-pizza.webp",
+          "sha256": "ba0c8afacf12bd059e787214a6dc43af4886409c160dbfae9f5bf156a2a8286f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 84,
+          "product_key": "maama-084",
+          "variant_key": "maama-084-regular",
+          "variant": "Regular",
+          "price_inr": 110,
+          "price_paise": 11000
+        }
+      ]
+    },
+    {
+      "product_id": 85,
+      "product_key": "maama-085",
+      "category": "Pizza",
+      "name": "Veg Pizza",
+      "image_url": "/images/maama/085-veg-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 85,
+          "image_name": "Veg Pizza",
+          "filename": "085-veg-pizza.webp",
+          "image_path": "images/maama/085-veg-pizza.webp",
+          "image_url": "/images/maama/085-veg-pizza.webp",
+          "sha256": "858f9990cd1ab3046b1ae070b0df826c1f29e05b97c0edb5bf9f3218524b519f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 85,
+          "product_key": "maama-085",
+          "variant_key": "maama-085-regular",
+          "variant": "Regular",
+          "price_inr": 130,
+          "price_paise": 13000
+        }
+      ]
+    },
+    {
+      "product_id": 86,
+      "product_key": "maama-086",
+      "category": "Pizza",
+      "name": "Veg Manchuria Pizza",
+      "image_url": "/images/maama/086-veg-manchuria-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 86,
+          "image_name": "Veg Manchuria Pizza",
+          "filename": "086-veg-manchuria-pizza.webp",
+          "image_path": "images/maama/086-veg-manchuria-pizza.webp",
+          "image_url": "/images/maama/086-veg-manchuria-pizza.webp",
+          "sha256": "0005b75dec2f2cd65e2d207658727709e11d0bd8b2237ad63319ccad4bef0e25"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 86,
+          "product_key": "maama-086",
+          "variant_key": "maama-086-regular",
+          "variant": "Regular",
+          "price_inr": 160,
+          "price_paise": 16000
+        }
+      ]
+    },
+    {
+      "product_id": 87,
+      "product_key": "maama-087",
+      "category": "Pizza",
+      "name": "Paneer Pizza",
+      "image_url": "/images/maama/087-paneer-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 87,
+          "image_name": "Paneer Pizza",
+          "filename": "087-paneer-pizza.webp",
+          "image_path": "images/maama/087-paneer-pizza.webp",
+          "image_url": "/images/maama/087-paneer-pizza.webp",
+          "sha256": "f671b026cd5ed480379a4a1bb92c0fa9e388ca44aaf22e042ee9f93080834d0f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 87,
+          "product_key": "maama-087",
+          "variant_key": "maama-087-regular",
+          "variant": "Regular",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 88,
+      "product_key": "maama-088",
+      "category": "Pizza",
+      "name": "Chicken Pizza",
+      "image_url": "/images/maama/088-chicken-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 88,
+          "image_name": "Chicken Pizza",
+          "filename": "088-chicken-pizza.webp",
+          "image_path": "images/maama/088-chicken-pizza.webp",
+          "image_url": "/images/maama/088-chicken-pizza.webp",
+          "sha256": "648460efdc941ef268e4f5a51490a54bc29b70a4e9e19fcc59f830374db755a9"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 88,
+          "product_key": "maama-088",
+          "variant_key": "maama-088-regular",
+          "variant": "Regular",
+          "price_inr": 170,
+          "price_paise": 17000
+        }
+      ]
+    },
+    {
+      "product_id": 89,
+      "product_key": "maama-089",
+      "category": "Pizza",
+      "name": "Chicken Manchuria Pizza",
+      "image_url": "/images/maama/089-chicken-manchuria-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 89,
+          "image_name": "Chicken Manchuria Pizza",
+          "filename": "089-chicken-manchuria-pizza.webp",
+          "image_path": "images/maama/089-chicken-manchuria-pizza.webp",
+          "image_url": "/images/maama/089-chicken-manchuria-pizza.webp",
+          "sha256": "98a1f4cfd2e1f504e6dcad3c17522c85ac1029cb2f431303610bdb729ed50dd8"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 89,
+          "product_key": "maama-089",
+          "variant_key": "maama-089-regular",
+          "variant": "Regular",
+          "price_inr": 190,
+          "price_paise": 19000
+        }
+      ]
+    },
+    {
+      "product_id": 90,
+      "product_key": "maama-090",
+      "category": "Pizza",
+      "name": "Chicken 65 Pizza",
+      "image_url": "/images/maama/090-chicken-65-pizza.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 90,
+          "image_name": "Chicken 65 Pizza",
+          "filename": "090-chicken-65-pizza.webp",
+          "image_path": "images/maama/090-chicken-65-pizza.webp",
+          "image_url": "/images/maama/090-chicken-65-pizza.webp",
+          "sha256": "a894bd6aaa27cba7bec7c8298578c0cfec3856a046543d4a0169b8361e40120c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 90,
+          "product_key": "maama-090",
+          "variant_key": "maama-090-regular",
+          "variant": "Regular",
+          "price_inr": 190,
+          "price_paise": 19000
+        }
+      ]
+    },
+    {
+      "product_id": 91,
+      "product_key": "maama-091",
+      "category": "Chaat",
+      "name": "Butter Pav Bhaji",
+      "image_url": "/images/maama/091-butter-pav-bhaji.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 91,
+          "image_name": "Butter Pav Bhaji",
+          "filename": "091-butter-pav-bhaji.webp",
+          "image_path": "images/maama/091-butter-pav-bhaji.webp",
+          "image_url": "/images/maama/091-butter-pav-bhaji.webp",
+          "sha256": "fb32efa6c614149786fbedf4d219a9db668f66d8dfce2a43da582dc238f10525"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 91,
+          "product_key": "maama-091",
+          "variant_key": "maama-091-regular",
+          "variant": "Regular",
+          "price_inr": 80,
+          "price_paise": 8000
+        }
+      ]
+    },
+    {
+      "product_id": 92,
+      "product_key": "maama-092",
+      "category": "Chaat",
+      "name": "Cheese Pav Bhaji",
+      "image_url": "/images/maama/092-cheese-pav-bhaji.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 92,
+          "image_name": "Cheese Pav Bhaji",
+          "filename": "092-cheese-pav-bhaji.webp",
+          "image_path": "images/maama/092-cheese-pav-bhaji.webp",
+          "image_url": "/images/maama/092-cheese-pav-bhaji.webp",
+          "sha256": "0948ed3759eba2f4487cf2d6e2fa67d0a5b551c41f3cecac7ed95ff0da9b5d08"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 92,
+          "product_key": "maama-092",
+          "variant_key": "maama-092-regular",
+          "variant": "Regular",
+          "price_inr": 90,
+          "price_paise": 9000
+        }
+      ]
+    },
+    {
+      "product_id": 93,
+      "product_key": "maama-093",
+      "category": "Chaat",
+      "name": "Paneer Pav Bhaji",
+      "image_url": "/images/maama/093-paneer-pav-bhaji.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 93,
+          "image_name": "Paneer Pav Bhaji",
+          "filename": "093-paneer-pav-bhaji.webp",
+          "image_path": "images/maama/093-paneer-pav-bhaji.webp",
+          "image_url": "/images/maama/093-paneer-pav-bhaji.webp",
+          "sha256": "206a9a47f2024e51e3e7a948fb4c622eb6e1552d8af6f491fc914c3b57a568c7"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 93,
+          "product_key": "maama-093",
+          "variant_key": "maama-093-regular",
+          "variant": "Regular",
+          "price_inr": 90,
+          "price_paise": 9000
+        }
+      ]
+    },
+    {
+      "product_id": 94,
+      "product_key": "maama-094",
+      "category": "Chaat",
+      "name": "Masala Pav Bhaji",
+      "image_url": "/images/maama/094-masala-pav-bhaji.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 94,
+          "image_name": "Masala Pav Bhaji",
+          "filename": "094-masala-pav-bhaji.webp",
+          "image_path": "images/maama/094-masala-pav-bhaji.webp",
+          "image_url": "/images/maama/094-masala-pav-bhaji.webp",
+          "sha256": "571bd1ece94bbb5d84b15b875ecff342ed44715a324fb0a09310ced92ae0b0df"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 94,
+          "product_key": "maama-094",
+          "variant_key": "maama-094-regular",
+          "variant": "Regular",
+          "price_inr": 70,
+          "price_paise": 7000
+        }
+      ]
+    },
+    {
+      "product_id": 95,
+      "product_key": "maama-095",
+      "category": "Chaat",
+      "name": "Pav Bhaji",
+      "image_url": "/images/maama/095-pav-bhaji.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 95,
+          "image_name": "Pav Bhaji",
+          "filename": "095-pav-bhaji.webp",
+          "image_path": "images/maama/095-pav-bhaji.webp",
+          "image_url": "/images/maama/095-pav-bhaji.webp",
+          "sha256": "50c9419c5c566da07182ab2d3a001ee9de23751d969eaa0ae6de5b5b1bfb1a2b"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 95,
+          "product_key": "maama-095",
+          "variant_key": "maama-095-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 96,
+      "product_key": "maama-096",
+      "category": "Chaat",
+      "name": "Extra Pav",
+      "image_url": "/images/maama/096-extra-pav.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 96,
+          "image_name": "Extra Pav",
+          "filename": "096-extra-pav.webp",
+          "image_path": "images/maama/096-extra-pav.webp",
+          "image_url": "/images/maama/096-extra-pav.webp",
+          "sha256": "50d224a4f3f9a6378512cf0da582a0a5ec794c10eb1911e093985463ffeafa4a"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 96,
+          "product_key": "maama-096",
+          "variant_key": "maama-096-regular",
+          "variant": "Regular",
+          "price_inr": 25,
+          "price_paise": 2500
+        }
+      ]
+    },
+    {
+      "product_id": 97,
+      "product_key": "maama-097",
+      "category": "Chaat",
+      "name": "Vada Pav (single)",
+      "image_url": "/images/maama/097-vada-pav-single.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 97,
+          "image_name": "Vada Pav (single)",
+          "filename": "097-vada-pav-single.webp",
+          "image_path": "images/maama/097-vada-pav-single.webp",
+          "image_url": "/images/maama/097-vada-pav-single.webp",
+          "sha256": "23da7cbbd1ce8a2d8ed45f7066b42c289890e4e32651fe2abe50257d8b12c57e"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 97,
+          "product_key": "maama-097",
+          "variant_key": "maama-097-regular",
+          "variant": "Regular",
+          "price_inr": 30,
+          "price_paise": 3000
+        }
+      ]
+    },
+    {
+      "product_id": 98,
+      "product_key": "maama-098",
+      "category": "Chaat",
+      "name": "Vada Pav (plate)",
+      "image_url": "/images/maama/098-vada-pav-plate.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 98,
+          "image_name": "Vada Pav (plate)",
+          "filename": "098-vada-pav-plate.webp",
+          "image_path": "images/maama/098-vada-pav-plate.webp",
+          "image_url": "/images/maama/098-vada-pav-plate.webp",
+          "sha256": "68fefb7c4d61b1cb20f2074750d5ce342138e21b016b1e1f0e5e535f6a19476c"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 98,
+          "product_key": "maama-098",
+          "variant_key": "maama-098-regular",
+          "variant": "Regular",
+          "price_inr": 50,
+          "price_paise": 5000
+        }
+      ]
+    },
+    {
+      "product_id": 99,
+      "product_key": "maama-099",
+      "category": "Chaat",
+      "name": "Samosa Chaat",
+      "image_url": "/images/maama/099-samosa-chaat.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 99,
+          "image_name": "Samosa Chaat",
+          "filename": "099-samosa-chaat.webp",
+          "image_path": "images/maama/099-samosa-chaat.webp",
+          "image_url": "/images/maama/099-samosa-chaat.webp",
+          "sha256": "4c7bc04116db1ea6936dcc80182a85b84c818ab90e1229d33d3558dace3359b2"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 99,
+          "product_key": "maama-099",
+          "variant_key": "maama-099-regular",
+          "variant": "Regular",
+          "price_inr": 50,
+          "price_paise": 5000
+        }
+      ]
+    },
+    {
+      "product_id": 100,
+      "product_key": "maama-100",
+      "category": "Chaat",
+      "name": "Papdi Chaat",
+      "image_url": "/images/maama/100-papdi-chaat.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 100,
+          "image_name": "Papdi Chaat",
+          "filename": "100-papdi-chaat.webp",
+          "image_path": "images/maama/100-papdi-chaat.webp",
+          "image_url": "/images/maama/100-papdi-chaat.webp",
+          "sha256": "8726a5a9457f83c65204bb8f798908eece9f42f48848d451620dcf4fcefbfbe7"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 100,
+          "product_key": "maama-100",
+          "variant_key": "maama-100-regular",
+          "variant": "Regular",
+          "price_inr": 50,
+          "price_paise": 5000
+        }
+      ]
+    },
+    {
+      "product_id": 101,
+      "product_key": "maama-101",
+      "category": "Chaat",
+      "name": "Alu Cutlet",
+      "image_url": "/images/maama/101-alu-cutlet.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 101,
+          "image_name": "Alu Cutlet",
+          "filename": "101-alu-cutlet.webp",
+          "image_path": "images/maama/101-alu-cutlet.webp",
+          "image_url": "/images/maama/101-alu-cutlet.webp",
+          "sha256": "43b3dc229e74850557796d6ecc2f002fdde5fab228fd4bc997b31cc04e80cbb8"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 101,
+          "product_key": "maama-101",
+          "variant_key": "maama-101-regular",
+          "variant": "Regular",
+          "price_inr": 50,
+          "price_paise": 5000
+        }
+      ]
+    },
+    {
+      "product_id": 102,
+      "product_key": "maama-102",
+      "category": "Chaat",
+      "name": "Dhai Puri",
+      "image_url": "/images/maama/102-dhai-puri.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 102,
+          "image_name": "Dhai Puri",
+          "filename": "102-dhai-puri.webp",
+          "image_path": "images/maama/102-dhai-puri.webp",
+          "image_url": "/images/maama/102-dhai-puri.webp",
+          "sha256": "f77fa8b19deb0648fd60b35d784ba9897b44eff3e8997ab8297a6f4342fea104"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 102,
+          "product_key": "maama-102",
+          "variant_key": "maama-102-regular",
+          "variant": "Regular",
+          "price_inr": 40,
+          "price_paise": 4000
+        }
+      ]
+    },
+    {
+      "product_id": 103,
+      "product_key": "maama-103",
+      "category": "Chaat",
+      "name": "Masala Puri",
+      "image_url": "/images/maama/103-masala-puri.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 103,
+          "image_name": "Masala Puri",
+          "filename": "103-masala-puri.webp",
+          "image_path": "images/maama/103-masala-puri.webp",
+          "image_url": "/images/maama/103-masala-puri.webp",
+          "sha256": "e8b86885dd7c8adbbaa13abe740e308a5b42d1646a8f65db31684ff6bf10b68f"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 103,
+          "product_key": "maama-103",
+          "variant_key": "maama-103-regular",
+          "variant": "Regular",
+          "price_inr": 40,
+          "price_paise": 4000
+        }
+      ]
+    },
+    {
+      "product_id": 104,
+      "product_key": "maama-104",
+      "category": "Chaat",
+      "name": "Sev Puri",
+      "image_url": "/images/maama/104-sev-puri.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 104,
+          "image_name": "Sev Puri",
+          "filename": "104-sev-puri.webp",
+          "image_path": "images/maama/104-sev-puri.webp",
+          "image_url": "/images/maama/104-sev-puri.webp",
+          "sha256": "aeebc2d1ea067016b0e9b2367186ee011d1e360412abcf876cec22eb89aa799b"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 104,
+          "product_key": "maama-104",
+          "variant_key": "maama-104-regular",
+          "variant": "Regular",
+          "price_inr": 40,
+          "price_paise": 4000
+        }
+      ]
+    },
+    {
+      "product_id": 105,
+      "product_key": "maama-105",
+      "category": "Chaat",
+      "name": "Bhel Puri",
+      "image_url": "/images/maama/105-bhel-puri.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 105,
+          "image_name": "Bhel Puri",
+          "filename": "105-bhel-puri.webp",
+          "image_path": "images/maama/105-bhel-puri.webp",
+          "image_url": "/images/maama/105-bhel-puri.webp",
+          "sha256": "5a129a1b0d95dde66542cd8f133fe2b738f67f8f19d1f57dfa6d2a3f52fb4857"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 105,
+          "product_key": "maama-105",
+          "variant_key": "maama-105-regular",
+          "variant": "Regular",
+          "price_inr": 40,
+          "price_paise": 4000
+        }
+      ]
+    },
+    {
+      "product_id": 106,
+      "product_key": "maama-106",
+      "category": "Chaat",
+      "name": "Ghee Papidi Chaat",
+      "image_url": "/images/maama/106-ghee-papidi-chaat.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 106,
+          "image_name": "Ghee Papidi Chaat",
+          "filename": "106-ghee-papidi-chaat.webp",
+          "image_path": "images/maama/106-ghee-papidi-chaat.webp",
+          "image_url": "/images/maama/106-ghee-papidi-chaat.webp",
+          "sha256": "5733fb14aca4eca605e9ad02d2c2f829575e00ecadb30379659c72d59c7818e9"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 106,
+          "product_key": "maama-106",
+          "variant_key": "maama-106-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 107,
+      "product_key": "maama-107",
+      "category": "Chaat",
+      "name": "Ghee Samosa Chaat",
+      "image_url": "/images/maama/107-ghee-samosa-chaat.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 107,
+          "image_name": "Ghee Samosa Chaat",
+          "filename": "107-ghee-samosa-chaat.webp",
+          "image_path": "images/maama/107-ghee-samosa-chaat.webp",
+          "image_url": "/images/maama/107-ghee-samosa-chaat.webp",
+          "sha256": "e3e1c471f774db321267585cdf6c8b6037f7491dd4b2dcd88f42936a427b77b4"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 107,
+          "product_key": "maama-107",
+          "variant_key": "maama-107-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 108,
+      "product_key": "maama-108",
+      "category": "Chaat",
+      "name": "Ghee Alu Chaat",
+      "image_url": "/images/maama/108-ghee-alu-chaat.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 108,
+          "image_name": "Ghee Alu Chaat",
+          "filename": "108-ghee-alu-chaat.webp",
+          "image_path": "images/maama/108-ghee-alu-chaat.webp",
+          "image_url": "/images/maama/108-ghee-alu-chaat.webp",
+          "sha256": "6bf4dc2907d91086d0cb38f745f5ab2e4accbb5705711ea6d29a5855a8c11ce6"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 108,
+          "product_key": "maama-108",
+          "variant_key": "maama-108-regular",
+          "variant": "Regular",
+          "price_inr": 60,
+          "price_paise": 6000
+        }
+      ]
+    },
+    {
+      "product_id": 109,
+      "product_key": "maama-109",
+      "category": "Chaat",
+      "name": "Pani Puri (8 pieces)",
+      "image_url": "/images/maama/109-pani-puri-8-pieces.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 109,
+          "image_name": "Pani Puri (8 pieces)",
+          "filename": "109-pani-puri-8-pieces.webp",
+          "image_path": "images/maama/109-pani-puri-8-pieces.webp",
+          "image_url": "/images/maama/109-pani-puri-8-pieces.webp",
+          "sha256": "2be3e700363608a8f3e4629860583e1831a68ddc7783de6d7eb08a1a394ba821"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 109,
+          "product_key": "maama-109",
+          "variant_key": "maama-109-regular",
+          "variant": "Regular",
+          "price_inr": 25,
+          "price_paise": 2500
+        }
+      ]
+    },
+    {
+      "product_id": 110,
+      "product_key": "maama-110",
+      "category": "Chaat",
+      "name": "Sweet Puri (8 pieces)",
+      "image_url": "/images/maama/110-sweet-puri-8-pieces.webp",
+      "image_count": 1,
+      "images": [
+        {
+          "product_id": 110,
+          "image_name": "Sweet Puri (8 pieces)",
+          "filename": "110-sweet-puri-8-pieces.webp",
+          "image_path": "images/maama/110-sweet-puri-8-pieces.webp",
+          "image_url": "/images/maama/110-sweet-puri-8-pieces.webp",
+          "sha256": "228151613e2499995301052798e7d6e4462f72206efe60f0bd1e6da915170722"
+        }
+      ],
+      "variants": [
+        {
+          "product_id": 110,
+          "product_key": "maama-110",
+          "variant_key": "maama-110-regular",
+          "variant": "Regular",
+          "price_inr": 25,
+          "price_paise": 2500
+        }
+      ]
+    }
+  ]
+}
