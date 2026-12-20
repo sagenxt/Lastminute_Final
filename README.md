@@ -50,7 +50,62 @@ All eight accounts are created by the local seed. Staff, Owner and Admin account
 
 These are disposable development credentials. `scripts/seed-demo.mjs` refuses non-local Supabase URLs and production mode.
 
-For isolated QA deployments, `NEXT_PUBLIC_ALLOW_QA_SIGNUPS=true` lets customers create accounts with configured Supabase test phone numbers. It defaults to false and must remain unset outside QA. Supabase test phone mappings skip SMS delivery only for the listed numbers.
+Keep `NEXT_PUBLIC_ALLOW_QA_SIGNUPS` unset for this QA setup. Vercel Preview blocks the app's phone OTP flow, including signup.
+
+## Quick Demo Login (isolated QA only)
+
+This feature is disabled unless the server is running in a Vercel Preview deployment with `QA_DEMO_ENABLED=true`, the exact HTTPS `QA_DEMO_ORIGIN`, and `QA_DEMO_SUPABASE_URL` matching `NEXT_PUBLIC_SUPABASE_URL`. It is unavailable in Vercel production, including when the flag is set. Use a separate Supabase project containing only disposable QA data; these settings do not independently prove a project is isolated. Never configure this feature or its secrets in production.
+
+In Preview-only server environment settings, configure `QA_DEMO_TESTER_IDS` as a JSON array of authorized testers' Supabase Auth user IDs. Testers first sign in normally with their own account, open the account menu and unlock **Switch QA persona**. Their verified tester authorization is held in an HTTP-only cookie for up to 15 minutes; after expiry, sign in with the tester account again. Signing out clears that authorization and the current persona session. Removing a tester ID disables future selections immediately. All chosen personas use their own Supabase sessions and database permissions.
+
+Set `QA_DEMO_ACCOUNTS` to a server-only JSON object keyed by `admin`, `owner`, `alkapuri`, `kothapet`, `mansoorabad`, `uppal`, `customer1`, and `customer2`. A team entry has `method: "password"`, `email`, `password`, and the account's Supabase Auth `userId`. Each branch staff entry also requires its `branchId`. Each customer entry has `method: "password"`, `phone` (E.164), `password`, and `userId`. Configure `customer1` for `+919000000001` and `customer2` for `+919000000002`, using their existing IDs. Keep this object out of source control and never use a `NEXT_PUBLIC_` prefix. Unconfigured cards report that they are unavailable.
+
+The existing QA branch accounts are `staff1@lastminute.local` (Uppal), `staff2@lastminute.local` (Mansoorabad), `staff3@lastminute.local` (Kothapet), and `staff4@lastminute.local` (Alkapuri). Configure each matching account's credentials, user ID and branch ID in Preview. Each account must have only active staff memberships for its corresponding branch; the server verifies the configured email, role, memberships and branch slug before installing its session. Do not assign owner or admin accounts to branch cards. The owner, admin and customer cards should use the existing QA accounts.
+
+For example, fill these placeholders privately using the generated password file and the existing branch IDs from the QA database. Choose the existing admin and owner accounts intended for the cards; the rotation file contains both variants of each, but only one of each is used by these cards:
+
+```json
+{
+  "admin": { "method": "password", "email": "<admin email>", "password": "<admin password>", "userId": "<admin user ID>" },
+  "owner": { "method": "password", "email": "<owner email>", "password": "<owner password>", "userId": "<owner user ID>" },
+  "uppal": { "method": "password", "email": "staff1@lastminute.local", "password": "<staff 1 password>", "userId": "<staff 1 user ID>", "branchId": "<Uppal branch ID>" },
+  "mansoorabad": { "method": "password", "email": "staff2@lastminute.local", "password": "<staff 2 password>", "userId": "<staff 2 user ID>", "branchId": "<Mansoorabad branch ID>" },
+  "kothapet": { "method": "password", "email": "staff3@lastminute.local", "password": "<staff 3 password>", "userId": "<staff 3 user ID>", "branchId": "<Kothapet branch ID>" },
+  "alkapuri": { "method": "password", "email": "staff4@lastminute.local", "password": "<staff 4 password>", "userId": "<staff 4 user ID>", "branchId": "<Alkapuri branch ID>" },
+  "customer1": { "method": "password", "phone": "+919000000001", "password": "<customer 1 password>", "userId": "<customer 1 user ID>" },
+  "customer2": { "method": "password", "phone": "+919000000002", "password": "<customer 2 password>", "userId": "<customer 2 user ID>" }
+}
+```
+
+Both customer cards use the existing accounts' phone numbers and passwords; they do not request SMS. Vercel Preview builds also block the normal phone-OTP sign-in button. Production's normal customer OTP flow is unchanged. This app-level block is not sufficient by itself: clients can call Supabase Auth directly.
+
+**Before QA testing**, confirm the hosted project is isolated from production, disconnect or replace all real SMS provider credentials and delivery hooks in that QA project with a verified non-delivering configuration, and ensure no other service connected to QA can send messages. In Vercel Preview set `WHATSAPP_DELIVERY_MODE=disabled`, do not configure live Meta credentials, and check that no external sender or already-running job can send from QA. Verify these safeguards before enabling tester access; the repository cannot enforce settings in Supabase or external services.
+
+### Preparing QA credential rotation
+
+The separate `scripts/rotate-qa-credentials.mjs` is **not run automatically**. It changes only the passwords of the ten existing QA users; it does not change their IDs, roles, data, session settings or test OTP mappings. It does not require OTP values or OTP-management permissions. The read-only management token is used solely to back up the existing Auth configuration before changing passwords.
+
+1. Confirm project `grwckivczpaigoinfgon` is isolated QA, and complete the non-delivering SMS and WhatsApp safeguards above.
+2. In your Supabase account's **Access Tokens** settings, create a token scoped to this QA project with **Auth config: Read only** access (`auth_config_read`). In that QA project's **Settings → API Keys**, obtain its secret/service-role key, not the public anon key. These are different credentials. Do not paste either into chat or put them in a command, source control or shell history. Revoke the temporary management token after use.
+3. Open Terminal on your Mac in the LastMinute project folder. When ready, run:
+
+   ```bash
+   node scripts/rotate-qa-credentials.mjs
+   ```
+
+4. The tool shows the prefilled project and URL and privately prompts for the two administrative credentials. Input is not displayed. Review the project and safeguards; type the exact confirmation shown only if you intend to change live QA passwords. Press Enter instead to cancel.
+5. Before updating passwords, the tool saves the Management API Auth configuration response and the replacement passwords in separate owner-only files under `~/.lastminute-qa/`, outside the repository. Treat both files as secrets. The configuration backup may omit or mask provider secrets and does **not** contain old user passwords or database data; keep separate secure backups as required.
+6. If a request fails or times out, some updates may have succeeded. Keep the protected files, verify every account before retrying, and securely distribute credentials only through an approved secret manager. Existing sessions may need separate revocation.
+7. Configure the Preview-only `QA_DEMO_ACCOUNTS` with the new passwords and existing IDs. Verify both customer cards sign in as their original users and that their order history remains intact.
+8. Only after both password logins work, and after confirming real SMS delivery is blocked, open the QA project's **Authentication → Sign In / Providers → Phone** settings. Remove only the two exposed QA test-phone mappings, preserve unrelated mappings and settings, save, and verify the two are absent. Do not make this change in production. Keep the protected backup until the change is verified.
+
+No hosted changes occur until the tool is run and confirmed. No migrations are involved.
+
+### Vercel Preview configuration
+
+Before any deployment, confirm that the selected Supabase project is isolated QA, and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to that project's URL and publishable/anon key. Configure `QA_DEMO_ENABLED`, `QA_DEMO_ORIGIN`, `QA_DEMO_SUPABASE_URL`, `QA_DEMO_TESTER_IDS`, and `QA_DEMO_ACCOUNTS` as described above, restricted to Preview. The origin must exactly match the HTTPS URL used by testers. Supply the newly rotated passwords only through the Preview server environment, and verify all IDs and branch IDs there. Keep `NEXT_PUBLIC_ALLOW_QA_SIGNUPS` unset. Ensure Vercel exposes `NEXT_PUBLIC_VERCEL_ENV=preview` to the Preview build.
+
+Set `WHATSAPP_DELIVERY_MODE=disabled` to prevent sending; the service-role key and Meta credentials are not required for disabled WhatsApp. Configure Supabase Auth's site URL and redirect allowlist for the approved QA origin if using password recovery. A Vercel project, GitLab access and a Preview deployment still need to be set up and verified; do not assume project isolation merely from its name.
 
 ## Install on mobile or desktop
 
@@ -116,6 +171,7 @@ Customers can opt in or out for their selected branch in the account menu. A ver
 - `npm run test:menu` — food classification, filtering, and price-sorting tests
 - `node --test scripts/test-item-images.mjs scripts/test-item-image-api.mjs` — item image validation, conversion and upload failure tests
 - `node --test scripts/test-seed-config.mjs` — local demo credential configuration test
+- `node --test scripts/test-qa-demo.mjs scripts/test-qa-rotation.mjs` — QA demo authorization, branch scope and mocked rotation tests
 - `node --test scripts/test-deals.mjs` — deal form validation and default end-time tests
 - `node --test scripts/test-whatsapp.mjs` — test-only Meta transport, configuration, and delivery-result tests
 - `npm run db:reset` — reset the local Supabase database

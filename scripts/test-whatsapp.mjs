@@ -49,6 +49,16 @@ test("live delivery is prohibited outside Vercel production", () => {
   assert.match(whatsappConfiguration().error, /only on the Vercel production deployment/);
 });
 
+test("a Preview worker never contacts Meta even if live delivery is configured", async () => {
+  configure("live", "production", "preview");
+  const calls = mockClient();
+  let requests = 0;
+  globalThis.fetch = async () => { requests++; throw new Error("Meta must not be contacted"); };
+  assert.equal(await deliverNextWhatsappRecipient("job"), true);
+  assert.equal(requests, 0);
+  assert.equal(calls[1].args.p_status, "failed");
+});
+
 test("test mode records a simulated result without contacting Meta", async () => {
   configure("test");
   const calls = mockClient();

@@ -12,6 +12,7 @@ import CatalogueManager from "@/app/catalogue-manager";
 import TeamMenu from "@/app/team-menu";
 import WhatsAppSettings from "@/app/whatsapp-settings";
 import WhatsAppConsent from "@/app/whatsapp-consent";
+import QuickDemo from "@/app/quick-demo";
 import { filterAndSortMenu, rupees, startingPrice, type FoodFilter, type MenuProduct, type MenuVariant, type PriceSort } from "@/lib/menu";
 
 const statusLabels: Record<string, string> = {
@@ -245,6 +246,8 @@ export default function Home() {
   );
   const [sessionRetry, setSessionRetry] = useState(0);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [qaAvailable, setQaAvailable] = useState(false);
+  const [qaOpen, setQaOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const sessionVersion = useRef(0);
@@ -299,6 +302,8 @@ export default function Home() {
     setUser(null);
     setSessionStatus("signed-out");
     setAccountOpen(false);
+    setQaAvailable(false);
+    setQaOpen(false);
     setOrders([]);
     setCart({});
     setCartPrices({});
@@ -540,6 +545,10 @@ export default function Home() {
     setMessage("");
     try {
       if (isPhoneLogin(login)) {
+        if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
+          setMessage("SMS sign-in is disabled in QA. Authorized testers can use Quick Demo Login.");
+          return;
+        }
         const cleanedLogin = login.replace(/[^\d+]/g, "");
         const phone = cleanedLogin.startsWith("+") ? cleanedLogin : `+91${cleanedLogin}`;
         if (!otpSent) {
@@ -576,6 +585,10 @@ export default function Home() {
     setMessage("");
     signOutObserved.current = false;
     try {
+      if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
+        const response = await fetch("/api/qa-demo", { method: "DELETE" });
+        if (!response.ok) throw new Error("Could not end QA tester access.");
+      }
       const { error } = await supabase.auth.signOut({ scope: "local" });
       if (error) {
         console.error("Sign-out failed", error);
@@ -817,12 +830,14 @@ export default function Home() {
               {user.phone || user.email ? <span>{user.phone ?? user.email}</span> : null}
               <span className="account-role">{persona}</span>
               {persona === "customer" && branchId ? <WhatsAppConsent key={branchId} branchId={branchId} branchName={selectedBranchName} /> : null}
+              {qaAvailable ? <button type="button" className="text-button" onClick={() => { setQaOpen(true); setAccountOpen(false); }}>Switch QA persona</button> : null}
               <button type="button" className="text-button" disabled={signingOut} onClick={() => void signOut()}>{signingOut ? "Signing out…" : "Sign out"}</button>
             </div> : null}
           </div> : null}
         </div>
       </header>
 
+      {user ? <QuickDemo open={qaOpen} onClose={() => setQaOpen(false)} onAvailability={setQaAvailable} /> : null}
       {message || initializationError ? <p className="notice" role="status">{message || initializationError}</p> : null}
       {installHelp ? (
         <div className="install-help-backdrop" onClick={() => setInstallHelp(null)}>
