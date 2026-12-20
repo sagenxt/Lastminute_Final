@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321";
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const password = process.env.LOCAL_DEMO_PASSWORD;
 const host = new URL(url).hostname;
 
 if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1"].includes(host)) {
@@ -10,6 +11,9 @@ if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1"].
 }
 if (!serviceKey) {
   throw new Error("Set SUPABASE_SERVICE_ROLE_KEY from `supabase status -o env` before seeding.");
+}
+if (!password || password.length < 8) {
+  throw new Error("Set LOCAL_DEMO_PASSWORD to a local-only password of at least 8 characters before seeding.");
 }
 
 const supabase = createClient(url, serviceKey, {
@@ -23,10 +27,9 @@ const branches = [
   "33333333-3333-4333-8333-333333333333",
   "33333333-3333-4333-8333-333333333334",
 ];
-const password = "LastMinuteDemo!2026";
 const users = [
-  { persona: "Customer", phone: "+919000000001", name: "Demo Customer 1", otp: "111111" },
-  { persona: "Customer", phone: "+919000000002", name: "Demo Customer 2", otp: "222222" },
+  { persona: "Customer", phone: "+919000000001", name: "Demo Customer 1" },
+  { persona: "Customer", phone: "+919000000002", name: "Demo Customer 2" },
   { persona: "Staff", email: "staff1@lastminute.local", name: "Demo Staff 1", branchId: branches[0] },
   { persona: "Staff", email: "staff2@lastminute.local", name: "Demo Staff 2", branchId: branches[1] },
   { persona: "Owner", email: "owner1@lastminute.local", name: "Demo Owner 1" },
@@ -219,7 +222,7 @@ for (const product of catalogue.products) {
 }
 
 console.log("Demo accounts created/updated (local only):");
-for (const { persona, email, phone, otp, name } of users) {
-  console.log(`${persona}: ${name} | ${email ?? phone} | ${phone ? `OTP ${otp}` : `Password ${password}`}`);
+for (const { persona, email, phone, name } of users) {
+  console.log(`${persona}: ${name} | ${email ?? phone}`);
 }
 console.log(`Imported ${catalogue.products.length} products across ${categories.size} categories.`);

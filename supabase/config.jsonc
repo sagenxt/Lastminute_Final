@@ -314,8 +314,8 @@
       // Use pre-defined map of phone number to OTP for testing.
       // Keys are the phone number with country code and without the + prefix.
       "test_otp": {
-        "919000000001": "111111",
-        "919000000002": "222222"
+        "919000000001": "env(LOCAL_DEMO_OTP_1)",
+        "919000000002": "env(LOCAL_DEMO_OTP_2)"
       },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.

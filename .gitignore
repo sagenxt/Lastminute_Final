@@ -23,6 +23,11 @@
 # misc
 .DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
+/eval "$(ssh-agent -s)"
+/eval "$(ssh-agent -s)".pub
 
 # debug
 npm-debug.log*
@@ -40,3 +45,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/.swc

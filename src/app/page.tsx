@@ -3,7 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { createBrowserClient } from "@supabase/ssr";
+import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import DealManager from "@/app/deal-manager";
+import FoodTypeManager from "@/app/food-type-manager";
+import FoodTypeLabel from "@/app/food-type-label";
+import CatalogueManager from "@/app/catalogue-manager";
+import TeamMenu from "@/app/team-menu";
+import WhatsAppSettings from "@/app/whatsapp-settings";
+import WhatsAppConsent from "@/app/whatsapp-consent";
+import { filterAndSortMenu, rupees, startingPrice, type FoodFilter, type MenuProduct, type MenuVariant, type PriceSort } from "@/lib/menu";
 
 const statusLabels: Record<string, string> = {
   submitted: "Submitted",
@@ -36,19 +45,22 @@ function subscribeToInstallStatus(onChange: () => void) {
   };
 }
 
+function subscribeToReducedMotion(onChange: () => void) {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  preference.addEventListener("change", onChange);
+  return () => preference.removeEventListener("change", onChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function isAppleMobileBrowser() {
   return typeof navigator !== "undefined" &&
     (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 }
 
-type MenuProduct = {
-  id: string;
-  name: string;
-  image_path: string | null;
-  categories: { name: string; sort_order: number } | null;
-  product_variants: Array<{ id: string; name: string; price_paise: number; available: boolean }>;
-};
 type Order = {
   id: string;
   status: string;
@@ -69,6 +81,80 @@ type BranchSettings = {
   is_ordering_open: boolean;
   status: "draft" | "published" | "paused" | "archived";
 };
+
+function StoreHero({
+  images,
+  branchName,
+  onExplore,
+  hasDeals,
+  onDeals,
+}: {
+  images: { name: string; image: string }[];
+  branchName: string;
+  onExplore: () => void;
+  hasDeals: boolean;
+  onDeals: () => void;
+}) {
+  const [selected, setSelected] = useState(0);
+  const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, getReducedMotionSnapshot, () => true);
+  const index = Math.min(selected, Math.max(images.length - 1, 0));
+  const current = images[index] ?? { name: "", image: "/images/maama/001-veg-puff.webp" };
+
+  useEffect(() => {
+    if (images.length < 2 || reducedMotion) return;
+    const timer = window.setTimeout(() => {
+      setSelected((value) => (Math.min(value, images.length - 1) + 1) % images.length);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [selected, images.length, reducedMotion]);
+
+  return (
+    <section className="store-hero" aria-label="Bakery images" aria-roledescription="carousel">
+      <div className="store-hero-copy">
+        <p className="eyebrow">Maama Bakers · {branchName}</p>
+        <h1>Fresh bakes,<br /><em>ready for pickup.</em></h1>
+        <p>Find something good at your neighbourhood bakery.</p>
+        <div className="hero-actions">
+          <a className="primary-button" href="#menu" onClick={onExplore}>Explore menu →</a>
+          {hasDeals ? <button type="button" className="hero-deals" onClick={onDeals}>Hot Deals</button> : null}
+        </div>
+      </div>
+      <div className="store-hero-image">
+        <Image src={current.image} alt={current.name} width={400} height={400} loading="eager" />
+      </div>
+    </section>
+  );
+}
+
+function QuantityControl({
+  productName,
+  quantity,
+  maxQuantity,
+  onChange,
+}: {
+  productName: string;
+  quantity: number;
+  maxQuantity: number;
+  onChange: (change: number) => void;
+}) {
+  if (quantity === 0) {
+    return <button className="add-button" aria-label={`Add one ${productName}`} onClick={() => onChange(1)}>Add +</button>;
+  }
+  return (
+    <div className="stepper">
+      <button aria-label={`Remove one ${productName}`} onClick={() => onChange(-1)}>−</button>
+      <span>{quantity}</span>
+      <button aria-label={`Add one ${productName}`} disabled={quantity >= maxQuantity} onClick={() => onChange(1)}>+</button>
+    </div>
+  );
+}
+
+function VariantPrice({ variant }: { variant: MenuVariant }) {
+  return <>
+    <b>{rupees(variant.price_paise)}</b>
+    {variant.deal ? <><s aria-label={`Regular price ${rupees(variant.regular_price_paise)}`}>{rupees(variant.regular_price_paise)}</s><small className="deal-label">{variant.deal.title}</small></> : null}
+  </>;
+}
 
 function BranchEditor({
   branch,
@@ -124,12 +210,6 @@ function getClient() {
   return createBrowserClient(url, key);
 }
 
-function rupees(paise: number) {
-  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(
-    paise / 100,
-  );
-}
-
 function getLoginErrorMessage(error: unknown) {
   const message = error instanceof Error ? error.message : "";
   if (/failed to fetch|networkerror|load failed/i.test(message)) {
@@ -160,6 +240,15 @@ export default function Home() {
     }
   });
   const [user, setUser] = useState<{ id: string; email?: string; phone?: string; displayName?: string } | null>(null);
+  const [sessionStatus, setSessionStatus] = useState<"checking" | "ready" | "signed-out" | "error">(
+    supabase ? "checking" : "signed-out",
+  );
+  const [sessionRetry, setSessionRetry] = useState(0);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
+  const sessionVersion = useRef(0);
+  const signOutObserved = useRef(false);
   const [persona, setPersona] = useState("customer");
   const [branches, setBranches] = useState<BranchOption[]>([]);
   const [login, setLogin] = useState("");
@@ -169,6 +258,11 @@ export default function Home() {
   const [otpSent, setOtpSent] = useState(false);
   const [branchId, setBranchId] = useState("");
   const [products, setProducts] = useState<MenuProduct[]>([]);
+  const [menuCategory, setMenuCategory] = useState("");
+  const [menuSearch, setMenuSearch] = useState("");
+  const [menuFood, setMenuFood] = useState<FoodFilter>("all");
+  const [menuSort, setMenuSort] = useState<PriceSort>("default");
+  const [menuRefresh, setMenuRefresh] = useState(0);
   const [pickupSlots, setPickupSlots] = useState<PickupSlot[]>([]);
   const [selectedPickupSlotId, setSelectedPickupSlotId] = useState("");
   const [customerName, setCustomerName] = useState("");
@@ -178,10 +272,11 @@ export default function Home() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [branchSettings, setBranchSettings] = useState<BranchSettings[]>([]);
   const [cart, setCart] = useState<Record<string, number>>({});
+  const [cartPrices, setCartPrices] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(false);
   const [menuLoading, setMenuLoading] = useState(true);
   const [message, setMessage] = useState("");
-  const [view, setView] = useState<"menu" | "orders" | "branches">("menu");
+  const [view, setView] = useState<"menu" | "team-menu" | "deals" | "orders" | "branches" | "manage-deals" | "food-types" | "items" | "whatsapp">("menu");
   const [forgotPassword, setForgotPassword] = useState(false);
   const pendingOrder = useRef<{ signature: string; key: string } | null>(null);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
@@ -191,38 +286,87 @@ export default function Home() {
   const isIOS = isAppleMobileBrowser();
 
   const loadOrders = useCallback(async () => {
+    const version = sessionVersion.current;
     const response = await fetch("/api/orders", { cache: "no-store" });
     if (response.ok) {
       const payload = (await response.json()) as { orders: Order[] };
-      setOrders(payload.orders);
+      if (version === sessionVersion.current) setOrders(payload.orders);
     }
+  }, []);
+
+  const clearSessionView = useCallback(() => {
+    sessionVersion.current += 1;
+    setUser(null);
+    setSessionStatus("signed-out");
+    setAccountOpen(false);
+    setOrders([]);
+    setCart({});
+    setCartPrices({});
+    setProducts([]);
+    setBranches([]);
+    setBranchId("");
+    setSelectedPickupSlotId("");
+    setCustomCake(false);
+    setPersona("customer");
+    setView("menu");
+    pendingOrder.current = null;
   }, []);
 
   useEffect(() => {
     if (!supabase) return;
-    void supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) return;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        signOutObserved.current = true;
+        clearSessionView();
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [supabase, clearSessionView]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    const version = sessionVersion.current;
+    const isCurrent = () => active && version === sessionVersion.current;
+    void supabase.auth.getUser().then(async ({ data, error: authError }) => {
+      if (!isCurrent()) return;
+      if (authError && !isAuthSessionMissingError(authError)) {
+        console.error("Session verification failed", authError);
+        setSessionStatus("error");
+        return;
+      }
+      if (!data.user) {
+        setSessionStatus("signed-out");
+        return;
+      }
       setUser({
         id: data.user.id,
         email: data.user.email,
         phone: data.user.phone,
         displayName: data.user.user_metadata.display_name,
       });
+      setSessionStatus("ready");
       setCustomerName(data.user.user_metadata.display_name ?? "");
-      const { data: role, error } = await supabase.rpc("get_my_persona");
-      if (!error) {
+      try {
+        const { data: role, error } = await supabase.rpc("get_my_persona");
+        if (error) throw error;
+        if (!isCurrent()) return;
         setPersona(role);
         const branchesResponse = await fetch("/api/branches", { cache: "no-store" });
         const branchPayload = (await branchesResponse.json()) as { branches?: BranchSettings[]; error?: string };
+        if (!isCurrent()) return;
         if (branchesResponse.ok) {
           setBranches(branchPayload.branches ?? []);
-          const preferredBranch = window.localStorage.getItem("lastminute.branch");
+          const link = new URL(window.location.href);
+          const linkedBranch = role === "customer" && link.searchParams.get("view") === "deals" ? link.searchParams.get("branch") : null;
+          const preferredBranch = linkedBranch ?? window.localStorage.getItem("lastminute.branch");
           const availableBranches = branchPayload.branches ?? [];
           setBranchId(
             availableBranches.some((branch) => branch.id === preferredBranch)
               ? preferredBranch!
               : availableBranches[0]?.id ?? "",
           );
+          if (role === "customer" && link.searchParams.get("view") === "deals") setView("deals");
           if (role === "customer" && availableBranches.length === 0) {
             setMessage("No pickup locations are currently available.");
             setMenuLoading(false);
@@ -230,10 +374,36 @@ export default function Home() {
         } else {
           setMessage(branchPayload.error ?? "Could not load branches.");
         }
+        await loadOrders();
+      } catch (error) {
+        console.error("Workspace initialization failed", error);
+        if (isCurrent()) setMessage("Could not load your workspace. Please refresh and try again.");
       }
-      await loadOrders();
+    }).catch((error: unknown) => {
+      console.error("Session verification failed", error);
+      if (isCurrent()) setSessionStatus("error");
     });
-  }, [supabase, loadOrders]);
+    return () => { active = false; };
+  }, [supabase, loadOrders, sessionRetry]);
+
+  useEffect(() => {
+    if (!accountOpen) return;
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !accountRef.current?.contains(event.target)) setAccountOpen(false);
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setAccountOpen(false);
+        accountRef.current?.querySelector("button")?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountOpen]);
 
   useEffect(() => {
     const handleInstallAvailable = (event: Event) => {
@@ -274,43 +444,93 @@ export default function Home() {
   useEffect(() => {
     if (!user || persona !== "customer" || !branchId) return;
     const controller = new AbortController();
-    void fetch(`/api/menu?branchId=${branchId}`, { signal: controller.signal })
+    let running = false;
+    function refresh() {
+      if (running) return;
+      running = true;
+      void fetch(`/api/menu?branchId=${branchId}`, { cache: "no-store", signal: controller.signal })
+        .then(async (response) => {
+          const payload = (await response.json()) as { products?: MenuProduct[]; error?: string };
+          if (!response.ok) throw new Error(payload.error ?? "Could not load menu.");
+          if (controller.signal.aborted) return;
+          const nextProducts = payload.products ?? [];
+          setProducts(nextProducts);
+          if (!nextProducts.some((product) => product.product_variants.some((variant) => variant.available && variant.deal))) {
+            setView((current) => current === "deals" ? "menu" : current);
+          }
+        })
+        .catch((error: unknown) => {
+          if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : "Could not load menu.");
+        })
+        .finally(() => {
+          running = false;
+          if (!controller.signal.aborted) setMenuLoading(false);
+        });
+    }
+    refresh();
+    const timer = window.setInterval(refresh, 15000);
+    return () => { controller.abort(); window.clearInterval(timer); };
+  }, [branchId, user, persona, menuRefresh]);
+
+  useEffect(() => {
+    if (!user || persona !== "customer" || !branchId) return;
+    const controller = new AbortController();
+    void fetch(`/api/pickup-slots?branchId=${branchId}`, { signal: controller.signal })
       .then(async (response) => {
-        const payload = (await response.json()) as { products?: MenuProduct[]; error?: string };
-        if (!response.ok) throw new Error(payload.error ?? "Could not load menu.");
-        setProducts(payload.products ?? []);
-        setMenuLoading(false);
+        const payload = (await response.json()) as { slots?: PickupSlot[]; error?: string };
+        if (!response.ok) throw new Error(payload.error ?? "Could not load pickup times.");
+        if (!controller.signal.aborted) setPickupSlots(payload.slots ?? []);
       })
       .catch((error: unknown) => {
-        if (error instanceof Error && error.name !== "AbortError") setMessage(error.message);
-      })
-      .finally(() => setMenuLoading(false));
+        if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : "Could not load pickup times.");
+      });
     return () => controller.abort();
   }, [branchId, user, persona]);
 
   useEffect(() => {
-    if (!user || persona !== "customer" || !branchId) return;
-    void fetch(`/api/pickup-slots?branchId=${branchId}`)
-      .then(async (response) => {
-        const payload = (await response.json()) as { slots?: PickupSlot[]; error?: string };
-        if (!response.ok) throw new Error(payload.error ?? "Could not load pickup times.");
-        setPickupSlots(payload.slots ?? []);
-      })
-      .catch((error: unknown) => setMessage(error instanceof Error ? error.message : "Could not load pickup times."));
-  }, [branchId, user, persona]);
+    const ends = products.flatMap((product) => product.product_variants.flatMap((variant) =>
+      variant.deal ? [Date.parse(variant.deal.ends_at)] : [],
+    )).filter(Number.isFinite);
+    if (ends.length === 0) return;
+    const delay = Math.max(1000, Math.min(2_147_483_647, Math.min(...ends) - Date.now() + 250));
+    const timer = window.setTimeout(() => setMenuRefresh((value) => value + 1), delay);
+    return () => window.clearTimeout(timer);
+  }, [products]);
+
+  const menuCategories = useMemo(() => {
+    const categories = new Map<string, number>();
+    for (const product of products) {
+      if (product.categories) categories.set(product.categories.name, product.categories.sort_order);
+    }
+    return [...categories].sort(([nameA, orderA], [nameB, orderB]) => orderA - orderB || nameA.localeCompare(nameB));
+  }, [products]);
+  const bakeryImages = useMemo(() =>
+    ["Cakes", "Rolls & Hot Dogs", "Snacks", "Pizza", "Chaat", "Puffs"].flatMap((name) => {
+      const product = products.find((item) => item.categories?.name === name && item.image_path);
+      return product?.image_path ? [{ name: product.name, image: product.image_path }] : [];
+    }), [products]);
+  const dealProducts = useMemo(() => products.flatMap((product) => {
+    const variants = product.product_variants.filter((variant) => variant.available && variant.deal);
+    return variants.length ? [{ ...product, product_variants: variants }] : [];
+  }), [products]);
+  const hasHotDeals = dealProducts.length > 0;
+  const visibleProducts = useMemo(() => filterAndSortMenu(
+    view === "deals" ? dealProducts : products, menuCategory, menuSearch, menuFood, menuSort,
+  ), [view, dealProducts, products, menuCategory, menuSearch, menuFood, menuSort]);
+  const variantsById = useMemo(() => new Map(products.flatMap((product) =>
+    product.product_variants.map((variant) => [variant.id, variant] as const),
+  )), [products]);
+  const cartEntries = Object.entries(cart).filter(([, quantity]) => quantity > 0);
+  const unavailableCartItems = cartEntries.some(([id]) => !variantsById.get(id)?.available || cartPrices[id] === undefined);
+  const changedCartPrices = cartEntries.some(([id]) => variantsById.get(id)?.price_paise !== cartPrices[id]);
+  const excessiveDealQuantities = cartEntries.some(([id, quantity]) => {
+    const remaining = variantsById.get(id)?.deal?.remaining;
+    return remaining !== null && remaining !== undefined && quantity > remaining;
+  });
 
   const cartTotal = useMemo(
-    () =>
-      products.reduce(
-        (sum, product) =>
-          sum +
-          product.product_variants.reduce(
-            (lineSum, variant) => lineSum + (cart[variant.id] ?? 0) * variant.price_paise,
-            0,
-          ),
-        0,
-      ),
-    [cart, products],
+    () => Object.entries(cart).reduce((sum, [id, quantity]) => sum + quantity * (cartPrices[id] ?? 0), 0),
+    [cart, cartPrices],
   );
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
@@ -351,10 +571,28 @@ export default function Home() {
   }
 
   async function signOut() {
-    if (!supabase) return;
-    await supabase.auth.signOut();
-    setUser(null);
-    setOrders([]);
+    if (!supabase || signingOut) return;
+    setSigningOut(true);
+    setMessage("");
+    signOutObserved.current = false;
+    try {
+      const { error } = await supabase.auth.signOut({ scope: "local" });
+      if (error) {
+        console.error("Sign-out failed", error);
+        setMessage(signOutObserved.current
+          ? "Signed out on this device, but the server could not confirm session revocation."
+          : "Could not sign out. Please try again.");
+      } else {
+        clearSessionView();
+      }
+    } catch (error) {
+      console.error("Sign-out failed", error);
+      setMessage(signOutObserved.current
+        ? "Signed out on this device, but the server could not confirm session revocation."
+        : "Could not sign out. Please try again.");
+    } finally {
+      setSigningOut(false);
+    }
   }
 
   async function loadBranchSettings() {
@@ -398,17 +636,20 @@ export default function Home() {
   }
 
   async function placeOrder() {
-    const lines = Object.entries(cart)
-      .filter(([, quantity]) => quantity > 0)
-      .map(([variantId, quantity]) => {
-        const product = products.find((item) => item.product_variants.some((variant) => variant.id === variantId));
-        return {
-          variantId,
-          quantity,
-          ...(product?.categories?.name === "Cakes" && customCake ? { customizations: { custom_cake: true } } : {}),
-        };
-      });
-    if (lines.length === 0) return;
+    if (cartEntries.length === 0) return;
+    if (unavailableCartItems || changedCartPrices || excessiveDealQuantities) {
+      setMessage("Review your cart before placing the order.");
+      return;
+    }
+    const lines = cartEntries.map(([variantId, quantity]) => {
+      const product = products.find((item) => item.product_variants.some((variant) => variant.id === variantId));
+      return {
+        variantId,
+        quantity,
+        expectedUnitPricePaise: cartPrices[variantId],
+        ...(product?.categories?.name === "Cakes" && customCake ? { customizations: { custom_cake: true } } : {}),
+      };
+    });
     const requestBody = {
       branchId,
       customerName: customerName.trim(),
@@ -428,9 +669,13 @@ export default function Home() {
         body: JSON.stringify({ ...requestBody, idempotencyKey: pendingOrder.current.key }),
       });
       const payload = (await response.json()) as { error?: string; orderId?: string };
-      if (!response.ok) throw new Error(payload.error ?? "Could not place order.");
+      if (!response.ok) {
+        if (response.status === 409) setMenuRefresh((value) => value + 1);
+        throw new Error(payload.error ?? "Could not place order.");
+      }
       pendingOrder.current = null;
       setCart({});
+      setCartPrices({});
       setMessage(`Order ${payload.orderId?.slice(0, 8)} placed. Pay at the counter when you collect.`);
       setView("orders");
       await loadOrders();
@@ -484,31 +729,96 @@ export default function Home() {
 
   const selectedBranchName = branches.find((branch) => branch.id === branchId)?.name ?? "Choose a branch";
 
+  function showMenu(category = "") {
+    setView("menu");
+    setMenuSearch("");
+    setMenuCategory(category);
+  }
+
+  function showDeals() {
+    setView("deals");
+    setMenuSearch("");
+    setMenuCategory("");
+    setMenuFood("all");
+  }
+
+  function changeBranch(nextBranchId: string) {
+    if (nextBranchId === branchId) return;
+    if (cartEntries.length > 0 && !window.confirm("Changing location will clear your cart. Continue?")) return;
+    setBranchId(nextBranchId);
+    window.localStorage.setItem("lastminute.branch", nextBranchId);
+    setCart({});
+    setCartPrices({});
+    setProducts([]);
+    setPickupSlots([]);
+    setMenuLoading(true);
+    setView((current) => current === "deals" ? "menu" : current);
+    setSelectedPickupSlotId("");
+    setCustomCake(false);
+    setMenuCategory("");
+    pendingOrder.current = null;
+  }
+
+  function changeQuantity(variantId: string, change: number, price: number, maxQuantity: number) {
+    if (change > 0 && !(cart[variantId] > 0)) {
+      setCartPrices((prices) => ({ ...prices, [variantId]: price }));
+    }
+    setCart((items) => ({
+      ...items,
+      [variantId]: change < 0
+        ? Math.max(0, (items[variantId] ?? 0) + change)
+        : Math.min(100, maxQuantity, (items[variantId] ?? 0) + change),
+    }));
+  }
+
   return (
     <main className="app-shell">
       <header className="topbar">
         <div className="header-brand-group">
-          <Link className="brand" href="/">last<span>minute</span></Link>
+          <Link className="brand" href="/">{user && persona === "customer" ? <>Last<span>Minute</span></> : <>last<span>minute</span></>}</Link>
           {user && persona === "customer" && branches.length > 0 ? (
             <label className="header-location">
               <span>Pickup at</span>
-              <select aria-label="Pickup location" value={branchId} onChange={(event) => {
-                setBranchId(event.target.value);
-                window.localStorage.setItem("lastminute.branch", event.target.value);
-                setCart({});
-                setSelectedPickupSlotId("");
-              }}>
+              <select aria-label="Pickup location" value={branchId} disabled={loading} onChange={(event) => changeBranch(event.target.value)}>
                 {branches.map((branch) => <option value={branch.id} key={branch.id}>{branch.name}</option>)}
               </select>
             </label>
           ) : null}
         </div>
+        {user && persona === "customer" ? (
+          <nav className="store-nav" aria-label="Workspace sections">
+            <button type="button" className={view === "menu" && menuCategory !== "Cakes" ? "active" : ""} aria-current={view === "menu" && menuCategory !== "Cakes" ? "page" : undefined} onClick={() => showMenu()}>
+              <svg className="store-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+              <span>Menu</span>
+            </button>
+            {menuCategories.some(([name]) => name === "Cakes") ? <button type="button" className={view === "menu" && menuCategory === "Cakes" ? "active" : ""} aria-current={view === "menu" && menuCategory === "Cakes" ? "page" : undefined} onClick={() => showMenu("Cakes")}>
+              <svg className="store-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-8h12v8M6 15c2 2 4-2 6 0s4-2 6 0M12 4v3M10 9h4" /></svg>
+              <span>Cakes</span>
+            </button> : null}
+            {hasHotDeals ? <button type="button" className={view === "deals" ? "active" : ""} aria-current={view === "deals" ? "page" : undefined} onClick={showDeals}>
+              <svg className="store-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3c1 4-2 5-2 8-1-1-2-2-2-4-3 3-4 5-4 8a8 8 0 0 0 16 0c0-4-3-7-5-8 0 2-1 3-2 4 0-3 1-5-1-8Z" /></svg>
+              <span>Hot Deals</span>
+            </button> : null}
+            <button type="button" className={view === "orders" ? "active" : ""} aria-current={view === "orders" ? "page" : undefined} onClick={() => setView("orders")}>
+              <svg className="store-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8ZM9 8V6a3 3 0 0 1 6 0v2" /></svg>
+              <span>Orders <span className="store-nav-count">{orders.length}</span></span>
+            </button>
+          </nav>
+        ) : null}
         <div className="header-actions">
           {!isInstalled && !installAccepted ? <button className="install-button" onClick={() => void installApp()}>Install app</button> : null}
-          {user ? <div className="account">
-            <span className="persona">{persona}</span>
-            <span className="account-id">{user.phone ?? user.email}</span>
-            <button className="text-button" onClick={signOut}>Sign out</button>
+          {user ? <div className="account" ref={accountRef}>
+            <button type="button" className="account-trigger" aria-label="Account" aria-expanded={accountOpen} aria-controls="account-panel" onClick={() => setAccountOpen((open) => !open)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5" /></svg>
+              <span>{persona}</span>
+            </button>
+            {accountOpen ? <div className="account-panel" id="account-panel">
+              <strong>{user.displayName || "Your account"}</strong>
+              {user.phone || user.email ? <span>{user.phone ?? user.email}</span> : null}
+              <span className="account-role">{persona}</span>
+              {persona === "customer" && branchId ? <WhatsAppConsent key={branchId} branchId={branchId} branchName={selectedBranchName} /> : null}
+              <button type="button" className="text-button" disabled={signingOut} onClick={() => void signOut()}>{signingOut ? "Signing out…" : "Sign out"}</button>
+            </div> : null}
           </div> : null}
         </div>
       </header>
@@ -529,7 +839,15 @@ export default function Home() {
           </section>
         </div>
       ) : null}
-      {!user ? (
+      {!user && sessionStatus === "checking" ? (
+        <section className="session-state" role="status">Checking your session…</section>
+      ) : !user && sessionStatus === "error" ? (
+        <section className="session-state" role="alert">
+          <p>We couldn&apos;t verify your session. Check your connection and try again.</p>
+          <button type="button" className="primary-button" onClick={() => { setSessionStatus("checking"); setSessionRetry((value) => value + 1); }}>Try again</button>
+          <button type="button" className="text-button" onClick={() => setSessionStatus("signed-out")}>Sign in again</button>
+        </section>
+      ) : !user ? (
         <section className="login-layout">
           <div className="welcome">
             <p className="eyebrow">Freshly baked. Right on time.</p>
@@ -574,38 +892,67 @@ export default function Home() {
           </div>
         </section>
       ) : (
-        <section className="dashboard">
-          <div className="dashboard-heading">
-            <div><p className="eyebrow">{persona} workspace</p><h1>{persona === "customer" ? "Order something good." : "Your store, in sync."}</h1></div>
-            {persona === "customer" ? <p className="branch-summary">{selectedBranchName} · pickup location</p> : null}
-          </div>
-          <nav className="tabs" aria-label="Workspace sections">
-            {persona === "customer" ? <button className={view === "menu" ? "active" : ""} onClick={() => setView("menu")}>Menu</button> : null}
+        <section className={`dashboard${persona === "customer" ? " customer-store" : ""}`}>
+          {persona !== "customer" ? <div className="dashboard-heading">
+            <div><p className="eyebrow">{persona} workspace</p><h1>Your store, in sync.</h1></div>
+          </div> : null}
+          {persona !== "customer" ? <nav className="tabs" aria-label="Workspace sections">
+            <button className={view === "team-menu" ? "active" : ""} onClick={() => setView("team-menu")}>Menu</button>
             <button className={view === "orders" ? "active" : ""} onClick={() => setView("orders")}>Orders <span>{orders.length}</span></button>
             {persona === "admin" ? <button className={view === "branches" ? "active" : ""} onClick={() => {
               setView("branches");
               void loadBranchSettings().catch((error: unknown) => setMessage(error instanceof Error ? error.message : "Could not load branch settings."));
             }}>Branches</button> : null}
-          </nav>
-          {view === "branches" && persona === "admin" ? (
+            {persona === "owner" || persona === "admin" ? <button className={view === "manage-deals" ? "active" : ""} onClick={() => setView("manage-deals")}>Hot Deals</button> : null}
+            {persona === "owner" || persona === "admin" ? <button className={view === "food-types" ? "active" : ""} onClick={() => setView("food-types")}>Food types</button> : null}
+            {persona === "owner" || persona === "admin" ? <button className={view === "items" ? "active" : ""} onClick={() => setView("items")}>Items</button> : null}
+            {persona === "owner" || persona === "admin" ? <button className={view === "whatsapp" ? "active" : ""} onClick={() => setView("whatsapp")}>WhatsApp</button> : null}
+          </nav> : null}
+          {view === "team-menu" && persona !== "customer" ? <TeamMenu /> : view === "whatsapp" && (persona === "owner" || persona === "admin") ? <WhatsAppSettings /> : view === "items" && (persona === "owner" || persona === "admin") ? <CatalogueManager /> : view === "food-types" && (persona === "owner" || persona === "admin") ? <FoodTypeManager /> : view === "manage-deals" && (persona === "owner" || persona === "admin") ? <DealManager /> : view === "branches" && persona === "admin" ? (
             <section className="branch-list">
               <p className="muted">Confirm address, contact and hours before publishing. Pausing ordering keeps the branch visible but prevents new orders.</p>
               {branchSettings.map((branch) => <BranchEditor key={branch.id} branch={branch} onSave={saveBranchSettings} />)}
             </section>
-          ) : view === "menu" && persona === "customer" ? (
+          ) : (view === "menu" || view === "deals") && persona === "customer" ? (
             <div className="product-layout">
+              {view === "menu" ? <StoreHero images={bakeryImages} branchName={selectedBranchName} onExplore={() => showMenu()} hasDeals={hasHotDeals} onDeals={showDeals} /> : null}
+              <div className="menu-heading" id="menu">
+                <div><p className="eyebrow">Maama Bakers · {selectedBranchName}</p><h2>{view === "deals" ? "Hot Deals" : "Our menu"}</h2><p>{view === "deals" ? "Current deals at your pickup location." : "Freshly baked favourites for pickup."}</p></div>
+                {!menuLoading && products.length > 0 ? <span>{visibleProducts.length} {visibleProducts.length === 1 ? "item" : "items"}</span> : null}
+              </div>
+              <div className="menu-filters">
+                <input aria-label="Search menu" type="search" value={menuSearch} onChange={(event) => setMenuSearch(event.target.value)} placeholder="Search cakes, snacks, puffs…" />
+                <div className="category-filters" role="group" aria-label="Filter by category">
+                  <button type="button" className={!menuCategory ? "active" : ""} aria-pressed={!menuCategory} onClick={() => setMenuCategory("")}>All</button>
+                  {menuCategories.map(([name]) => <button type="button" className={menuCategory === name ? "active" : ""} aria-pressed={menuCategory === name} onClick={() => setMenuCategory(name)} key={name}>{name}</button>)}
+                </div>
+                <div className="menu-options">
+                  <label>Food type<select value={menuFood} onChange={(event) => {
+                    const value = event.target.value;
+                    if (value === "all" || value === "veg" || value === "non_veg" || value === "egg") setMenuFood(value);
+                  }}><option value="all">All food types</option><option value="veg">Veg</option><option value="non_veg">Non-veg (including egg)</option><option value="egg">Contains egg</option></select></label>
+                  <label>Sort by<select value={menuSort} onChange={(event) => {
+                    const value = event.target.value;
+                    if (value === "default" || value === "low" || value === "high") setMenuSort(value);
+                  }}><option value="default">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+                </div>
+              </div>
               <section className="product-grid">
                 {menuLoading && products.length === 0 ? <p className="muted">Loading the branch menu…</p> : null}
                 {!menuLoading && products.length === 0 ? <p className="muted">No products available for this branch yet.</p> : null}
-                {products.map((product) => {
+                {!menuLoading && products.length > 0 && visibleProducts.length === 0 ? <p className="muted">No products match your filters.</p> : null}
+                {visibleProducts.map((product) => {
                   const isCake = product.categories?.name === "Cakes";
                   const selectedIndex = Math.min(cakeWeights[product.id] ?? 0, product.product_variants.length - 1);
                   const selectedVariant = product.product_variants[selectedIndex];
+                  const fromPrice = startingPrice(product);
                   return (
                   <article className="product-card" key={product.id}>
                     {product.image_path ? <Image src={product.image_path} alt={product.name} width={600} height={400} /> : <div className="image-placeholder">Maama Bakers</div>}
                     <div className="product-info">
                       <span className="category">{product.categories?.name}</span><h3>{product.name}</h3>
+                      <FoodTypeLabel labels={product.dietary_labels} />
+                      {product.product_variants.length > 1 && fromPrice !== null ? <p className="starting-price">From {rupees(fromPrice)}</p> : null}
                       {isCake && selectedVariant ? (
                         <>
                           <div className="weight-picker">
@@ -617,26 +964,18 @@ export default function Home() {
                             </div>
                           </div>
                           <div className="variant-row">
-                            <span>Price<b>{rupees(selectedVariant.price_paise)}</b></span>
+                            <span>Price<VariantPrice variant={selectedVariant} /></span>
                             {selectedVariant.available ? (
-                              <div className="stepper">
-                                <button aria-label={`Remove one ${product.name}`} onClick={() => setCart((items) => ({ ...items, [selectedVariant.id]: Math.max(0, (items[selectedVariant.id] ?? 0) - 1) }))}>−</button>
-                                <span>{cart[selectedVariant.id] ?? 0}</span>
-                                <button aria-label={`Add one ${product.name}`} onClick={() => setCart((items) => ({ ...items, [selectedVariant.id]: Math.min(100, (items[selectedVariant.id] ?? 0) + 1) }))}>+</button>
-                              </div>
+                              <QuantityControl productName={product.name} quantity={cart[selectedVariant.id] ?? 0} maxQuantity={selectedVariant.deal?.remaining ?? 100} onChange={(change) => changeQuantity(selectedVariant.id, change, selectedVariant.price_paise, selectedVariant.deal?.remaining ?? 100)} />
                             ) : <small className="sold-out">Sold out</small>}
                           </div>
                         </>
                       ) : null}
                       {!isCake && product.product_variants.map((variant) => (
                         <div className="variant-row" key={variant.id}>
-                          <span>{variant.name}<b>{rupees(variant.price_paise)}</b></span>
+                          <span>{variant.name}<VariantPrice variant={variant} /></span>
                           {variant.available ? (
-                            <div className="stepper">
-                              <button aria-label={`Remove one ${product.name}`} onClick={() => setCart((items) => ({ ...items, [variant.id]: Math.max(0, (items[variant.id] ?? 0) - 1) }))}>−</button>
-                              <span>{cart[variant.id] ?? 0}</span>
-                              <button aria-label={`Add one ${product.name}`} onClick={() => setCart((items) => ({ ...items, [variant.id]: Math.min(100, (items[variant.id] ?? 0) + 1) }))}>+</button>
-                            </div>
+                            <QuantityControl productName={product.name} quantity={cart[variant.id] ?? 0} maxQuantity={variant.deal?.remaining ?? 100} onChange={(change) => changeQuantity(variant.id, change, variant.price_paise, variant.deal?.remaining ?? 100)} />
                           ) : <small className="sold-out">Sold out</small>}
                         </div>
                       ))}
@@ -645,8 +984,32 @@ export default function Home() {
                   );
                 })}
               </section>
-              {cartTotal > 0 ? (
+              {cartEntries.length > 0 ? (
                 <aside className="cart-bar">
+                  {unavailableCartItems || changedCartPrices || excessiveDealQuantities ? <div className="cart-alert" role="status">
+                    <span>{unavailableCartItems ? "Some items are no longer available." : excessiveDealQuantities ? "Deal quantities have changed." : "Prices have changed. Review your cart."}</span>
+                    {!unavailableCartItems && excessiveDealQuantities ? <button type="button" className="text-button" onClick={() => {
+                      setCart((items) => Object.fromEntries(Object.entries(items).map(([id, quantity]) => {
+                        const remaining = variantsById.get(id)?.deal?.remaining;
+                        return [id, remaining === null || remaining === undefined ? quantity : Math.min(quantity, remaining)];
+                      })));
+                      setMessage("Cart quantities updated. Review your order.");
+                    }}>Adjust quantities</button> : null}
+                    {!unavailableCartItems && !excessiveDealQuantities && changedCartPrices ? <button type="button" className="text-button" onClick={() => {
+                      const prices: Record<string, number> = {};
+                      for (const [id] of cartEntries) {
+                        const variant = variantsById.get(id);
+                        if (!variant?.available) {
+                          setMessage("Some items are no longer available. Clear your cart to continue.");
+                          return;
+                        }
+                        prices[id] = variant.price_paise;
+                      }
+                      setCartPrices(prices);
+                      setMessage("Cart prices updated. Review your total before ordering.");
+                    }}>Update prices</button> : null}
+                    <button type="button" className="text-button" onClick={() => { setCart({}); setCartPrices({}); setCustomCake(false); }}>Clear cart</button>
+                  </div> : null}
                   <label className="checkout-name">Name for pickup<input value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Your name" maxLength={80} /></label>
                   <label className="checkout-slot">Pickup time<select value={selectedPickupSlotId} onChange={(event) => setSelectedPickupSlotId(event.target.value)}><option value="">As soon as possible</option>{pickupSlots.filter((slot) => !customCake || slot.custom_lead_available).map((slot) => <option value={slot.id} key={slot.id}>{new Date(slot.starts_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</option>)}</select></label>
                   {products.some((product) => product.categories?.name === "Cakes" && product.product_variants.some((variant) => (cart[variant.id] ?? 0) > 0)) ? <label className="custom-cake"><input type="checkbox" checked={customCake} onChange={(event) => {
@@ -655,7 +1018,7 @@ export default function Home() {
                     if (checked && pickupSlots.find((slot) => slot.id === selectedPickupSlotId && !slot.custom_lead_available)) setSelectedPickupSlotId("");
                   }} /> Custom cake (2+ hours’ lead time)</label> : null}
                   <span>Cart total <b>{rupees(cartTotal)}</b></span>
-                  <button className="primary-button" disabled={loading || !customerName.trim() || (customCake && !selectedPickupSlotId)} onClick={placeOrder}>Place order · pay at counter</button>
+                  <button className="primary-button" disabled={loading || !customerName.trim() || unavailableCartItems || changedCartPrices || excessiveDealQuantities || (customCake && !selectedPickupSlotId)} onClick={placeOrder}>Place order · pay at counter</button>
                 </aside>
               ) : null}
             </div>

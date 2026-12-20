@@ -13,6 +13,7 @@ const orderSchema = z.object({
       z.object({
         variantId: z.string().uuid(),
         quantity: z.number().int().min(1).max(100),
+        expectedUnitPricePaise: z.number().int().positive().optional(),
         customizations: z.record(z.string(), z.unknown()).optional(),
       }),
     )
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
       p_lines: body.data.lines.map((line) => ({
         variant_id: line.variantId,
         quantity: line.quantity,
+        expected_unit_price_paise: line.expectedUnitPricePaise,
         customizations: line.customizations ?? {},
       })),
       p_idempotency_key: body.data.idempotencyKey,
