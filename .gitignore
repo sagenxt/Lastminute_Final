@@ -26,6 +26,16 @@
 *.key
 *.p12
 *.pfx
+*.p8
+*.der
+*.jks
+*.keystore
+.ssh/
+.netrc
+credentials.json
+id_rsa
+id_ecdsa
+id_ed25519
 /eval "$(ssh-agent -s)"
 /eval "$(ssh-agent -s)".pub
 

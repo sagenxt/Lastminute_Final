@@ -11,3 +11,12 @@ test("local demo seeding requires an explicitly configured password before acces
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Set LOCAL_DEMO_PASSWORD/);
 });
+
+test("local environments and common credential and private key files are ignored", () => {
+  for (const path of [".env", ".env.local", ".ssh/id_rsa", "id_ed25519", "credentials.json", ".netrc", "private.p8", "private.key"]) {
+    const result = spawnSync("git", ["check-ignore", "--no-index", "-q", "--", path], {
+      cwd: new URL("..", import.meta.url),
+    });
+    assert.equal(result.status, 0, `${path} should be ignored`);
+  }
+});
