@@ -293,7 +293,8 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [menuLoading, setMenuLoading] = useState(true);
   const [message, setMessage] = useState("");
-  const [view, setView] = useState<"menu" | "team-menu" | "deals" | "orders" | "branches" | "manage-deals" | "food-types" | "items" | "whatsapp">("menu");
+  const [view, setView] = useState<"menu" | "team-menu" | "deals" | "orders" | "branches" | "manage-deals" | "food-types" | "items" | "whatsapp" | "users">("menu");
+  const [users, setUsers] = useState<Array<{ id: string; email: string; name: string; role: "customer" | "staff" | "owner" | "admin"; phone: string }>>([])
   const [forgotPassword, setForgotPassword] = useState(false);
   const pendingOrder = useRef<{ signature: string; key: string } | null>(null);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
@@ -1052,13 +1053,6 @@ export default function Home() {
               </>
             )}
           </div>
-              </div>
-            )}
-            {passwordStep && login.includes("@") && !forgotPassword ? (
-              <button className="text-button forgot-link" onClick={() => setForgotPassword(true)}>Forgot password?</button>
-            ) : null}
-            {forgotPassword ? <button className="text-button forgot-link" onClick={() => setForgotPassword(false)}>Back to sign in</button> : null}
-          </div>
         </section>
       ) : (
         <section className={`dashboard${persona === "customer" ? " customer-store" : ""}`}>
@@ -1072,6 +1066,7 @@ export default function Home() {
               setView("branches");
               void loadBranchSettings().catch((error: unknown) => setMessage(error instanceof Error ? error.message : "Could not load branch settings."));
             }}>Branches</button> : null}
+            {persona === "admin" ? <button className={view === "users" ? "active" : ""} onClick={() => setView("users")}>Users</button> : null}
             {persona === "owner" || persona === "admin" ? <button className={view === "manage-deals" ? "active" : ""} onClick={() => setView("manage-deals")}>Hot Deals</button> : null}
             {persona === "owner" || persona === "admin" ? <button className={view === "food-types" ? "active" : ""} onClick={() => setView("food-types")}>Food types</button> : null}
             {persona === "owner" || persona === "admin" ? <button className={view === "items" ? "active" : ""} onClick={() => setView("items")}>Items</button> : null}
@@ -1081,6 +1076,86 @@ export default function Home() {
             <section className="branch-list">
               <p className="muted">Confirm address, contact and hours before publishing. Pausing ordering keeps the branch visible but prevents new orders.</p>
               {branchSettings.map((branch) => <BranchEditor key={branch.id} branch={branch} onSave={saveBranchSettings} />)}
+            </section>
+          ) : view === "users" && persona === "admin" ? (
+            <section className="form-stack">
+              <h2>Manage Users</h2>
+              <div style={{ marginBottom: "2rem", padding: "1rem", backgroundColor: "#f5f5f5", borderRadius: "8px" }}>
+                <h3 style={{ marginTop: 0 }}>Add New User</h3>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+                  <label>
+                    Name
+                    <input type="text" placeholder="Full name" id="new-user-name" />
+                  </label>
+                  <label>
+                    Email
+                    <input type="email" placeholder="email@example.com" id="new-user-email" />
+                  </label>
+                  <label>
+                    Phone
+                    <input type="tel" placeholder="+91 90000 00001" id="new-user-phone" />
+                  </label>
+                  <label>
+                    Password
+                    <input type="password" placeholder="At least 6 characters" id="new-user-password" />
+                  </label>
+                  <label>
+                    Role
+                    <select id="new-user-role">
+                      <option value="customer">Customer</option>
+                      <option value="staff">Staff</option>
+                      <option value="owner">Owner</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </label>
+                </div>
+                <button className="primary-button" onClick={async () => {
+                  if (!supabase) return;
+                  const name = (document.getElementById("new-user-name") as HTMLInputElement)?.value.trim();
+                  const email = (document.getElementById("new-user-email") as HTMLInputElement)?.value.trim();
+                  const phone = (document.getElementById("new-user-phone") as HTMLInputElement)?.value.trim();
+                  const password = (document.getElementById("new-user-password") as HTMLInputElement)?.value;
+                  const role = (document.getElementById("new-user-role") as HTMLSelectElement)?.value as "customer" | "staff" | "owner" | "admin";
+
+                  if (!name || !email || !phone || !password || !role) {
+                    setMessage("Please fill in all fields.");
+                    return;
+                  }
+                  if (password.length < 6) {
+                    setMessage("Password must be at least 6 characters.");
+                    return;
+                  }
+
+                  setLoading(true);
+                  setMessage("");
+                  try {
+                    const cleanPhone = phone.replace(/[^\d+]/g, "").startsWith("+") ? phone.replace(/[^\d+]/g, "") : `+91${phone.replace(/[^\d+]/g, "")}`;
+                    
+                    // Create user via API endpoint
+                    const response = await fetch("/api/admin/create-user", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ email, password, name, phone: cleanPhone, role }),
+                    });
+
+                    const data = (await response.json()) as { error?: string; success?: boolean; userId?: string; message?: string };
+                    if (!response.ok) throw new Error(data.error ?? "Failed to create user");
+
+                    setMessage(`✅ ${data.message}`);
+                    (document.getElementById("new-user-name") as HTMLInputElement).value = "";
+                    (document.getElementById("new-user-email") as HTMLInputElement).value = "";
+                    (document.getElementById("new-user-phone") as HTMLInputElement).value = "";
+                    (document.getElementById("new-user-password") as HTMLInputElement).value = "";
+                    (document.getElementById("new-user-role") as HTMLSelectElement).value = "customer";
+                  } catch (error) {
+                    setMessage(error instanceof Error ? error.message : "Failed to create user.");
+                  } finally {
+                    setLoading(false);
+                  }
+                }} disabled={loading}>
+                  {loading ? "Creating..." : "Create user"}
+                </button>
+              </div>
             </section>
           ) : (view === "menu" || view === "deals") && persona === "customer" ? (
             <div className="product-layout">
