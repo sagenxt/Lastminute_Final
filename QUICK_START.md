@@ -27,8 +27,8 @@ cp .env.example .env.local
 Then edit `.env.local` and fill in:
 ```
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH
-SUPABASE_SERVICE_ROLE_KEY=sb_secret_N7UND0UgjKTVK-Uodkm0Hg_xSvEMPvz
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_local_anon_key_here
+SUPABASE_SERVICE_ROLE_KEY=your_local_service_role_key_here
 LOCAL_DEMO_PASSWORD=111111
 LOCAL_DEMO_OTP_1=123456
 LOCAL_DEMO_OTP_2=234567
