@@ -639,7 +639,9 @@ export default function Home() {
     setLoading(true);
     setMessage("");
     try {
-      // Create the user account
+      const cleanPhone = signupForm.phone.replace(/[^\d+]/g, "").startsWith("+") ? signupForm.phone.replace(/[^\d+]/g, "") : `+91${signupForm.phone.replace(/[^\d+]/g, "")}`;
+      
+      // Create the user account as CUSTOMER only
       const { data, error } = await supabase.auth.signUp({
         email: signupForm.email.trim(),
         password: signupForm.password,
@@ -647,12 +649,26 @@ export default function Home() {
           emailRedirectTo: `${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`,
           data: {
             display_name: signupForm.name,
-            phone: signupForm.phone.replace(/[^\d+]/g, "").startsWith("+") ? signupForm.phone.replace(/[^\d+]/g, "") : `+91${signupForm.phone.replace(/[^\d+]/g, "")}`,
+            phone: cleanPhone,
+            role: "customer",
           },
         },
       });
 
       if (error) throw error;
+      if (!data.user?.id) throw new Error("Failed to create user");
+
+      // Create customer profile in database
+      const { error: profileError } = await supabase
+        .from("customers")
+        .insert({
+          id: data.user.id,
+          email: signupForm.email.trim(),
+          phone: cleanPhone,
+          name: signupForm.name,
+        });
+
+      if (profileError) throw profileError;
 
       setMessage("✅ Account created! Please check your email to verify your account before signing in.");
       setShowSignup(false);
@@ -1000,6 +1016,7 @@ export default function Home() {
             ) : (
               <>
                 <form onSubmit={handleSignup} className="form-stack">
+                  <p className="muted" style={{ marginBottom: "1rem", fontSize: "0.9rem" }}>Create your customer account to browse and place orders.</p>
                   <label>
                     Full name
                     <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value})} placeholder="Your name" />
