@@ -266,6 +266,8 @@ export default function Home() {
   const signOutObserved = useRef(false);
   const [persona, setPersona] = useState("customer");
   const [branches, setBranches] = useState<BranchOption[]>([]);
+  const [showSignup, setShowSignup] = useState(false);
+  const [signupForm, setSignupForm] = useState({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
@@ -608,6 +610,60 @@ export default function Home() {
     }
   }
 
+  async function handleSignup(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    
+    // Validation
+    if (!signupForm.email || !signupForm.password || !signupForm.phone || !signupForm.name) {
+      setMessage("Please fill in all fields.");
+      return;
+    }
+    if (signupForm.password.length < 6) {
+      setMessage("Password must be at least 6 characters.");
+      return;
+    }
+    if (signupForm.password !== signupForm.confirmPassword) {
+      setMessage("Passwords do not match.");
+      return;
+    }
+    if (!signupForm.email.includes("@")) {
+      setMessage("Please enter a valid email.");
+      return;
+    }
+    if (signupForm.phone.replace(/[^\d+]/g, "").length < 10) {
+      setMessage("Please enter a valid phone number.");
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+    try {
+      // Create the user account
+      const { data, error } = await supabase.auth.signUp({
+        email: signupForm.email.trim(),
+        password: signupForm.password,
+        options: {
+          emailRedirectTo: `${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`,
+          data: {
+            display_name: signupForm.name,
+            phone: signupForm.phone.replace(/[^\d+]/g, "").startsWith("+") ? signupForm.phone.replace(/[^\d+]/g, "") : `+91${signupForm.phone.replace(/[^\d+]/g, "")}`,
+          },
+        },
+      });
+
+      if (error) throw error;
+
+      setMessage("✅ Account created! Please check your email to verify your account before signing in.");
+      setShowSignup(false);
+      setSignupForm({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Signup failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function signOut() {
     if (!supabase || signingOut) return;
     setSigningOut(true);
@@ -901,32 +957,84 @@ export default function Home() {
           </div>
           <div className="login-card">
             <p className="eyebrow">Your account</p>
-            <h2>Welcome back</h2>
-            <p className="muted">Customers sign in with mobile OTP. Store teams use their work email.</p>
-            {!forgotPassword ? <form onSubmit={handleLogin} className="form-stack">
-              <label>
-                Mobile number or work email
-                <input required autoComplete="username" value={login} onChange={(event) => {
-                  setLogin(event.target.value);
-                  setOtpSent(false);
-                  setOtp("");
-                  setPasswordStep(false);
-                  setPassword("");
-                }} placeholder="+91 90000 00001" />
-              </label>
-              {otpSent ? (
-                <label>One-time code<input required inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(event) => setOtp(event.target.value)} /></label>
-              ) : null}
-              {passwordStep && !isPhoneLogin(login) ? (
-                <label>Password<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-              ) : null}
-              <button className="primary-button" disabled={loading || !supabase}>
-                {loading ? <><span className="spinner" /> Please wait</> : otpSent ? "Verify and sign in" : passwordStep ? "Sign in" : "Continue"}
-              </button>
-            </form> : (
-              <div className="form-stack">
-                <p className="muted">We will email a secure password reset link to the staff address above.</p>
-                <button className="primary-button" disabled={loading} onClick={() => void sendPasswordReset()}>{loading ? "Sending…" : "Send reset link"}</button>
+            <h2>{showSignup ? "Create account" : "Welcome back"}</h2>
+            <p className="muted">{showSignup ? "Join us today! Create your account to start ordering." : "Customers sign in with mobile OTP. Store teams use their work email."}</p>
+            
+            {!showSignup ? (
+              <>
+                {!forgotPassword ? <form onSubmit={handleLogin} className="form-stack">
+                  <label>
+                    Mobile number or work email
+                    <input required autoComplete="username" value={login} onChange={(event) => {
+                      setLogin(event.target.value);
+                      setOtpSent(false);
+                      setOtp("");
+                      setPasswordStep(false);
+                      setPassword("");
+                    }} placeholder="+91 90000 00001" />
+                  </label>
+                  {otpSent ? (
+                    <label>One-time code<input required inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(event) => setOtp(event.target.value)} /></label>
+                  ) : null}
+                  {passwordStep && !isPhoneLogin(login) ? (
+                    <label>Password<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+                  ) : null}
+                  <button className="primary-button" disabled={loading || !supabase}>
+                    {loading ? <><span className="spinner" /> Please wait</> : otpSent ? "Verify and sign in" : passwordStep ? "Sign in" : "Continue"}
+                  </button>
+                </form> : (
+                  <div className="form-stack">
+                    <p className="muted">We will email a secure password reset link to the staff address above.</p>
+                    <button className="primary-button" disabled={loading} onClick={() => void sendPasswordReset()}>{loading ? "Sending…" : "Send reset link"}</button>
+                  </div>
+                )}
+                {passwordStep && login.includes("@") && !forgotPassword ? (
+                  <button className="text-button forgot-link" onClick={() => setForgotPassword(true)}>Forgot password?</button>
+                ) : null}
+                {forgotPassword ? <button className="text-button forgot-link" onClick={() => setForgotPassword(false)}>Back to sign in</button> : null}
+                <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid #e0e0e0", textAlign: "center" }}>
+                  <p className="muted">Don't have an account?</p>
+                  <button type="button" className="text-button" onClick={() => setShowSignup(true)}>Create one now</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <form onSubmit={handleSignup} className="form-stack">
+                  <label>
+                    Full name
+                    <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value})} placeholder="Your name" />
+                  </label>
+                  <label>
+                    Email address
+                    <input required type="email" autoComplete="email" value={signupForm.email} onChange={(e) => setSignupForm({...signupForm, email: e.target.value})} placeholder="your@email.com" />
+                  </label>
+                  <label>
+                    Phone number
+                    <input required type="tel" autoComplete="tel" value={signupForm.phone} onChange={(e) => setSignupForm({...signupForm, phone: e.target.value})} placeholder="+91 90000 00001" />
+                  </label>
+                  <label>
+                    Password
+                    <input required type="password" autoComplete="new-password" value={signupForm.password} onChange={(e) => setSignupForm({...signupForm, password: e.target.value})} placeholder="At least 6 characters" />
+                  </label>
+                  <label>
+                    Confirm password
+                    <input required type="password" autoComplete="new-password" value={signupForm.confirmPassword} onChange={(e) => setSignupForm({...signupForm, confirmPassword: e.target.value})} placeholder="Confirm your password" />
+                  </label>
+                  <button className="primary-button" disabled={loading || !supabase}>
+                    {loading ? <><span className="spinner" /> Creating account</> : "Create account"}
+                  </button>
+                </form>
+                <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid #e0e0e0", textAlign: "center" }}>
+                  <p className="muted">Already have an account?</p>
+                  <button type="button" className="text-button" onClick={() => {
+                    setShowSignup(false);
+                    setSignupForm({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
+                    setMessage("");
+                  }}>Sign in here</button>
+                </div>
+              </>
+            )}
+          </div>
               </div>
             )}
             {passwordStep && login.includes("@") && !forgotPassword ? (
