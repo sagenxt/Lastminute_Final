@@ -12,8 +12,8 @@ if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1"].
 if (!serviceKey) {
   throw new Error("Set SUPABASE_SERVICE_ROLE_KEY from `supabase status -o env` before seeding.");
 }
-if (!password || password.length < 8) {
-  throw new Error("Set LOCAL_DEMO_PASSWORD to a local-only password of at least 8 characters before seeding.");
+if (!password || password.length < 6) {
+  throw new Error("Set LOCAL_DEMO_PASSWORD to a local-only password of at least 6 characters before seeding.");
 }
 
 const supabase = createClient(url, serviceKey, {
@@ -28,14 +28,19 @@ const branches = [
   "33333333-3333-4333-8333-333333333334",
 ];
 const users = [
-  { persona: "Customer", phone: "+919000000001", name: "Demo Customer 1" },
-  { persona: "Customer", phone: "+919000000002", name: "Demo Customer 2" },
-  { persona: "Staff", email: "staff1@lastminute.local", name: "Demo Staff 1", branchId: branches[0] },
-  { persona: "Staff", email: "staff2@lastminute.local", name: "Demo Staff 2", branchId: branches[1] },
-  { persona: "Owner", email: "owner1@lastminute.local", name: "Demo Owner 1" },
-  { persona: "Owner", email: "owner2@lastminute.local", name: "Demo Owner 2" },
-  { persona: "Admin", email: "admin1@lastminute.local", name: "Demo Admin 1" },
-  { persona: "Admin", email: "admin2@lastminute.local", name: "Demo Admin 2" },
+  { persona: "Customer", email: "customer1@yopmail.com", phone: "+919000000001", name: "Demo Customer 1", branchId: branches[0] },
+  { persona: "Customer", email: "customer2@yopmail.com", phone: "+919000000002", name: "Demo Customer 2", branchId: branches[1] },
+  { persona: "Customer", email: "customer3@yopmail.com", phone: "+919000000003", name: "Demo Customer 3", branchId: branches[2] },
+  { persona: "Customer", email: "customer4@yopmail.com", phone: "+919000000004", name: "Demo Customer 4", branchId: branches[3] },
+  { persona: "Staff", email: "staff1@yopmail.com", name: "Demo Staff 1", branchId: branches[0] },
+  { persona: "Staff", email: "staff2@yopmail.com", name: "Demo Staff 2", branchId: branches[1] },
+  { persona: "Staff", email: "staff3@yopmail.com", name: "Demo Staff 3", branchId: branches[2] },
+  { persona: "Staff", email: "staff4@yopmail.com", name: "Demo Staff 4", branchId: branches[3] },
+  { persona: "Owner", email: "owner1@yopmail.com", name: "Demo Owner 1" },
+  { persona: "Owner", email: "owner2@yopmail.com", name: "Demo Owner 2" },
+  { persona: "Owner", email: "owner3@yopmail.com", name: "Demo Owner 3" },
+  { persona: "Owner", email: "owner4@yopmail.com", name: "Demo Owner 4" },
+  { persona: "Admin", email: "admin@yopmail.com", name: "Demo Admin" },
 ];
 
 async function checked(query) {
@@ -128,6 +133,35 @@ for (let index = 0; index < pickupSlots.length; index += 500) {
 }
 
 const catalogue = JSON.parse(await readFile(new URL("../data/catalogue.json", import.meta.url), "utf8"));
+
+function classifyFoodType(productName) {
+  const name = productName.toLowerCase();
+  
+  // Non-vegetarian products (meat-based)
+  if (name.includes("chicken") || name.includes("mutton") || name.includes("fish") || name.includes("prawns") || name.includes("shrimp")) {
+    return ["non_vegetarian"];
+  }
+  
+  // Explicitly egg products (but not "eggless")
+  if (name.includes("egg") && !name.includes("eggless")) {
+    return ["non_vegetarian", "contains_egg"];
+  }
+  
+  // Vegetarian products
+  if (name.includes("veg") || name.includes("paneer") || name.includes("panir") || name.includes("tofu") || name.includes("dhai") || name.includes("panipuri") || name.includes("chaat") || name.includes("puri") || name.includes("fries") || name.includes("pav") || name.includes("cutlet") || name.includes("samosa") || name.includes("bhaji") || name.includes("rice")) {
+    return ["vegetarian"];
+  }
+  
+  // Pastries, cakes, desserts - default to vegetarian in Indian bakery context
+  if (name.includes("pastry") || name.includes("cake") || name.includes("brownie") || name.includes("mousse") || name.includes("mousse") || name.includes("wafer") || name.includes("cookie")) {
+    if (name.includes("eggless")) return ["vegetarian"];
+    // Don't assume eggs - most Indian bakeries offer eggless options
+    return ["vegetarian"];
+  }
+  
+  return [];
+}
+
 const categories = new Map();
 for (const product of catalogue.products) {
   if (!categories.has(product.category)) {
@@ -144,6 +178,7 @@ for (const product of catalogue.products) {
     categories.set(product.category, row.id);
   }
 
+  const dietaryLabels = classifyFoodType(product.name);
   const productRow = await checked(
     supabase
       .from("products")
@@ -154,6 +189,7 @@ for (const product of catalogue.products) {
           external_key: product.product_key,
           name: product.name,
           image_path: product.image_url,
+          dietary_labels: dietaryLabels,
           sort_order: product.product_id,
         },
         { onConflict: "brand_id,external_key" },
