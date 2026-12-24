@@ -145,7 +145,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 823,
+                      "duration": 655,
                       "errors": [],
                       "stdout": [
                         {
@@ -157,7 +157,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:48.501Z",
+                      "startTime": "2026-12-24T09:37:40.282Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -186,7 +186,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 145,
+                      "duration": 144,
                       "errors": [],
                       "stdout": [
                         {
@@ -195,7 +195,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:49.521Z",
+                      "startTime": "2026-12-24T09:37:41.023Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -224,7 +224,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 114,
+                      "duration": 121,
                       "errors": [],
                       "stdout": [
                         {
@@ -233,7 +233,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:49.675Z",
+                      "startTime": "2026-12-24T09:37:41.172Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -262,19 +262,16 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2129,
+                      "duration": 2116,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "⚠ Found 1 console errors\n"
-                        },
-                        {
-                          "text": "  - The source list for the Content Security Policy directive 'connect-src' contains an invalid source: 'https://'. It will be ignored.\n"
+                          "text": "⚠ Found 0 console errors\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:49.791Z",
+                      "startTime": "2026-12-24T09:37:41.295Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -303,7 +300,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 179,
+                      "duration": 178,
                       "errors": [],
                       "stdout": [
                         {
@@ -312,7 +309,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:51.924Z",
+                      "startTime": "2026-12-24T09:37:43.416Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -341,7 +338,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 124,
+                      "duration": 101,
                       "errors": [],
                       "stdout": [
                         {
@@ -350,7 +347,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:52.106Z",
+                      "startTime": "2026-12-24T09:37:43.599Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -379,7 +376,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1223,
+                      "duration": 1202,
                       "errors": [],
                       "stdout": [
                         {
@@ -388,7 +385,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:52.233Z",
+                      "startTime": "2026-12-24T09:37:43.702Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -417,7 +414,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 175,
+                      "duration": 180,
                       "errors": [],
                       "stdout": [
                         {
@@ -426,7 +423,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:53.461Z",
+                      "startTime": "2026-12-24T09:37:44.911Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -455,7 +452,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 78,
+                      "duration": 68,
                       "errors": [],
                       "stdout": [
                         {
@@ -464,7 +461,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:53.640Z",
+                      "startTime": "2026-12-24T09:37:45.095Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -493,7 +490,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 177,
+                      "duration": 153,
                       "errors": [],
                       "stdout": [
                         {
@@ -502,7 +499,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:53.729Z",
+                      "startTime": "2026-12-24T09:37:45.175Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -531,7 +528,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 191,
+                      "duration": 153,
                       "errors": [],
                       "stdout": [
                         {
@@ -540,7 +537,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:53.912Z",
+                      "startTime": "2026-12-24T09:37:45.339Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -569,7 +566,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 154,
+                      "duration": 166,
                       "errors": [],
                       "stdout": [
                         {
@@ -578,7 +575,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:54.131Z",
+                      "startTime": "2026-12-24T09:37:45.499Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -607,7 +604,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 143,
+                      "duration": 134,
                       "errors": [],
                       "stdout": [
                         {
@@ -616,7 +613,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:54.291Z",
+                      "startTime": "2026-12-24T09:37:45.670Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -645,7 +642,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 140,
+                      "duration": 157,
                       "errors": [],
                       "stdout": [
                         {
@@ -654,7 +651,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:54.438Z",
+                      "startTime": "2026-12-24T09:37:45.810Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -683,7 +680,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 149,
+                      "duration": 137,
                       "errors": [],
                       "stdout": [
                         {
@@ -692,7 +689,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:54.588Z",
+                      "startTime": "2026-12-24T09:37:45.972Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -721,7 +718,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 144,
+                      "duration": 138,
                       "errors": [],
                       "stdout": [
                         {
@@ -730,7 +727,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:54.743Z",
+                      "startTime": "2026-12-24T09:37:46.114Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -759,7 +756,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 147,
+                      "duration": 151,
                       "errors": [],
                       "stdout": [
                         {
@@ -768,7 +765,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:54.891Z",
+                      "startTime": "2026-12-24T09:37:46.261Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -797,7 +794,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 141,
+                      "duration": 145,
                       "errors": [],
                       "stdout": [
                         {
@@ -806,7 +803,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.044Z",
+                      "startTime": "2026-12-24T09:37:46.423Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -835,7 +832,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 148,
+                      "duration": 159,
                       "errors": [],
                       "stdout": [
                         {
@@ -844,7 +841,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.194Z",
+                      "startTime": "2026-12-24T09:37:46.575Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -873,7 +870,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 103,
+                      "duration": 75,
                       "errors": [],
                       "stdout": [
                         {
@@ -882,7 +879,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.352Z",
+                      "startTime": "2026-12-24T09:37:46.749Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -911,7 +908,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 79,
+                      "duration": 108,
                       "errors": [],
                       "stdout": [
                         {
@@ -920,7 +917,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.471Z",
+                      "startTime": "2026-12-24T09:37:46.833Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -949,7 +946,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 76,
+                      "duration": 92,
                       "errors": [],
                       "stdout": [
                         {
@@ -958,7 +955,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.567Z",
+                      "startTime": "2026-12-24T09:37:46.963Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -987,7 +984,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 80,
+                      "duration": 90,
                       "errors": [],
                       "stdout": [
                         {
@@ -996,7 +993,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.661Z",
+                      "startTime": "2026-12-24T09:37:47.065Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1025,7 +1022,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 40,
+                      "duration": 36,
                       "errors": [],
                       "stdout": [
                         {
@@ -1034,7 +1031,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.754Z",
+                      "startTime": "2026-12-24T09:37:47.164Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1063,7 +1060,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 38,
+                      "duration": 44,
                       "errors": [],
                       "stdout": [
                         {
@@ -1072,7 +1069,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.806Z",
+                      "startTime": "2026-12-24T09:37:47.207Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1101,16 +1098,16 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 647,
+                      "duration": 654,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "✓ Page load time: 614ms\n"
+                          "text": "✓ Page load time: 618ms\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:55.850Z",
+                      "startTime": "2026-12-24T09:37:47.258Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1139,16 +1136,16 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 124,
+                      "duration": 152,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "✓ Memory usage: 17.36MB\n"
+                          "text": "✓ Memory usage: 18.41MB\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:56.508Z",
+                      "startTime": "2026-12-24T09:37:47.928Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1177,7 +1174,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2147,
+                      "duration": 2162,
                       "errors": [],
                       "stdout": [
                         {
@@ -1186,7 +1183,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:56.641Z",
+                      "startTime": "2026-12-24T09:37:48.092Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1215,7 +1212,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 174,
+                      "duration": 229,
                       "errors": [],
                       "stdout": [
                         {
@@ -1224,7 +1221,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:58.805Z",
+                      "startTime": "2026-12-24T09:37:50.271Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1253,7 +1250,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 118,
+                      "duration": 122,
                       "errors": [],
                       "stdout": [
                         {
@@ -1262,7 +1259,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:58.992Z",
+                      "startTime": "2026-12-24T09:37:50.511Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1291,7 +1288,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 129,
+                      "duration": 140,
                       "errors": [],
                       "stdout": [
                         {
@@ -1300,7 +1297,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.119Z",
+                      "startTime": "2026-12-24T09:37:50.643Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1329,7 +1326,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 145,
+                      "duration": 138,
                       "errors": [],
                       "stdout": [
                         {
@@ -1338,7 +1335,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.264Z",
+                      "startTime": "2026-12-24T09:37:50.792Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1367,12 +1364,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 149,
+                      "duration": 162,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.419Z",
+                      "startTime": "2026-12-24T09:37:50.941Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1401,12 +1398,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 161,
+                      "duration": 152,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.583Z",
+                      "startTime": "2026-12-24T09:37:51.116Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1435,7 +1432,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 72,
+                      "duration": 75,
                       "errors": [],
                       "stdout": [
                         {
@@ -1444,7 +1441,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.758Z",
+                      "startTime": "2026-12-24T09:37:51.283Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1473,7 +1470,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 142,
+                      "duration": 145,
                       "errors": [],
                       "stdout": [
                         {
@@ -1482,7 +1479,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.841Z",
+                      "startTime": "2026-12-24T09:37:51.370Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1511,11 +1508,11 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 121,
+                      "duration": 137,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "✓ Security headers found: X-Frame-Options, X-Content-Type-Options\n"
+                          "text": "✓ Security headers found: X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options, X-Frame-Options, X-Content-Type-Options\n"
                         },
                         {
                           "text": "\n================================================================================\n"
@@ -1532,7 +1529,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:31:59.993Z",
+                      "startTime": "2026-12-24T09:37:51.527Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1552,8 +1549,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-24T02:31:48.244Z",
-    "duration": 11999.967,
+    "startTime": "2026-12-24T09:37:40.041Z",
+    "duration": 11746.239000000001,
     "expected": 37,
     "skipped": 0,
     "unexpected": 0,
