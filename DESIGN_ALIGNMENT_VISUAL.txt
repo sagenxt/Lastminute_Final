@@ -1,0 +1,159 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     DESIGN ALIGNMENT SUMMARY                              ║
+║                  Proposed vs Current Implementation                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─ CUSTOM CAKE FLOW ─────────────────────────────────────────────────────────┐
+│                                                                             │
+│ PROPOSED:                              │ CURRENT:                          │
+│ ┌─────────────────────────────┐       │ ┌──────────────────────────┐      │
+│ │  Cake Design Gallery        │       │ │  Simple Form              │      │
+│ │  ═════════════════════════   │       │ │  ════════════════════     │      │
+│ │                              │       │ │                          │      │
+│ │  [Filter: All|Birthday|...] │       │ │  Occasion: (dropdown)    │      │
+│ │                              │       │ │  Budget: [text input]    │      │
+│ │  [Cake1]  [Cake2] [Cake3]   │       │ │  Description: [textarea] │      │
+│ │   From    From    From       │       │ │  Upload image: [file]    │      │
+│ │   ₹500    ₹600    ₹550       │       │ │                          │      │
+│ │                              │       │ │  ✗ No gallery browsing   │      │
+│ │  Choose design → Customize   │       │ │  ✗ No image preview      │      │
+│ │                              │       │ │  ✗ No design selection   │      │
+│ │  ✓ Users see options         │       │ │                          │      │
+│ │  ✓ Can compare designs       │       │ │                          │      │
+│ │  ✓ Clear starting prices     │       │ │                          │      │
+│ └─────────────────────────────┘       │ └──────────────────────────┘      │
+│                                                                             │
+│  IMPACT: 0% → 50% (NEEDS: Gallery DB + Image display)                    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ SNACK BOX BUILDER ────────────────────────────────────────────────────────┐
+│                                                                             │
+│ PROPOSED:                              │ CURRENT:                          │
+│ ┌─────────────────────────────┐       │ ┌──────────────────────────┐      │
+│ │  STEP 1: Set the Brief       │       │ │  One-Step Form           │      │
+│ │  ─────────────────────────── │       │ │  ════════════════════     │      │
+│ │  Guests: [100]              │       │ │  Guests: [input]         │      │
+│ │  Budget per person: ₹150    │       │ │  Budget: [input]         │      │
+│ │                              │       │ │  Items qty: [inputs]     │      │
+│ │  STEP 2: Filter Items        │       │ │                          │      │
+│ │  ─────────────────────────── │       │ │  ✗ No step guidance      │      │
+│ │  [All] [Veg] [Non-veg] [Egg]│       │ │  ✗ No "over budget" warn │      │
+│ │                              │       │ │  ✗ No packaging UI       │      │
+│ │  STEP 3: Edit Box            │       │ │  ✗ No live calculation   │      │
+│ │  ─────────────────────────── │       │ │                          │      │
+│ │  Veg puff  [+] 1 [-]  ₹25   │       │ │                          │      │
+│ │  Pastry    [+] 1 [-]  ₹55   │       │ │                          │      │
+│ │  Juice     [+] 1 [-]  ₹30   │       │ │                          │      │
+│ │  Cookie    [+] 1 [-]  ₹15   │       │ │                          │      │
+│ │  Packaging: [dropdown] ₹10  │       │ │                          │      │
+│ │                              │       │ │                          │      │
+│ │  Total per box: ₹135         │       │ │                          │      │
+│ │  Budget remaining: ₹15 ✓     │       │ │                          │      │
+│ │                              │       │ │                          │      │
+│ │  STEP 4: Review              │       │ │                          │      │
+│ │  ─────────────────────────── │       │ │                          │      │
+│ │  Total boxes: 100            │       │ │                          │      │
+│ │  Price per box: ₹135         │       │ │                          │      │
+│ │  Total amount: ₹13,500       │       │ │                          │      │
+│ │                              │       │ │                          │      │
+│ │  ✓ Guided through steps      │       │ │                          │      │
+│ │  ✓ Live price calculation    │       │ │                          │      │
+│ │  ✓ Budget indicator          │       │ │                          │      │
+│ │  ✓ Clear summary             │       │ │                          │      │
+│ └─────────────────────────────┘       │ └──────────────────────────┘      │
+│                                                                             │
+│  IMPACT: 20% → 5% (NEEDS: Step wizard + Price calculator)                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ BULK ORDER DISPLAY ──────────────────────────────────────────────────────┐
+│                                                                             │
+│ PROPOSED:                              │ CURRENT:                          │
+│ ┌─────────────────────────────┐       │ ┌──────────────────────────┐      │
+│ │  Bulk Order Form             │       │ │  Simple Quantity Form     │      │
+│ │  ═════════════════════════   │       │ │  ════════════════════     │      │
+│ │                              │       │ │                          │      │
+│ │  Item: Veg Puff             │       │ │  Veg Puff: [quantity]    │      │
+│ │  ₹25 each                    │       │ │  Paneer Puff: [qty]      │      │
+│ │  Quantity: [100 puffs]       │       │ │  Samosa: [qty]           │      │
+│ │  = 20 groups of 5            │       │ │                          │      │
+│ │  Line total: ₹2,500          │       │ │  ✗ No tier indication    │      │
+│ │                              │       │ │  ✗ No discount preview   │      │
+│ │  DISCOUNT TIERS:             │       │ │                          │      │
+│ │  ╭─────────────────────╮    │       │ │                          │      │
+│ │  │ 25-49    →  5% off  │    │       │ │                          │      │
+│ │  │ 50-99    →  8% off  │    │       │ │                          │      │
+│ │  │ 100-249  → 10% off  │ ✓  │       │ │                          │      │
+│ │  │ 250+     → Quote    │    │       │ │                          │      │
+│ │  ╰─────────────────────╯    │       │ │                          │      │
+│ │                              │       │ │                          │      │
+│ │  Subtotal: ₹6,000           │       │ │                          │      │
+│ │  Discount: -₹600 (10%)      │       │ │                          │      │
+│ │  TOTAL: ₹5,400              │       │ │                          │      │
+│ │  [Quote pending approval]   │       │ │                          │      │
+│ │                              │       │ │                          │      │
+│ │  ✓ Clear tier eligibility    │       │ │                          │      │
+│ │  ✓ Discount amount shown     │       │ │                          │      │
+│ │  ✓ Quote status indicator    │       │ │                          │      │
+│ └─────────────────────────────┘       │ └──────────────────────────┘      │
+│                                                                             │
+│  IMPACT: 30% → 60% (NEEDS: Tier display + Discount calculation)          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ STATUS TRACKING ─────────────────────────────────────────────────────────┐
+│                                                                             │
+│ PROPOSED:                              │ CURRENT:                          │
+│ ┌─────────────────────────────┐       │ ┌──────────────────────────┐      │
+│ │  Order Progress              │       │ │  Status Tags             │      │
+│ │  ═════════════════════════   │       │ │  ════════════════════     │      │
+│ │                              │       │ │                          │      │
+│ │  ○ Request received          │       │ │  [Quote ready]           │      │
+│ │  ✓ Quote accepted            │       │ │  [Confirmed]             │      │
+│ │  ✓ In preparation            │       │ │  [Ready for pickup]      │      │
+│ │  ✓ Ready for pickup          │       │ │                          │      │
+│ │  ○ Collected                 │       │ │  ✗ No visual progress    │      │
+│ │                              │       │ │  ✗ No status history     │      │
+│ │  Timeline:                   │       │ │  ✗ No who/when info      │      │
+│ │  Request: 10:00 AM           │       │ │                          │      │
+│ │  Quote: 10:15 AM (Asha)      │       │ │                          │      │
+│ │  Prep: 2:30 PM (Rahul)       │       │ │                          │      │
+│ │  Ready: 4:45 PM (Meera)      │       │ │                          │      │
+│ │                              │       │ │                          │      │
+│ │  ✓ Clear progress bar        │       │ │                          │      │
+│ │  ✓ Timestamps + Staff        │       │ │                          │      │
+│ │  ✓ Change requests visible   │       │ │                          │      │
+│ └─────────────────────────────┘       │ └──────────────────────────┘      │
+│                                                                             │
+│  IMPACT: 40% → 70% (NEEDS: Progress visualization)                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           ALIGNMENT BREAKDOWN                             ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║                                                                            ║
+║  🔴 CRITICAL (P0):                                                       ║
+║     1. Cake Gallery        0%  ← Users can't browse designs              ║
+║     2. Snack Box Builder  20%  ← No guided step-by-step                  ║
+║     3. Bulk Order Tiers   30%  ← No discount visualization               ║
+║                                                                            ║
+║  🟡 IMPORTANT (P1):                                                      ║
+║     4. Status Progress    40%  ← No visual timeline                      ║
+║     5. Upcoming Orders    50%  ← Needs rich card format                  ║
+║     6. Delivery UI         0%  ← "Coming soon" not shown                 ║
+║                                                                            ║
+║  🟢 NICE (P2):                                                           ║
+║     7. Payment Display    90%  ← Advance/balance calculation works       ║
+║     8. Branch Selector    80%  ← Selection works, could be more prominent║
+║     9. Date/Time Picker   70%  ← Works, could be calendar-style          ║
+║                                                                            ║
+║  ═══════════════════════════════════════════════════════════════════════  ║
+║  OVERALL ALIGNMENT: ~40-45%                                              ║
+║  ═══════════════════════════════════════════════════════════════════════  ║
+║                                                                            ║
+║  TO REACH 80%:  Cake gallery + Snack box builder (3-4 hours)             ║
+║  TO REACH 95%:  + Status tracking + Upcoming orders polish (5-6 hours)   ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝

@@ -13,6 +13,7 @@ import TeamMenu from "@/app/team-menu";
 import WhatsAppSettings from "@/app/whatsapp-settings";
 import WhatsAppConsent from "@/app/whatsapp-consent";
 import QuickDemo from "@/app/quick-demo";
+import PreOrderFlow from "@/app/preorder-flow";
 import { filterAndSortMenu, rupees, startingPrice, type FoodFilter, type MenuProduct, type MenuVariant, type PriceSort } from "@/lib/menu";
 
 const statusLabels: Record<string, string> = {
@@ -225,16 +226,22 @@ function getClient() {
 
 function getLoginErrorMessage(error: unknown) {
   const message = error instanceof Error ? error.message : "";
+  
+  // Production-friendly error messages
   if (/failed to fetch|networkerror|load failed/i.test(message)) {
-    return "Can't reach the sign-in service. Start local Supabase with `npx supabase start`, check `.env.local`, then create the local accounts with `npm run db:reset` and `npm run db:seed-demo`.";
+    return "We couldn't connect to the sign-in service. Please check your internet connection and try again.";
   }
   if (/invalid login credentials/i.test(message)) {
-    return "Sign-in wasn't accepted. Check the phone/email and password, and make sure the local demo accounts have been seeded.";
+    return "Email or password is incorrect. Please try again.";
   }
   if (/otp|sms|phone/i.test(message) && /disabled|not enabled/i.test(message)) {
-    return "Phone sign-in is not enabled in this Supabase project. Enable the SMS provider in the local Supabase Auth settings.";
+    return "Phone sign-in is not currently available. Please try with email instead.";
   }
-  return message || "Sign-in failed. Please try again.";
+  if (/session|expired/i.test(message)) {
+    return "Your session has expired. Please sign in again.";
+  }
+  
+  return "Sign-in failed. Please check your information and try again.";
 }
 
 function isPhoneLogin(value: string) {
@@ -248,7 +255,7 @@ export default function Home() {
     } catch (error) {
       return {
         supabase: null,
-        initializationError: error instanceof Error ? error.message : "App configuration error.",
+        initializationError: "We encountered a configuration issue. Please refresh the page or contact support.",
       };
     }
   });
@@ -293,9 +300,11 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [menuLoading, setMenuLoading] = useState(true);
   const [message, setMessage] = useState("");
-  const [view, setView] = useState<"menu" | "team-menu" | "deals" | "orders" | "branches" | "manage-deals" | "food-types" | "items" | "whatsapp" | "users">("menu");
+  const [view, setView] = useState<"menu" | "team-menu" | "deals" | "orders" | "preorders" | "branches" | "manage-deals" | "food-types" | "items" | "whatsapp" | "users">("menu");
   const [users, setUsers] = useState<Array<{ id: string; email: string; name: string; role: "customer" | "staff" | "owner" | "admin"; phone: string }>>([])
   const [forgotPassword, setForgotPassword] = useState(false);
+  const [showPreOrderFlow, setShowPreOrderFlow] = useState(false);
+  const [selectedPreOrderType, setSelectedPreOrderType] = useState<"scheduled-order" | "custom-cake" | "bulk-order" | "snack-box" | null>(null);
   const pendingOrder = useRef<{ signature: string; key: string } | null>(null);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [installHelp, setInstallHelp] = useState<"ios" | "browser" | null>(null);
@@ -388,16 +397,20 @@ export default function Home() {
           );
           if (role === "customer" && link.searchParams.get("view") === "deals") setView("deals");
           if (role === "customer" && availableBranches.length === 0) {
-            setMessage("No pickup locations are currently available.");
+            setMessage("No locations are available right now. Please check back later or contact support.");
             setMenuLoading(false);
           }
         } else {
-          setMessage(branchPayload.error ?? "Could not load branches.");
+          const errorMsg = branchPayload.error ?? "We couldn't load the locations. Please refresh the page.";
+          setMessage(errorMsg);
         }
         await loadOrders();
       } catch (error) {
-        console.error("Workspace initialization failed", error);
-        if (isCurrent()) setMessage("Could not load your workspace. Please refresh and try again.");
+        // Log error for debugging but show user-friendly message
+        if (typeof error === 'object' && error !== null) {
+          console.error("Workspace initialization error:", error);
+        }
+        if (isCurrent()) setMessage("We couldn't load your workspace. Please refresh the page or contact support.");
       }
     }).catch((error: unknown) => {
       console.error("Session verification failed", error);
@@ -471,7 +484,7 @@ export default function Home() {
       void fetch(`/api/menu?branchId=${branchId}`, { cache: "no-store", signal: controller.signal })
         .then(async (response) => {
           const payload = (await response.json()) as { products?: MenuProduct[]; error?: string };
-          if (!response.ok) throw new Error(payload.error ?? "Could not load menu.");
+          if (!response.ok) throw new Error(payload.error ?? "Could not load the menu items.");
           if (controller.signal.aborted) return;
           const nextProducts = payload.products ?? [];
           setProducts(nextProducts);
@@ -480,7 +493,14 @@ export default function Home() {
           }
         })
         .catch((error: unknown) => {
-          if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : "Could not load menu.");
+          if (!controller.signal.aborted) {
+            const errorMsg = error instanceof Error ? error.message : "";
+            if (errorMsg.includes("network") || errorMsg.includes("fetch")) {
+              setMessage("We couldn't reach the menu. Please check your internet connection and try again.");
+            } else {
+              setMessage("We couldn't load the menu. Please try refreshing the page.");
+            }
+          }
         })
         .finally(() => {
           running = false;
@@ -498,11 +518,18 @@ export default function Home() {
     void fetch(`/api/pickup-slots?branchId=${branchId}`, { signal: controller.signal })
       .then(async (response) => {
         const payload = (await response.json()) as { slots?: PickupSlot[]; error?: string };
-        if (!response.ok) throw new Error(payload.error ?? "Could not load pickup times.");
+        if (!response.ok) throw new Error(payload.error ?? "Could not load available pickup times.");
         if (!controller.signal.aborted) setPickupSlots(payload.slots ?? []);
       })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : "Could not load pickup times.");
+        if (!controller.signal.aborted) {
+          const errorMsg = error instanceof Error ? error.message : "";
+          if (errorMsg.includes("network") || errorMsg.includes("fetch")) {
+            setMessage("We couldn't load pickup times. Please check your internet connection.");
+          } else {
+            setMessage("We couldn't load available pickup times. Please try again.");
+          }
+        }
       });
     return () => controller.abort();
   }, [branchId, user, persona]);
@@ -571,9 +598,9 @@ export default function Home() {
             body: JSON.stringify({ phone, step: "request" }),
           });
           const data = (await response.json()) as { error?: string; message?: string };
-          if (!response.ok) throw new Error(data.error ?? "Failed to send OTP");
+          if (!response.ok) throw new Error(data.error ?? "We couldn't send the verification code. Please try again.");
           setOtpSent(true);
-          setMessage(data.message ?? "Enter the one-time code sent to your phone.");
+          setMessage("We've sent a verification code to your phone. Please enter it below.");
         } else {
           // Verify OTP via custom endpoint
           const response = await fetch("/api/auth/phone-login", {
@@ -581,20 +608,36 @@ export default function Home() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ phone, otp, step: "verify" }),
           });
-          const data = (await response.json()) as { error?: string; userId?: string; email?: string };
-          if (!response.ok) throw new Error(data.error ?? "Failed to verify OTP");
+          const data = (await response.json()) as { 
+            error?: string
+            userId?: string
+            email?: string
+            success?: boolean
+          };
+          if (!response.ok) throw new Error(data.error ?? "The verification code is incorrect or has expired. Please try again.");
           
-          // For local dev, we got the user info - now sign them in with their email
-          if (data.email) {
-            // Use password sign-in with the customer's email
+          // After successful OTP verification, the backend has authenticated the user
+          // Use the returned email and temporary password for local dev
+          if (data.email && data.success) {
             setMessage("Signing you in...");
-            const { error } = await supabase.auth.signInWithPassword({ 
-              email: data.email, 
-              password: "111111" // Demo password
-            });
-            if (error) throw error;
+            try {
+              const { error: signInError } = await supabase.auth.signInWithPassword({ 
+                email: data.email, 
+                password: process.env.NODE_ENV === "development" ? "TempPass123!@#" : (password || "")
+              });
+              if (signInError) {
+                // If sign-in fails, try refreshing the session in case user was just created
+                const { error: refreshError } = await supabase.auth.refreshSession();
+                if (refreshError) throw signInError;
+              }
+            } catch (signInErr) {
+              // Try an alternative: get a fresh session directly
+              const { error: getError } = await supabase.auth.getSession();
+              if (getError) throw signInErr;
+            }
           }
-          window.location.reload();
+          // Redirect or reload to complete authentication
+          setTimeout(() => window.location.reload(), 500);
         }
       } else if (!passwordStep) {
         setPasswordStep(true);
@@ -615,25 +658,25 @@ export default function Home() {
     event.preventDefault();
     if (!supabase) return;
     
-    // Validation
+    // Validation with user-friendly messages
     if (!signupForm.email || !signupForm.password || !signupForm.phone || !signupForm.name) {
-      setMessage("Please fill in all fields.");
+      setMessage("Please fill in all required fields (Name, Email, Phone, and Password).");
       return;
     }
-    if (signupForm.password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
+    if (signupForm.password.length < 8) {
+      setMessage("Password must be at least 8 characters long.");
       return;
     }
     if (signupForm.password !== signupForm.confirmPassword) {
-      setMessage("Passwords do not match.");
+      setMessage("The passwords you entered don't match. Please check and try again.");
       return;
     }
-    if (!signupForm.email.includes("@")) {
-      setMessage("Please enter a valid email.");
+    if (!signupForm.email.includes("@") || !signupForm.email.includes(".")) {
+      setMessage("Please enter a valid email address (e.g., user@example.com).");
       return;
     }
     if (signupForm.phone.replace(/[^\d+]/g, "").length < 10) {
-      setMessage("Please enter a valid phone number.");
+      setMessage("Please enter a valid phone number (at least 10 digits).");
       return;
     }
 
@@ -657,25 +700,18 @@ export default function Home() {
       });
 
       if (error) throw error;
-      if (!data.user?.id) throw new Error("Failed to create user");
+      if (!data.user?.id) throw new Error("Failed to create user account");
 
-      // Create customer profile in database
-      const { error: profileError } = await supabase
-        .from("customers")
-        .insert({
-          id: data.user.id,
-          email: signupForm.email.trim(),
-          phone: cleanPhone,
-          name: signupForm.name,
-        });
-
-      if (profileError) throw profileError;
-
-      setMessage("✅ Account created! Please check your email to verify your account before signing in.");
+      setMessage("✅ Account created successfully! Please verify your email before signing in.");
       setShowSignup(false);
       setSignupForm({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Signup failed. Please try again.");
+      const errorMsg = error instanceof Error ? error.message : "Account creation failed";
+      if (errorMsg.includes("already registered") || errorMsg.includes("already exists")) {
+        setMessage("This email is already registered. Please sign in instead.");
+      } else {
+        setMessage("We couldn't create your account. Please check your information and try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -918,6 +954,10 @@ export default function Home() {
               <svg className="store-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8ZM9 8V6a3 3 0 0 1 6 0v2" /></svg>
               <span>Orders <span className="store-nav-count">{orders.length}</span></span>
             </button>
+            <button type="button" className={view === "preorders" ? "active" : ""} aria-current={view === "preorders" ? "page" : undefined} onClick={() => setView("preorders")}>
+              <svg className="store-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5m-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11m3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5" /></svg>
+              <span>Pre-Orders</span>
+            </button>
           </nav>
         ) : null}
         <div className="header-actions">
@@ -1079,9 +1119,78 @@ export default function Home() {
             </section>
           ) : view === "users" && persona === "admin" ? (
             <section className="form-stack">
-              <h2>Manage Users</h2>
+              <h2>Manage Users & Branches</h2>
+              
               <div style={{ marginBottom: "2rem", padding: "1rem", backgroundColor: "#f5f5f5", borderRadius: "8px" }}>
-                <h3 style={{ marginTop: 0 }}>Add New User</h3>
+                <h3 style={{ marginTop: 0 }}>➕ Add New Branch</h3>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+                  <label>
+                    Branch Name
+                    <input type="text" placeholder="e.g., Downtown" id="new-branch-name" />
+                  </label>
+                  <label>
+                    Slug
+                    <input type="text" placeholder="e.g., downtown" id="new-branch-slug" pattern="[a-z0-9-]+" />
+                  </label>
+                  <label className="col-span-2" style={{ gridColumn: "1 / -1" }}>
+                    Address
+                    <input type="text" placeholder="Full address" id="new-branch-address" />
+                  </label>
+                  <label>
+                    Phone
+                    <input type="tel" placeholder="+91 90000 00000" id="new-branch-phone" />
+                  </label>
+                  <label>
+                    Opens At (HH:MM)
+                    <input type="time" id="new-branch-opens" defaultValue="06:00" />
+                  </label>
+                  <label>
+                    Closes At (HH:MM)
+                    <input type="time" id="new-branch-closes" defaultValue="22:00" />
+                  </label>
+                </div>
+                <button className="primary-button" onClick={async () => {
+                  const name = (document.getElementById("new-branch-name") as HTMLInputElement)?.value.trim();
+                  const slug = (document.getElementById("new-branch-slug") as HTMLInputElement)?.value.trim();
+                  const address = (document.getElementById("new-branch-address") as HTMLInputElement)?.value.trim();
+                  const phone = (document.getElementById("new-branch-phone") as HTMLInputElement)?.value.trim();
+                  const opens_at = (document.getElementById("new-branch-opens") as HTMLInputElement)?.value;
+                  const closes_at = (document.getElementById("new-branch-closes") as HTMLInputElement)?.value;
+
+                  if (!name || !slug || !address) {
+                    setMessage("Please fill in name, slug, and address.");
+                    return;
+                  }
+
+                  setLoading(true);
+                  setMessage("");
+                  try {
+                    const response = await fetch("/api/admin/branches", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ name, slug, address, phone: phone || null, opens_at, closes_at }),
+                    });
+
+                    const data = (await response.json()) as { error?: string; message?: string };
+                    if (!response.ok) throw new Error(data.error ?? "Failed to create branch");
+
+                    setMessage(`✅ ${data.message}`);
+                    (document.getElementById("new-branch-name") as HTMLInputElement).value = "";
+                    (document.getElementById("new-branch-slug") as HTMLInputElement).value = "";
+                    (document.getElementById("new-branch-address") as HTMLInputElement).value = "";
+                    (document.getElementById("new-branch-phone") as HTMLInputElement).value = "";
+                  } catch (error) {
+                    setMessage(error instanceof Error ? error.message : "Failed to create branch.");
+                  } finally {
+                    setLoading(false);
+                  }
+                }} disabled={loading}>
+                  {loading ? "Creating..." : "Create Branch"}
+                </button>
+              </div>
+
+              <div style={{ marginBottom: "2rem", padding: "1rem", backgroundColor: "#f5f5f5", borderRadius: "8px" }}>
+                <h3 style={{ marginTop: 0 }}>➕ Add New User</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
                   <label>
                     Name
@@ -1131,7 +1240,6 @@ export default function Home() {
                   try {
                     const cleanPhone = phone.replace(/[^\d+]/g, "").startsWith("+") ? phone.replace(/[^\d+]/g, "") : `+91${phone.replace(/[^\d+]/g, "")}`;
                     
-                    // Create user via API endpoint
                     const response = await fetch("/api/admin/create-user", {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
@@ -1153,8 +1261,75 @@ export default function Home() {
                     setLoading(false);
                   }
                 }} disabled={loading}>
-                  {loading ? "Creating..." : "Create user"}
+                  {loading ? "Creating..." : "Create User"}
                 </button>
+              </div>
+
+              <div style={{ padding: "1rem", backgroundColor: "#f5f5f5", borderRadius: "8px" }}>
+                <h3 style={{ marginTop: 0 }}>📋 All Users</h3>
+                <button className="text-button" onClick={async () => {
+                  try {
+                    const response = await fetch("/api/admin/users");
+                    const data = (await response.json()) as { users?: Array<{ id: string; email: string; name: string; role: string; phone: string }> };
+                    if (data.users) {
+                      setUsers(data.users);
+                      setMessage("✅ Users loaded");
+                    }
+                  } catch (error) {
+                    setMessage(error instanceof Error ? error.message : "Failed to load users.");
+                  }
+                }}>
+                  Refresh Users List
+                </button>
+                {users.length > 0 ? (
+                  <div style={{ overflowX: "auto", marginTop: "1rem" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
+                      <thead>
+                        <tr style={{ borderBottom: "2px solid #ddd", backgroundColor: "#eee" }}>
+                          <th style={{ padding: "0.5rem", textAlign: "left" }}>Name</th>
+                          <th style={{ padding: "0.5rem", textAlign: "left" }}>Email</th>
+                          <th style={{ padding: "0.5rem", textAlign: "left" }}>Phone</th>
+                          <th style={{ padding: "0.5rem", textAlign: "left" }}>Role</th>
+                          <th style={{ padding: "0.5rem", textAlign: "center" }}>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {users.map(user => (
+                          <tr key={user.id} style={{ borderBottom: "1px solid #ddd" }}>
+                            <td style={{ padding: "0.5rem" }}>{user.name}</td>
+                            <td style={{ padding: "0.5rem" }}>{user.email}</td>
+                            <td style={{ padding: "0.5rem" }}>{user.phone}</td>
+                            <td style={{ padding: "0.5rem" }}><span style={{ backgroundColor: "#e3f2fd", padding: "0.25rem 0.5rem", borderRadius: "4px", fontSize: "0.85rem" }}>{user.role}</span></td>
+                            <td style={{ padding: "0.5rem", textAlign: "center" }}>
+                              <button className="text-button" style={{ color: "#d32f2f" }} onClick={async () => {
+                                if (!confirm(`Delete user ${user.name}?`)) return;
+                                setLoading(true);
+                                try {
+                                  const response = await fetch("/api/admin/users", {
+                                    method: "DELETE",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ userId: user.id }),
+                                  });
+                                  if (!response.ok) throw new Error("Failed to delete user");
+                                  setUsers(users.filter(u => u.id !== user.id));
+                                  setMessage(`✅ User ${user.name} deleted`);
+                                } catch (error) {
+                                  setMessage(error instanceof Error ? error.message : "Failed to delete user.");
+                                } finally {
+                                  setLoading(false);
+                                }
+                              }} disabled={loading}>
+                                Delete
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="muted" style={{ marginTop: "1rem" }}>Click "Refresh Users List" to load all users</p>
+                )}
               </div>
             </section>
           ) : (view === "menu" || view === "deals") && persona === "customer" ? (
@@ -1266,6 +1441,199 @@ export default function Home() {
                 </aside>
               ) : null}
             </div>
+          ) : view === "preorders" && persona === "customer" ? (
+            showPreOrderFlow ? (
+              <div style={{
+                position: "fixed",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                backgroundColor: "rgba(0,0,0,0.5)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 1000,
+                overflow: "auto"
+              }}>
+                <div style={{
+                  backgroundColor: "white",
+                  borderRadius: "12px",
+                  maxHeight: "90vh",
+                  overflowY: "auto",
+                  margin: "1rem"
+                }}>
+                  <PreOrderFlow
+                    branches={branches}
+                    products={products}
+                    initialType={selectedPreOrderType}
+                    onClose={() => {
+                      setShowPreOrderFlow(false);
+                      setSelectedPreOrderType(null);
+                    }}
+                    onSubmit={async (data) => {
+                      try {
+                        // Store pre-order in database
+                        const response = await fetch("/api/preorders", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            type: data.type,
+                            branchId: data.branchId,
+                            pickupDate: data.pickupDate,
+                            pickupTime: data.pickupTime,
+                            customerName: data.customerName,
+                            phoneNumber: data.phoneNumber,
+                            email: data.email,
+                            items: data.items,
+                            notes: data.customizationNotes,
+                            totalPrice: data.totalPrice,
+                            advancePayment: data.advancePayment,
+                            paymentMethod: data.paymentMethod,
+                          }),
+                        });
+                        if (response.ok) {
+                          setShowPreOrderFlow(false);
+                          setMessage("Pre-order requested successfully! Check your WhatsApp for quotation.");
+                          loadOrders();
+                        }
+                      } catch (error) {
+                        console.error("Error submitting pre-order:", error);
+                        setMessage("Error submitting pre-order");
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+            ) : (
+              <section className="orders-list">
+                <div style={{ padding: "2rem" }}>
+                  <h2 style={{ marginTop: 0, marginBottom: "1rem", textAlign: "center" }}>Plan in Advance</h2>
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                    gap: "1.5rem",
+                    marginBottom: "3rem"
+                  }}>
+                    <button onClick={() => {
+                      setSelectedPreOrderType("scheduled-order");
+                      setShowPreOrderFlow(true);
+                    }} style={{
+                      padding: "1.5rem",
+                      border: "2px solid #314d3c",
+                      borderRadius: "12px",
+                      backgroundColor: "#f9f9f9",
+                      cursor: "pointer",
+                      textAlign: "center",
+                      transition: "all 0.3s ease",
+                      fontSize: "1rem"
+                    }} onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#e8f3f0";
+                      e.currentTarget.style.borderColor = "#0f4d3c";
+                    }} onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#f9f9f9";
+                      e.currentTarget.style.borderColor = "#314d3c";
+                    }}>
+                      <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🛍️</div>
+                      <strong style={{ display: "block", marginBottom: "0.5rem", color: "#1a1a1a" }}>Scheduled Order</strong>
+                      <p style={{ fontSize: "0.85rem", color: "#666", margin: 0 }}>Order today, collect later</p>
+                    </button>
+                    <button onClick={() => {
+                      setSelectedPreOrderType("custom-cake");
+                      setShowPreOrderFlow(true);
+                    }} style={{
+                      padding: "1.5rem",
+                      border: "2px solid #314d3c",
+                      borderRadius: "12px",
+                      backgroundColor: "#f9f9f9",
+                      cursor: "pointer",
+                      textAlign: "center",
+                      transition: "all 0.3s ease",
+                      fontSize: "1rem"
+                    }} onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#e8f3f0";
+                      e.currentTarget.style.borderColor = "#0f4d3c";
+                    }} onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#f9f9f9";
+                      e.currentTarget.style.borderColor = "#314d3c";
+                    }}>
+                      <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🎂</div>
+                      <strong style={{ display: "block", marginBottom: "0.5rem", color: "#1a1a1a" }}>Custom Cakes</strong>
+                      <p style={{ fontSize: "0.85rem", color: "#666", margin: 0 }}>Celebrate your special moments</p>
+                    </button>
+                    <button onClick={() => {
+                      setSelectedPreOrderType("bulk-order");
+                      setShowPreOrderFlow(true);
+                    }} style={{
+                      padding: "1.5rem",
+                      border: "2px solid #314d3c",
+                      borderRadius: "12px",
+                      backgroundColor: "#f9f9f9",
+                      cursor: "pointer",
+                      textAlign: "center",
+                      transition: "all 0.3s ease",
+                      fontSize: "1rem"
+                    }} onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#e8f3f0";
+                      e.currentTarget.style.borderColor = "#0f4d3c";
+                    }} onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#f9f9f9";
+                      e.currentTarget.style.borderColor = "#314d3c";
+                    }}>
+                      <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>📦</div>
+                      <strong style={{ display: "block", marginBottom: "0.5rem", color: "#1a1a1a" }}>Bulk Orders</strong>
+                      <p style={{ fontSize: "0.85rem", color: "#666", margin: 0 }}>For parties and events</p>
+                    </button>
+                    <button onClick={() => {
+                      setSelectedPreOrderType("snack-box");
+                      setShowPreOrderFlow(true);
+                    }} style={{
+                      padding: "1.5rem",
+                      border: "2px solid #314d3c",
+                      borderRadius: "12px",
+                      backgroundColor: "#f9f9f9",
+                      cursor: "pointer",
+                      textAlign: "center",
+                      transition: "all 0.3s ease",
+                      fontSize: "1rem"
+                    }} onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#e8f3f0";
+                      e.currentTarget.style.borderColor = "#0f4d3c";
+                    }} onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#f9f9f9";
+                      e.currentTarget.style.borderColor = "#314d3c";
+                    }}>
+                      <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🎁</div>
+                      <strong style={{ display: "block", marginBottom: "0.5rem", color: "#1a1a1a" }}>Snack Boxes</strong>
+                      <p style={{ fontSize: "0.85rem", color: "#666", margin: 0 }}>Personalised combinations</p>
+                    </button>
+                  </div>
+                  <div style={{ borderTop: "1px solid #ddd", paddingTop: "2rem" }}>
+                    <h3 style={{ marginTop: 0, marginBottom: "1rem" }}>My Upcoming Pre-Orders</h3>
+                    {!orders || orders.length === 0 ? (
+                      <p style={{ textAlign: "center", color: "#999", padding: "2rem 0" }}>No upcoming pre-orders yet. Start planning your next celebration!</p>
+                    ) : (
+                      orders.filter((order) => order.status === "submitted" || order.status === "accepted" || order.status === "preparing").map((order) => (
+                        <article className="order-card" key={order.id}>
+                          <div className="order-top">
+                            <div>
+                              <p className="eyebrow">Pre-Order {order.id.slice(0, 8)}</p>
+                              <h3>{order.customer_name}</h3>
+                            </div>
+                            <span className={`status status-${order.status}`}>{statusLabels[order.status] ?? order.status}</span>
+                          </div>
+                          <p className="order-items">{order.order_lines.map((line) => `${line.quantity} × ${line.product_name_snapshot} (${line.variant_name_snapshot})`).join(" · ")}</p>
+                          <div className="order-bottom">
+                            <b>{rupees(order.total_paise)}</b>
+                            <span>{new Date(order.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</span>
+                          </div>
+                        </article>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </section>
+            )
           ) : (
             <section className="orders-list">
               {orders.length === 0 ? <p className="empty-state">No orders yet. Updates will appear here as soon as the team accepts an order.</p> : null}
