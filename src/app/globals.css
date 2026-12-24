@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./responsive-styles.css";
 
 :root {
   color-scheme: light;
