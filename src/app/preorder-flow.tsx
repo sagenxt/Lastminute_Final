@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { rupees } from "@/lib/menu";
+import { useResponsive } from "@/hooks/useResponsive";
+import { responsiveGridStyles } from "./preorder-flow-styles";
 import BulkOrderForm from "./BulkOrderForm";
 import SnackBoxBuilder from "@/components/SnackBoxBuilder";
 import CakeGallery from "./components/CakeGallery";
@@ -130,6 +132,8 @@ export default function PreOrderFlow({
   onSubmit: (data: PreOrderFormData) => void;
   products?: MenuProduct[];
 }) {
+  const { isMobile, isTablet } = useResponsive();
+
   const [step, setStep] = useState<"type-selection" | "gallery" | "menu" | "form" | "review" | "confirmation">(
     initialType ? (initialType === "custom-cake" ? "gallery" : initialType === "scheduled-order" ? "menu" : "form") : "type-selection"
   );
@@ -148,6 +152,9 @@ export default function PreOrderFlow({
     advancePayment: 0,
     paymentMethod: "cash",
   });
+
+  // Get responsive styles
+  const styles = responsiveGridStyles(isMobile, isTablet);
 
   const handleSelectType = (type: PreOrderType) => {
     setSelectedType(type);
@@ -804,15 +811,7 @@ export default function PreOrderFlow({
 
                             {/* Quantity Control */}
                             {isSelected ? (
-                              <div style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: "4px",
-                                backgroundColor: "var(--green)",
-                                borderRadius: "6px",
-                                padding: "0 6px",
-                                minWidth: "fit-content"
-                              }}>
+                              <div style={styles.quantityControl as any}>
                                 <button
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -822,19 +821,7 @@ export default function PreOrderFlow({
                                       ));
                                     }
                                   }}
-                                  style={{
-                                    width: "24px",
-                                    height: "24px",
-                                    border: "none",
-                                    background: "transparent",
-                                    color: "#fff",
-                                    cursor: "pointer",
-                                    fontSize: "14px",
-                                    fontWeight: 700,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center"
-                                  }}
+                                  style={styles.quantityButton as any}
                                 >
                                   −
                                 </button>
@@ -850,19 +837,7 @@ export default function PreOrderFlow({
                                       ));
                                     }
                                   }}
-                                  style={{
-                                    width: "24px",
-                                    height: "24px",
-                                    border: "none",
-                                    background: "transparent",
-                                    color: "#fff",
-                                    cursor: "pointer",
-                                    fontSize: "14px",
-                                    fontWeight: 700,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center"
-                                  }}
+                                  style={styles.quantityButton as any}
                                 >
                                   +
                                 </button>
@@ -946,27 +921,11 @@ export default function PreOrderFlow({
           </div>
         )}
 
-        {/* MAIN CONTENT - Desktop 3-Column Layout (Hidden on Mobile) */}
-        <div style={{ display: "none" }} className="desktop-layout">
-          <div style={{ 
-            maxWidth: "1400px", 
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "220px 1fr 320px",
-            gap: "2rem",
-            gridAutoRows: "max-content",
-            padding: "2.5rem 2rem"
-          }}>
+        {/* MAIN CONTENT - Responsive Layout (3-Column on Desktop, 1-Column on Mobile) */}
+        <div style={{ display: isMobile ? "block" : "block" }} className="desktop-layout">
+          <div style={styles.grid as any}>
             {/* LEFT SIDEBAR - Categories */}
-            <div style={{
-              backgroundColor: "#fff",
-              borderRadius: "12px",
-              border: "1px solid var(--line)",
-              padding: "1.5rem",
-              height: "fit-content",
-              position: "sticky",
-              top: "2rem"
-            }}>
+            <div style={styles.sidebar as any}>
               <h4 style={{
                 margin: "0 0 1.5rem",
                 fontSize: "13px",
@@ -977,7 +936,7 @@ export default function PreOrderFlow({
               }}>
                 Categories
               </h4>
-              <div style={{ display: "grid", gap: "0.5rem" }}>
+              <div style={styles.categoriesContainer as any}>
                 {categories.map((category) => {
                   const categoryItemCount = groupedProducts[category].reduce((total: number, p: any) => total + p.product_variants.filter((v: any) => v.available).length, 0);
                   const isActive = selectedCategory === category;
@@ -985,21 +944,7 @@ export default function PreOrderFlow({
                     <button
                       key={category}
                       onClick={() => setSelectedCategory(category)}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        padding: "0.75rem 1rem",
-                        border: `2px solid ${isActive ? "var(--green)" : "transparent"}`,
-                        borderRadius: "10px",
-                        backgroundColor: isActive ? "#e8f3f0" : "#fafafa",
-                        cursor: "pointer",
-                        transition: "all 0.2s ease",
-                        fontSize: "14px",
-                        fontWeight: isActive ? 700 : 600,
-                        color: isActive ? "var(--green)" : "var(--ink)",
-                        textAlign: "left"
-                      }}
+                      style={styles.categoryButton(isActive) as any}
                       onMouseEnter={(e) => {
                         if (!isActive) {
                           e.currentTarget.style.backgroundColor = "#fff9f5";
@@ -1030,22 +975,13 @@ export default function PreOrderFlow({
             </div>
 
             {/* CENTER - Products Grid */}
-            <div style={{
-              backgroundColor: "#fff",
-              borderRadius: "12px",
-              border: "1px solid var(--line)",
-              padding: "2rem"
-            }}>
+            <div style={styles.productsContainer as any}>
               {categoryProducts.length === 0 ? (
                 <div style={{ textAlign: "center", padding: "3rem 2rem", color: "var(--muted)" }}>
                   <p style={{ fontSize: "16px", margin: 0, fontWeight: 600 }}>📭 No items available</p>
                 </div>
               ) : (
-                <div style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
-                  gap: "1.5rem"
-                }}>
+                <div style={styles.productsGrid as any}>
                   {categoryProducts.map((product: any) => (
                     product.product_variants.filter((v: any) => v.available).map((variant: any) => {
                       const isSelected = selectedMenuItems.some(item => item.id === variant.id);
@@ -1055,15 +991,7 @@ export default function PreOrderFlow({
                       return (
                         <div
                           key={variant.id}
-                          style={{
-                            backgroundColor: "#fff",
-                            border: `2px solid ${isSelected ? "var(--green)" : "var(--line)"}`,
-                            borderRadius: "12px",
-                            padding: "1rem",
-                            cursor: "pointer",
-                            transition: "all 0.2s ease",
-                            boxShadow: isSelected ? "0 4px 12px rgba(15,77,60,0.15)" : "0 1px 3px rgba(0,0,0,0.05)"
-                          }}
+                          style={styles.productCard(isSelected) as any}
                           onClick={() => {
                             if (!isSelected) {
                               setSelectedMenuItems([
@@ -1192,15 +1120,7 @@ export default function PreOrderFlow({
             </div>
 
             {/* RIGHT SIDEBAR - Basket (Desktop Only) */}
-          <div style={{
-            backgroundColor: "#fff",
-            border: "1px solid var(--line)",
-            borderRadius: "12px",
-            padding: "1.5rem",
-            height: "fit-content",
-            position: "sticky",
-            top: "2rem"
-          }}>
+          <div style={styles.basketContainer as any}>
             <h3 style={{
               margin: "0 0 1.5rem",
               fontSize: "16px",
@@ -1250,19 +1170,11 @@ export default function PreOrderFlow({
                 <button
                   onClick={() => setStep("form")}
                   style={{
+                    ...styles.actionButton("primary"),
                     width: "100%",
-                    padding: "0.75rem 1rem",
-                    backgroundColor: "var(--green)",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: "10px",
-                    fontSize: "13px",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                    transition: "all 0.2s",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px"
-                  }}
+                  } as any}
                   onMouseEnter={(e) => { e.currentTarget.style.opacity = "0.9"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.opacity = "1"; }}
                 >
