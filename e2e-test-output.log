@@ -1,0 +1,931 @@
+
+Running 37 tests using 1 worker
+
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   1 [chromium] › e2e-tests.spec.ts:14:3 › LastMinute App - E2E & Regression Testing › 1.1: Homepage loads successfully (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   2 [chromium] › e2e-tests.spec.ts:24:3 › LastMinute App - E2E & Regression Testing › 1.2: Check page title and meta tags (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   3 [chromium] › e2e-tests.spec.ts:33:3 › LastMinute App - E2E & Regression Testing › 1.3: Check for critical resources (CSS, JS) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   4 [chromium] › e2e-tests.spec.ts:49:3 › LastMinute App - E2E & Regression Testing › 1.4: Check for console errors on homepage (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   5 [chromium] › e2e-tests.spec.ts:71:3 › LastMinute App - E2E & Regression Testing › 2.1: Test navigation menu (if exists) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   6 [chromium] › e2e-tests.spec.ts:80:3 › LastMinute App - E2E & Regression Testing › 2.2: Test invalid route handling (404) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   7 [chromium] › e2e-tests.spec.ts:89:3 › LastMinute App - E2E & Regression Testing › 2.3: Test back button functionality (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   8 [chromium] › e2e-tests.spec.ts:109:3 › LastMinute App - E2E & Regression Testing › 3.1: Check for login/signup options (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘   9 [chromium] › e2e-tests.spec.ts:120:3 › LastMinute App - E2E & Regression Testing › 3.2: Test login form validation (empty fields) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  10 [chromium] › e2e-tests.spec.ts:137:3 › LastMinute App - E2E & Regression Testing › 3.3: Test phone login flow (if available) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  11 [chromium] › e2e-tests.spec.ts:149:3 › LastMinute App - E2E & Regression Testing › 4.1: Check for product listings (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  12 [chromium] › e2e-tests.spec.ts:161:3 › LastMinute App - E2E & Regression Testing › 4.2: Test product filtering (if available) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  13 [chromium] › e2e-tests.spec.ts:173:3 › LastMinute App - E2E & Regression Testing › 4.3: Test product search functionality (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  14 [chromium] › e2e-tests.spec.ts:193:3 › LastMinute App - E2E & Regression Testing › 4.4: Test sorting/ordering options (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  15 [chromium] › e2e-tests.spec.ts:207:3 › LastMinute App - E2E & Regression Testing › 5.1: Test add to cart functionality (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  16 [chromium] › e2e-tests.spec.ts:227:3 › LastMinute App - E2E & Regression Testing › 5.2: Check cart persistence (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  17 [chromium] › e2e-tests.spec.ts:249:3 › LastMinute App - E2E & Regression Testing › 6.1: Check for pre-order options (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  18 [chromium] › e2e-tests.spec.ts:260:3 › LastMinute App - E2E & Regression Testing › 6.2: Test design upload in pre-order (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  19 [chromium] › e2e-tests.spec.ts:269:3 › LastMinute App - E2E & Regression Testing › 6.3: Test lead time/delivery date selection (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  20 [chromium] › e2e-tests.spec.ts:284:3 › LastMinute App - E2E & Regression Testing › 7.1: Check for admin access (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  21 [chromium] › e2e-tests.spec.ts:302:3 › LastMinute App - E2E & Regression Testing › 7.2: Check admin dashboard elements (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  22 [chromium] › e2e-tests.spec.ts:317:3 › LastMinute App - E2E & Regression Testing › 8.1: Test /api/menu endpoint (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  23 [chromium] › e2e-tests.spec.ts:329:3 › LastMinute App - E2E & Regression Testing › 8.2: Test /api/branches endpoint (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  24 [chromium] › e2e-tests.spec.ts:336:3 › LastMinute App - E2E & Regression Testing › 8.3: Test /api/catalogue endpoint (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  25 [chromium] › e2e-tests.spec.ts:343:3 › LastMinute App - E2E & Regression Testing › 8.4: Test /api/pickup-slots endpoint (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  26 [chromium] › e2e-tests.spec.ts:353:3 › LastMinute App - E2E & Regression Testing › 9.1: Measure page load time (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  27 [chromium] › e2e-tests.spec.ts:364:3 › LastMinute App - E2E & Regression Testing › 9.2: Check for memory leaks (page size) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  28 [chromium] › e2e-tests.spec.ts:373:3 › LastMinute App - E2E & Regression Testing › 9.3: Count network requests (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  29 [chromium] › e2e-tests.spec.ts:388:3 › LastMinute App - E2E & Regression Testing › 10.1: Test mobile viewport (iPhone) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  30 [chromium] › e2e-tests.spec.ts:396:3 › LastMinute App - E2E & Regression Testing › 10.2: Test tablet viewport (iPad) (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  31 [chromium] › e2e-tests.spec.ts:403:3 › LastMinute App - E2E & Regression Testing › 10.3: Test desktop viewport (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  32 [chromium] › e2e-tests.spec.ts:413:3 › LastMinute App - E2E & Regression Testing › 11.1: Test handling of empty/null responses (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  33 [chromium] › e2e-tests.spec.ts:425:3 › LastMinute App - E2E & Regression Testing › 11.2: Test special characters in search (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  34 [chromium] › e2e-tests.spec.ts:439:3 › LastMinute App - E2E & Regression Testing › 11.3: Test rapid form submissions (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  35 [chromium] › e2e-tests.spec.ts:456:3 › LastMinute App - E2E & Regression Testing › 12.1: Check for XSS vulnerabilities (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  36 [chromium] › e2e-tests.spec.ts:479:3 › LastMinute App - E2E & Regression Testing › 12.2: Check for CSRF tokens (0ms)
+Starting comprehensive E2E test suite...
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  37 [chromium] › e2e-tests.spec.ts:490:3 › LastMinute App - E2E & Regression Testing › 12.3: Check for sensitive headers (0ms)
+
+
+  1) [chromium] › e2e-tests.spec.ts:14:3 › LastMinute App - E2E & Regression Testing › 1.1: Homepage loads successfully 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---2802e-Homepage-loads-successfully-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---2802e-Homepage-loads-successfully-chromium/error-context.md
+
+  2) [chromium] › e2e-tests.spec.ts:24:3 › LastMinute App - E2E & Regression Testing › 1.2: Check page title and meta tags 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---15abc-ck-page-title-and-meta-tags-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---15abc-ck-page-title-and-meta-tags-chromium/error-context.md
+
+  3) [chromium] › e2e-tests.spec.ts:33:3 › LastMinute App - E2E & Regression Testing › 1.3: Check for critical resources (CSS, JS) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b8538--critical-resources-CSS-JS--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b8538--critical-resources-CSS-JS--chromium/error-context.md
+
+  4) [chromium] › e2e-tests.spec.ts:49:3 › LastMinute App - E2E & Regression Testing › 1.4: Check for console errors on homepage 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---32b49--console-errors-on-homepage-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---32b49--console-errors-on-homepage-chromium/error-context.md
+
+  5) [chromium] › e2e-tests.spec.ts:71:3 › LastMinute App - E2E & Regression Testing › 2.1: Test navigation menu (if exists) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---51513--navigation-menu-if-exists--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---51513--navigation-menu-if-exists--chromium/error-context.md
+
+  6) [chromium] › e2e-tests.spec.ts:80:3 › LastMinute App - E2E & Regression Testing › 2.2: Test invalid route handling (404) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---02eab-invalid-route-handling-404--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---02eab-invalid-route-handling-404--chromium/error-context.md
+
+  7) [chromium] › e2e-tests.spec.ts:89:3 › LastMinute App - E2E & Regression Testing › 2.3: Test back button functionality 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---97831-t-back-button-functionality-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---97831-t-back-button-functionality-chromium/error-context.md
+
+  8) [chromium] › e2e-tests.spec.ts:109:3 › LastMinute App - E2E & Regression Testing › 3.1: Check for login/signup options 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---fc9a0-ck-for-login-signup-options-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---fc9a0-ck-for-login-signup-options-chromium/error-context.md
+
+  9) [chromium] › e2e-tests.spec.ts:120:3 › LastMinute App - E2E & Regression Testing › 3.2: Test login form validation (empty fields) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---f45ad-rm-validation-empty-fields--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---f45ad-rm-validation-empty-fields--chromium/error-context.md
+
+  10) [chromium] › e2e-tests.spec.ts:137:3 › LastMinute App - E2E & Regression Testing › 3.3: Test phone login flow (if available) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---19b7d-ne-login-flow-if-available--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---19b7d-ne-login-flow-if-available--chromium/error-context.md
+
+  11) [chromium] › e2e-tests.spec.ts:149:3 › LastMinute App - E2E & Regression Testing › 4.1: Check for product listings 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---a9ce8--Check-for-product-listings-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---a9ce8--Check-for-product-listings-chromium/error-context.md
+
+  12) [chromium] › e2e-tests.spec.ts:161:3 › LastMinute App - E2E & Regression Testing › 4.2: Test product filtering (if available) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---50212-uct-filtering-if-available--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---50212-uct-filtering-if-available--chromium/error-context.md
+
+  13) [chromium] › e2e-tests.spec.ts:173:3 › LastMinute App - E2E & Regression Testing › 4.3: Test product search functionality 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b3e76-roduct-search-functionality-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b3e76-roduct-search-functionality-chromium/error-context.md
+
+  14) [chromium] › e2e-tests.spec.ts:193:3 › LastMinute App - E2E & Regression Testing › 4.4: Test sorting/ordering options 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---91b22-st-sorting-ordering-options-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---91b22-st-sorting-ordering-options-chromium/error-context.md
+
+  15) [chromium] › e2e-tests.spec.ts:207:3 › LastMinute App - E2E & Regression Testing › 5.1: Test add to cart functionality 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---81d77-t-add-to-cart-functionality-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---81d77-t-add-to-cart-functionality-chromium/error-context.md
+
+  16) [chromium] › e2e-tests.spec.ts:227:3 › LastMinute App - E2E & Regression Testing › 5.2: Check cart persistence 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---01d3c--5-2-Check-cart-persistence-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---01d3c--5-2-Check-cart-persistence-chromium/error-context.md
+
+  17) [chromium] › e2e-tests.spec.ts:249:3 › LastMinute App - E2E & Regression Testing › 6.1: Check for pre-order options 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b190c-Check-for-pre-order-options-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b190c-Check-for-pre-order-options-chromium/error-context.md
+
+  18) [chromium] › e2e-tests.spec.ts:260:3 › LastMinute App - E2E & Regression Testing › 6.2: Test design upload in pre-order 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---7a8dc--design-upload-in-pre-order-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---7a8dc--design-upload-in-pre-order-chromium/error-context.md
+
+  19) [chromium] › e2e-tests.spec.ts:269:3 › LastMinute App - E2E & Regression Testing › 6.3: Test lead time/delivery date selection 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b9ddb-ime-delivery-date-selection-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---b9ddb-ime-delivery-date-selection-chromium/error-context.md
+
+  20) [chromium] › e2e-tests.spec.ts:284:3 › LastMinute App - E2E & Regression Testing › 7.1: Check for admin access 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---1fff8--7-1-Check-for-admin-access-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---1fff8--7-1-Check-for-admin-access-chromium/error-context.md
+
+  21) [chromium] › e2e-tests.spec.ts:302:3 › LastMinute App - E2E & Regression Testing › 7.2: Check admin dashboard elements 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---0fb25-ck-admin-dashboard-elements-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---0fb25-ck-admin-dashboard-elements-chromium/error-context.md
+
+  22) [chromium] › e2e-tests.spec.ts:317:3 › LastMinute App - E2E & Regression Testing › 8.1: Test /api/menu endpoint 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---1fe59--8-1-Test-api-menu-endpoint-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---1fe59--8-1-Test-api-menu-endpoint-chromium/error-context.md
+
+  23) [chromium] › e2e-tests.spec.ts:329:3 › LastMinute App - E2E & Regression Testing › 8.2: Test /api/branches endpoint 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---7a111--Test-api-branches-endpoint-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---7a111--Test-api-branches-endpoint-chromium/error-context.md
+
+  24) [chromium] › e2e-tests.spec.ts:336:3 › LastMinute App - E2E & Regression Testing › 8.3: Test /api/catalogue endpoint 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---6df21-Test-api-catalogue-endpoint-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---6df21-Test-api-catalogue-endpoint-chromium/error-context.md
+
+  25) [chromium] › e2e-tests.spec.ts:343:3 › LastMinute App - E2E & Regression Testing › 8.4: Test /api/pickup-slots endpoint 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---5fb96-t-api-pickup-slots-endpoint-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---5fb96-t-api-pickup-slots-endpoint-chromium/error-context.md
+
+  26) [chromium] › e2e-tests.spec.ts:353:3 › LastMinute App - E2E & Regression Testing › 9.1: Measure page load time 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---99802--9-1-Measure-page-load-time-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---99802--9-1-Measure-page-load-time-chromium/error-context.md
+
+  27) [chromium] › e2e-tests.spec.ts:364:3 › LastMinute App - E2E & Regression Testing › 9.2: Check for memory leaks (page size) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/error-context.md
+
+  28) [chromium] › e2e-tests.spec.ts:373:3 › LastMinute App - E2E & Regression Testing › 9.3: Count network requests 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---e7306--9-3-Count-network-requests-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---e7306--9-3-Count-network-requests-chromium/error-context.md
+
+  29) [chromium] › e2e-tests.spec.ts:388:3 › LastMinute App - E2E & Regression Testing › 10.1: Test mobile viewport (iPhone) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---02ce3-est-mobile-viewport-iPhone--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---02ce3-est-mobile-viewport-iPhone--chromium/error-context.md
+
+  30) [chromium] › e2e-tests.spec.ts:396:3 › LastMinute App - E2E & Regression Testing › 10.2: Test tablet viewport (iPad) 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---06319--Test-tablet-viewport-iPad--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---06319--Test-tablet-viewport-iPad--chromium/error-context.md
+
+  31) [chromium] › e2e-tests.spec.ts:403:3 › LastMinute App - E2E & Regression Testing › 10.3: Test desktop viewport 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---52976--10-3-Test-desktop-viewport-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---52976--10-3-Test-desktop-viewport-chromium/error-context.md
+
+  32) [chromium] › e2e-tests.spec.ts:413:3 › LastMinute App - E2E & Regression Testing › 11.1: Test handling of empty/null responses 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---4bfc7-ing-of-empty-null-responses-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---4bfc7-ing-of-empty-null-responses-chromium/error-context.md
+
+  33) [chromium] › e2e-tests.spec.ts:425:3 › LastMinute App - E2E & Regression Testing › 11.2: Test special characters in search 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---5cac4-pecial-characters-in-search-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---5cac4-pecial-characters-in-search-chromium/error-context.md
+
+  34) [chromium] › e2e-tests.spec.ts:439:3 › LastMinute App - E2E & Regression Testing › 11.3: Test rapid form submissions 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---0f686-Test-rapid-form-submissions-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---0f686-Test-rapid-form-submissions-chromium/error-context.md
+
+  35) [chromium] › e2e-tests.spec.ts:456:3 › LastMinute App - E2E & Regression Testing › 12.1: Check for XSS vulnerabilities 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---798b8-eck-for-XSS-vulnerabilities-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---798b8-eck-for-XSS-vulnerabilities-chromium/error-context.md
+
+  36) [chromium] › e2e-tests.spec.ts:479:3 › LastMinute App - E2E & Regression Testing › 12.2: Check for CSRF tokens 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---a6f67--12-2-Check-for-CSRF-tokens-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---a6f67--12-2-Check-for-CSRF-tokens-chromium/error-context.md
+
+  37) [chromium] › e2e-tests.spec.ts:490:3 › LastMinute App - E2E & Regression Testing › 12.3: Check for sensitive headers 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/vinodbandaru/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/e2e-tests-LastMinute-App---09ee3-Check-for-sensitive-headers-chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---09ee3-Check-for-sensitive-headers-chromium/error-context.md
+
+  37 failed
+    [chromium] › e2e-tests.spec.ts:14:3 › LastMinute App - E2E & Regression Testing › 1.1: Homepage loads successfully 
+    [chromium] › e2e-tests.spec.ts:24:3 › LastMinute App - E2E & Regression Testing › 1.2: Check page title and meta tags 
+    [chromium] › e2e-tests.spec.ts:33:3 › LastMinute App - E2E & Regression Testing › 1.3: Check for critical resources (CSS, JS) 
+    [chromium] › e2e-tests.spec.ts:49:3 › LastMinute App - E2E & Regression Testing › 1.4: Check for console errors on homepage 
+    [chromium] › e2e-tests.spec.ts:71:3 › LastMinute App - E2E & Regression Testing › 2.1: Test navigation menu (if exists) 
+    [chromium] › e2e-tests.spec.ts:80:3 › LastMinute App - E2E & Regression Testing › 2.2: Test invalid route handling (404) 
+    [chromium] › e2e-tests.spec.ts:89:3 › LastMinute App - E2E & Regression Testing › 2.3: Test back button functionality 
+    [chromium] › e2e-tests.spec.ts:109:3 › LastMinute App - E2E & Regression Testing › 3.1: Check for login/signup options 
+    [chromium] › e2e-tests.spec.ts:120:3 › LastMinute App - E2E & Regression Testing › 3.2: Test login form validation (empty fields) 
+    [chromium] › e2e-tests.spec.ts:137:3 › LastMinute App - E2E & Regression Testing › 3.3: Test phone login flow (if available) 
+    [chromium] › e2e-tests.spec.ts:149:3 › LastMinute App - E2E & Regression Testing › 4.1: Check for product listings 
+    [chromium] › e2e-tests.spec.ts:161:3 › LastMinute App - E2E & Regression Testing › 4.2: Test product filtering (if available) 
+    [chromium] › e2e-tests.spec.ts:173:3 › LastMinute App - E2E & Regression Testing › 4.3: Test product search functionality 
+    [chromium] › e2e-tests.spec.ts:193:3 › LastMinute App - E2E & Regression Testing › 4.4: Test sorting/ordering options 
+    [chromium] › e2e-tests.spec.ts:207:3 › LastMinute App - E2E & Regression Testing › 5.1: Test add to cart functionality 
+    [chromium] › e2e-tests.spec.ts:227:3 › LastMinute App - E2E & Regression Testing › 5.2: Check cart persistence 
+    [chromium] › e2e-tests.spec.ts:249:3 › LastMinute App - E2E & Regression Testing › 6.1: Check for pre-order options 
+    [chromium] › e2e-tests.spec.ts:260:3 › LastMinute App - E2E & Regression Testing › 6.2: Test design upload in pre-order 
+    [chromium] › e2e-tests.spec.ts:269:3 › LastMinute App - E2E & Regression Testing › 6.3: Test lead time/delivery date selection 
+    [chromium] › e2e-tests.spec.ts:284:3 › LastMinute App - E2E & Regression Testing › 7.1: Check for admin access 
+    [chromium] › e2e-tests.spec.ts:302:3 › LastMinute App - E2E & Regression Testing › 7.2: Check admin dashboard elements 
+    [chromium] › e2e-tests.spec.ts:317:3 › LastMinute App - E2E & Regression Testing › 8.1: Test /api/menu endpoint 
+    [chromium] › e2e-tests.spec.ts:329:3 › LastMinute App - E2E & Regression Testing › 8.2: Test /api/branches endpoint 
+    [chromium] › e2e-tests.spec.ts:336:3 › LastMinute App - E2E & Regression Testing › 8.3: Test /api/catalogue endpoint 
+    [chromium] › e2e-tests.spec.ts:343:3 › LastMinute App - E2E & Regression Testing › 8.4: Test /api/pickup-slots endpoint 
+    [chromium] › e2e-tests.spec.ts:353:3 › LastMinute App - E2E & Regression Testing › 9.1: Measure page load time 
+    [chromium] › e2e-tests.spec.ts:364:3 › LastMinute App - E2E & Regression Testing › 9.2: Check for memory leaks (page size) 
+    [chromium] › e2e-tests.spec.ts:373:3 › LastMinute App - E2E & Regression Testing › 9.3: Count network requests 
+    [chromium] › e2e-tests.spec.ts:388:3 › LastMinute App - E2E & Regression Testing › 10.1: Test mobile viewport (iPhone) 
+    [chromium] › e2e-tests.spec.ts:396:3 › LastMinute App - E2E & Regression Testing › 10.2: Test tablet viewport (iPad) 
+    [chromium] › e2e-tests.spec.ts:403:3 › LastMinute App - E2E & Regression Testing › 10.3: Test desktop viewport 
+    [chromium] › e2e-tests.spec.ts:413:3 › LastMinute App - E2E & Regression Testing › 11.1: Test handling of empty/null responses 
+    [chromium] › e2e-tests.spec.ts:425:3 › LastMinute App - E2E & Regression Testing › 11.2: Test special characters in search 
+    [chromium] › e2e-tests.spec.ts:439:3 › LastMinute App - E2E & Regression Testing › 11.3: Test rapid form submissions 
+    [chromium] › e2e-tests.spec.ts:456:3 › LastMinute App - E2E & Regression Testing › 12.1: Check for XSS vulnerabilities 
+    [chromium] › e2e-tests.spec.ts:479:3 › LastMinute App - E2E & Regression Testing › 12.2: Check for CSRF tokens 
+    [chromium] › e2e-tests.spec.ts:490:3 › LastMinute App - E2E & Regression Testing › 12.3: Check for sensitive headers 

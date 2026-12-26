@@ -38,17 +38,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Failed to create user" }, { status: 500 });
     }
 
-    // Create customer profile if customer role
-    if (role === "customer") {
-      const { error: customerError } = await supabase
-        .from("customers")
-        .insert({ id: data.user.id, email, phone, name });
-
-      if (customerError) {
-        return NextResponse.json({ error: customerError.message }, { status: 400 });
-      }
-    }
-
     return NextResponse.json({ 
       success: true, 
       userId: data.user.id,
