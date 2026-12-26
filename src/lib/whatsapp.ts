@@ -1,6 +1,7 @@
 /**
- * WhatsApp 360dialog API Client
- * Handles sending/receiving messages via 360dialog
+ * WhatsApp 360dialog API Client (v2)
+ * Handles sending/receiving messages via 360dialog v2 API
+ * Uses D360-API-KEY authentication header
  */
 
 interface WhatsAppMessage {
@@ -19,12 +20,11 @@ interface WhatsAppResponse {
 class WhatsAppClient {
   private apiKey: string;
   private phoneNumberId: string;
-  private baseUrl: string;
+  private baseUrl: string = "https://waba-v2.360dialog.io";
 
   constructor() {
     this.apiKey = process.env.WHATSAPP_API_KEY || "";
     this.phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID || "";
-    this.baseUrl = process.env.WHATSAPP_API_URL || "https://waba.360dialog.io";
 
     if (!this.apiKey || !this.phoneNumberId) {
       console.warn("360dialog WhatsApp credentials not fully configured");
@@ -64,11 +64,11 @@ class WhatsAppClient {
         },
       };
 
-      const response = await fetch(`${this.baseUrl}/v1/messages`, {
+      const response = await fetch(`${this.baseUrl}/messages`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey}`,
+          "D360-API-KEY": this.apiKey,
         },
         body: JSON.stringify(payload),
       });
@@ -76,7 +76,8 @@ class WhatsAppClient {
       const data = await response.json() as any;
 
       if (!response.ok) {
-        throw new Error(data.error?.message || data.message || `HTTP ${response.status}`);
+        const errorMsg = data.error?.message || data.message || `HTTP ${response.status}`;
+        throw new Error(errorMsg);
       }
 
       return {
@@ -109,11 +110,11 @@ class WhatsAppClient {
         },
       };
 
-      const response = await fetch(`${this.baseUrl}/v1/messages`, {
+      const response = await fetch(`${this.baseUrl}/messages`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey}`,
+          "D360-API-KEY": this.apiKey,
         },
         body: JSON.stringify(payload),
       });
@@ -121,7 +122,8 @@ class WhatsAppClient {
       const data = await response.json() as any;
 
       if (!response.ok) {
-        throw new Error(data.error?.message || data.message || `HTTP ${response.status}`);
+        const errorMsg = data.error?.message || data.message || `HTTP ${response.status}`;
+        throw new Error(errorMsg);
       }
 
       return {
