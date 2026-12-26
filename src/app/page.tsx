@@ -15,7 +15,9 @@ import WhatsAppConsent from "@/app/whatsapp-consent";
 import QuickDemo from "@/app/quick-demo";
 import PreOrderFlow from "@/app/preorder-flow";
 import { useResponsive } from "@/hooks/useResponsive";
+import { useCachedFetch } from "@/hooks/useCachedFetch";
 import { filterAndSortMenu, rupees, startingPrice, type FoodFilter, type MenuProduct, type MenuVariant, type PriceSort } from "@/lib/menu";
+import { MenuSkeleton, OrderSkeleton } from "@/components/Skeleton";
 
 const statusLabels: Record<string, string> = {
   submitted: "Submitted",
@@ -123,7 +125,7 @@ function StoreHero({
         </div>
       </div>
       <div className="store-hero-image">
-        <Image src={current.image} alt={current.name} width={400} height={400} loading="eager" />
+        <Image src={current.image} alt={current.name} width={400} height={400} loading="lazy" />
       </div>
     </section>
   );
@@ -469,12 +471,16 @@ export default function Home() {
       .channel(`orders-${user.id}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => void loadOrders())
       .subscribe();
-    const timer = window.setInterval(() => void loadOrders(), 15000);
+    
+    // Only poll when viewing orders/team-menu, not in background
+    const shouldPoll = view === "orders" || view === "team-menu" || view === "preorders";
+    const timer = shouldPoll ? window.setInterval(() => void loadOrders(), 15000) : null;
+    
     return () => {
-      window.clearInterval(timer);
+      if (timer) window.clearInterval(timer);
       void supabase.removeChannel(channel);
     };
-  }, [user, supabase, loadOrders]);
+  }, [user, supabase, loadOrders, view]);
 
   useEffect(() => {
     if (!user || persona !== "customer" || !branchId) return;
@@ -1359,7 +1365,7 @@ export default function Home() {
                 </div>
               </div>
               <section className="product-grid">
-                {menuLoading && products.length === 0 ? <p className="muted">Loading the branch menu…</p> : null}
+                {menuLoading && products.length === 0 ? <MenuSkeleton count={6} /> : null}
                 {!menuLoading && products.length === 0 ? <p className="muted">No products available for this branch yet.</p> : null}
                 {!menuLoading && products.length > 0 && visibleProducts.length === 0 ? <p className="muted">No products match your filters.</p> : null}
                 {visibleProducts.map((product) => {
@@ -1687,7 +1693,8 @@ export default function Home() {
             )
           ) : (
             <section className="orders-list">
-              {orders.length === 0 ? <p className="empty-state">No orders yet. Updates will appear here as soon as the team accepts an order.</p> : null}
+              {!loading && orders.length === 0 ? <p className="empty-state">No orders yet. Updates will appear here as soon as the team accepts an order.</p> : null}
+              {loading && orders.length === 0 ? Array.from({ length: 3 }).map((_, i) => <OrderSkeleton key={i} />) : null}
               {orders.map((order) => {
                 const next = { submitted: "Accept order", accepted: "Start preparing", preparing: "Mark ready", ready: "Collect & record cash" }[order.status as "submitted" | "accepted" | "preparing" | "ready"];
                 return (
