@@ -1375,7 +1375,9 @@ export default function Home() {
                   const fromPrice = startingPrice(product);
                   return (
                   <article className="product-card" key={product.id}>
-                    {product.image_path ? <Image src={product.image_path} alt={product.name} width={600} height={400} /> : <div className="image-placeholder">Maama Bakers</div>}
+                    <div className="product-image-wrapper">
+                      {product.image_path ? <Image src={product.image_path} alt={product.name} width={600} height={400} /> : <div className="image-placeholder">Maama Bakers</div>}
+                    </div>
                     <div className="product-info">
                       <span className="category">{product.categories?.name}</span><h3>{product.name}</h3>
                       <FoodTypeLabel labels={product.dietary_labels} />

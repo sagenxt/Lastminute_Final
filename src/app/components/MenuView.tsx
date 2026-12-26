@@ -101,11 +101,13 @@ function MenuCard({
 
   return (
     <article className="product-card">
-      {product.image_path ? (
-        <Image src={product.image_path} alt={product.name} width={600} height={400} loading="lazy" />
-      ) : (
-        <div className="image-placeholder">Maama Bakers</div>
-      )}
+      <div className="product-image-wrapper">
+        {product.image_path ? (
+          <Image src={product.image_path} alt={product.name} width={600} height={400} loading="lazy" />
+        ) : (
+          <div className="image-placeholder">Maama Bakers</div>
+        )}
+      </div>
       <div className="product-info">
         <span className="category">{product.categories?.name}</span>
         <h3>{product.name}</h3>

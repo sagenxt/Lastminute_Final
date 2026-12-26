@@ -108,8 +108,8 @@ button { cursor: pointer; }
 .menu-options select, .food-type-search input, .food-type-row select { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; padding-bottom: 90px; }
 .product-card, .order-card { background: white; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.product-card > img, .product-card > div > img, .image-placeholder { width: 100%; height: 165px; object-fit: cover; background: #e9e3d9; }
-.product-card > div { width: 100%; height: 165px; overflow: hidden; }
+.product-image-wrapper { width: 100%; height: 165px; overflow: hidden; }
+.product-card > img, .product-card .product-image-wrapper img, .image-placeholder { width: 100%; height: 165px; object-fit: cover; background: #e9e3d9; }
 .image-placeholder { display: grid; place-items: center; color: var(--green); font: 22px Georgia, serif; }
 .product-info { padding: 15px; }
 .category { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
@@ -305,7 +305,7 @@ footer { color: #9c9690; text-align: center; font-size: 11px; padding: 25px; }
   .branch-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .branch-fields .branch-address { grid-column: span 2; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .product-card > img, .product-card > div > img, .image-placeholder { height: 120px; }
+  .product-image-wrapper, .product-card > img, .product-card .product-image-wrapper img, .image-placeholder { height: 120px; }
   .product-info { padding: 11px; }.product-info h3 { font-size: 17px; }
   .cart-bar { z-index: 11; bottom: calc(64px + env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px 10px; padding: 9px 16px; }
   .cart-bar .custom-cake { grid-column: span 2; }
@@ -331,7 +331,7 @@ footer { color: #9c9690; text-align: center; font-size: 11px; padding: 25px; }
   .brand { font-size: 22px; }
   .header-location select { max-width: 135px; }
   .product-grid { grid-template-columns: 1fr; }
-  .product-card > img, .product-card > div > img, .image-placeholder { height: 175px; }
+  .product-image-wrapper, .product-card > img, .product-card .product-image-wrapper img, .image-placeholder { height: 175px; }
   .cart-bar { left: 0; right: 0; }
 }
 
