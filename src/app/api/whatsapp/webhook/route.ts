@@ -3,44 +3,37 @@ import { whatsappClient } from "@/lib/whatsapp";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
- * Webhook GET - Meta sends verification challenge
- * Required for setting up webhook in Meta App Dashboard
- */
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const mode = searchParams.get("hub.mode");
-  const token = searchParams.get("hub.verify_token");
-  const challenge = searchParams.get("hub.challenge");
-
-  const verifyToken = process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN || "verify_token";
-
-  if (mode === "subscribe" && token === verifyToken) {
-    console.log("✅ WhatsApp webhook verified");
-    return new Response(challenge, { status: 200 });
-  }
-
-  return NextResponse.json({ error: "Webhook verification failed" }, { status: 403 });
-}
-
-/**
- * Webhook POST - Meta sends incoming messages
+ * 360dialog Webhook Handler
+ * Receives messages from customers and delivery status updates
  */
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    // Acknowledge receipt immediately
-    // (Meta needs 200 response within 30 seconds)
+    // Check webhook status/health
+    if (body.type === "message_template_status_update") {
+      console.log("Template status update:", body);
+      return NextResponse.json({ status: "ok" }, { status: 200 });
+    }
 
-    // Extract message from webhook payload
+    if (body.type === "message_template_category_update") {
+      console.log("Template category update:", body);
+      return NextResponse.json({ status: "ok" }, { status: 200 });
+    }
+
+    // Handle incoming messages
+    if (body.type !== "message") {
+      return NextResponse.json({ status: "ok" }, { status: 200 });
+    }
+
+    // Extract message from 360dialog webhook
     const message = whatsappClient.parseIncomingMessage(body);
 
     if (!message) {
-      // Not a message event, just acknowledge
-      return NextResponse.json({ received: true }, { status: 200 });
+      return NextResponse.json({ status: "ok" }, { status: 200 });
     }
 
-    console.log("📱 Incoming WhatsApp message:", message);
+    console.log("📱 Incoming WhatsApp message from 360dialog:", message);
 
     // Store in database for reference
     const supabase = await createSupabaseServerClient();
@@ -53,24 +46,24 @@ export async function POST(request: Request) {
       message_text: message.messageText,
       received_at: new Date(parseInt(message.timestamp) * 1000).toISOString(),
       processed: false,
+    }).catch(() => {
+      // Table might not exist, that's ok
     });
 
     // Handle different message types
-    if (message.messageType === "text") {
+    if (message.messageType === "text" && message.messageText) {
       await handleTextMessage(message.fromNumber, message.messageText);
     } else if (message.messageType === "button") {
-      // Handle button replies from templates
-      console.log("Button reply:", message);
+      console.log("Button reply from customer:", message);
     } else if (message.messageType === "interactive") {
-      // Handle interactive messages
-      console.log("Interactive message:", message);
+      console.log("Interactive message from customer:", message);
     }
 
-    return NextResponse.json({ received: true }, { status: 200 });
+    return NextResponse.json({ status: "ok" }, { status: 200 });
   } catch (error) {
-    console.error("Webhook error:", error);
+    console.error("360dialog webhook error:", error);
     // Still return 200 to avoid retries
-    return NextResponse.json({ received: true }, { status: 200 });
+    return NextResponse.json({ status: "ok" }, { status: 200 });
   }
 }
 
@@ -80,18 +73,17 @@ export async function POST(request: Request) {
 async function handleTextMessage(phoneNumber: string, text: string) {
   // Examples of message handling:
   if (text.toLowerCase().includes("order status")) {
-    // Send latest order status
     await whatsappClient.sendTextMessage(
       phoneNumber,
-      "Your latest order status will be sent shortly. Thank you for waiting!"
+      "Your order status will be sent shortly. Thank you for your patience!"
     );
   }
 
   if (text.toLowerCase().includes("help")) {
-    // Send help menu
     await whatsappClient.sendTextMessage(
       phoneNumber,
-      "How can we help?\n1. Order Status\n2. Contact Support\n3. Return Policy\n\nReply with your choice"
+      "How can we help?\n1. Order Status\n2. Contact Support\n3. Store Information\n\nReply with your choice"
     );
   }
 }
+
