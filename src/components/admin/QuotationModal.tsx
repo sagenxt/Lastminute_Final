@@ -155,6 +155,16 @@ export default function QuotationModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      {/* Loading Overlay */}
+      {loading && (
+        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-[100]">
+          <div className="bg-white rounded-lg p-8 flex flex-col items-center gap-4 shadow-2xl">
+            <div className="w-12 h-12 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <p className="text-gray-700 font-medium">Processing...</p>
+          </div>
+        </div>
+      )}
+      
       <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 sticky top-0">
@@ -371,7 +381,7 @@ export default function QuotationModal({
                   disabled={loading || !rejectionReason.trim()}
                   className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium disabled:opacity-50"
                 >
-                  {loading ? "Processing..." : "Confirm Rejection"}
+                  Confirm Rejection
                 </button>
               </div>
             </div>
@@ -380,7 +390,7 @@ export default function QuotationModal({
               <button
                 onClick={() => setAction(null)}
                 disabled={loading}
-                className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+                className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -393,11 +403,9 @@ export default function QuotationModal({
                     : "bg-orange-600 hover:bg-orange-700"
                 } disabled:opacity-50`}
               >
-                {loading
-                  ? "Processing..."
-                  : action === "approve"
-                    ? "Confirm Approval"
-                    : "Send Revision Request"}
+                {action === "approve"
+                  ? "Confirm Approval"
+                  : "Send Revision Request"}
               </button>
             </div>
           )}
