@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { rupees } from "@/lib/menu";
+import Image from "next/image";
 import { useToast } from "@/components/Toast";
+import { useResponsive } from "@/hooks/useResponsive";
 
 interface BulkItem {
   name: string;
@@ -13,6 +14,8 @@ interface BulkItem {
 interface MenuItem {
   name: string;
   price_paise: number;
+  image_path?: string;
+  category?: string;
 }
 
 interface DiscountTier {
@@ -29,6 +32,7 @@ interface BulkOrderFormProps {
     discountAmount: number;
     finalTotal: number;
   }) => void;
+  onBack?: () => void;
 }
 
 const TIERS: DiscountTier[] = [
@@ -39,11 +43,16 @@ const TIERS: DiscountTier[] = [
 
 const DEFAULT_BRANCH_ID = "33333333-3333-4333-8333-333333333331";
 
-export default function BulkOrderForm({ onSubmit }: BulkOrderFormProps) {
+export default function BulkOrderForm({ onSubmit, onBack }: BulkOrderFormProps) {
   const { addToast } = useToast();
+  const { isMobile } = useResponsive();
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<BulkItem[]>([]);
+  const [itemImages, setItemImages] = useState<Map<string, string>>(new Map());
+  const [itemCategories, setItemCategories] = useState<Map<string, string>>(new Map());
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   // Fetch menu items on component mount
   useEffect(() => {
@@ -65,9 +74,25 @@ export default function BulkOrderForm({ onSubmit }: BulkOrderFormProps) {
           .map((p: any): MenuItem => ({
             name: p.name,
             price_paise: p.product_variants[0]?.price_paise || 0,
+            image_path: p.image_path || "",
+            category: p.category_name || "Other",
           }));
 
         setMenuItems(bulkMenuItems);
+        
+        // Store images and categories in maps for quick lookup
+        const imageMap = new Map<string, string>();
+        const categoryMap = new Map<string, string>();
+        bulkMenuItems.forEach(item => {
+          if (item.image_path) {
+            imageMap.set(item.name, item.image_path);
+          }
+          if (item.category) {
+            categoryMap.set(item.name, item.category);
+          }
+        });
+        setItemImages(imageMap);
+        setItemCategories(categoryMap);
         
         // Initialize items with the fetched menu
         const initialItems = bulkMenuItems.map((item) => ({
@@ -76,6 +101,12 @@ export default function BulkOrderForm({ onSubmit }: BulkOrderFormProps) {
           quantity: 0,
         }));
         setItems(initialItems);
+        
+        // Expand first category by default
+        const firstCategory = bulkMenuItems[0]?.category;
+        if (firstCategory) {
+          setExpandedCategories(new Set([firstCategory]));
+        }
       } catch (error) {
         console.error('Error fetching menu:', error);
         addToast('Failed to load menu items', 'warning');
@@ -104,6 +135,42 @@ export default function BulkOrderForm({ onSubmit }: BulkOrderFormProps) {
   }, [currentTier, subtotal]);
 
   const finalTotal = useMemo(() => subtotal - discountAmount, [subtotal, discountAmount]);
+
+  // Group items by category
+  const categorizedItems = useMemo(() => {
+    const grouped = new Map<string, BulkItem[]>();
+    items.forEach((item) => {
+      const category = itemCategories.get(item.name) || "Other";
+      if (!grouped.has(category)) {
+        grouped.set(category, []);
+      }
+      grouped.get(category)!.push(item);
+    });
+    return grouped;
+  }, [items, itemCategories]);
+
+  // Filter categories by search
+  const filteredCategories = useMemo(() => {
+    if (searchQuery.trim() === "") {
+      return Array.from(categorizedItems.keys());
+    }
+    return Array.from(categorizedItems.keys()).filter(category => {
+      const categoryItems = categorizedItems.get(category) || [];
+      return categoryItems.some(item =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    });
+  }, [categorizedItems, searchQuery]);
+
+  const toggleCategory = (category: string) => {
+    const newExpanded = new Set(expandedCategories);
+    if (newExpanded.has(category)) {
+      newExpanded.delete(category);
+    } else {
+      newExpanded.add(category);
+    }
+    setExpandedCategories(newExpanded);
+  };
 
   const handleQuantityChange = (index: number, value: number) => {
     const newItems = [...items];
@@ -135,175 +202,385 @@ export default function BulkOrderForm({ onSubmit }: BulkOrderFormProps) {
     });
   };
 
+  if (loading) {
+    return (
+      <div style={{ width: "100%", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#fafafa" }}>
+        <p style={{ color: "var(--muted)", fontSize: "14px" }}>Loading menu items...</p>
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <div style={{ width: "100%", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#fafafa" }}>
+        <p style={{ color: "var(--muted)", fontSize: "14px" }}>No items available</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="bg-white rounded-lg p-6 max-w-2xl mx-auto">
-      {/* Title */}
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Bulk Order - Select Items</h2>
+    <div style={{ width: "100%", minHeight: "100vh", background: "#fafafa", paddingBottom: isMobile ? "140px" : "80px" }}>
+      {/* DESKTOP Header */}
+      <div style={{ display: isMobile ? "none" : "flex", maxWidth: "1400px", margin: "0 auto 2.5rem", padding: "2.5rem 2rem 0", justifyContent: "space-between" }}>
+        <div style={{ flex: 1 }}>
+          <button
+            onClick={onBack}
+            style={{
+              background: "none",
+              border: "none",
+              color: "var(--muted)",
+              cursor: "pointer",
+              fontSize: "13px",
+              fontWeight: 700,
+              padding: 0,
+              marginBottom: "1rem",
+              transition: "color 0.2s"
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = "var(--green)"; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted)"; }}
+          >
+            ← Back to Types
+          </button>
+          <h2 style={{ margin: "0 0 0.5rem", fontSize: "32px", fontWeight: 500, fontFamily: "Georgia, serif", color: "var(--ink)" }}>
+            Bulk Order - Select Items
+          </h2>
+          <p style={{ fontSize: "14px", color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
+            {items.length} items available
+          </p>
+        </div>
+      </div>
 
-      {/* Loading State */}
-      {loading ? (
-        <div className="text-center py-12">
-          <p className="text-gray-500">Loading menu items...</p>
+      {/* MOBILE Header */}
+      <div style={{ display: isMobile ? "block" : "none", position: "sticky", top: 0, background: "#fff", zIndex: 100, borderBottom: "1px solid var(--line)", padding: "1rem" }}>
+        <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <button
+            onClick={onBack}
+            style={{
+              background: "none",
+              border: "none",
+              color: "var(--ink)",
+              cursor: "pointer",
+              fontSize: "16px",
+              fontWeight: 600,
+              padding: 0,
+            }}
+          >
+            ← Back
+          </button>
+          <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "var(--ink)" }}>
+            Bulk Order
+          </h2>
+          <div style={{ width: "40px" }} />
         </div>
-      ) : items.length === 0 ? (
-        <div className="text-center py-12">
-          <p className="text-gray-500">No items available</p>
+
+        {/* Search Bar */}
+        <div style={{ position: "relative" }}>
+          <input
+            type="text"
+            placeholder="Search items..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            style={{
+              width: "100%",
+              padding: "0.75rem 1rem",
+              border: "1px solid var(--line)",
+              borderRadius: "8px",
+              fontSize: "14px",
+              fontFamily: "inherit",
+              boxSizing: "border-box"
+            }}
+          />
         </div>
-      ) : (
-        <>
-          {/* Items Selection */}
-          <div className="mb-8">
-            <div className="space-y-4">
-              {items.map((item, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-green-600 transition-colors"
-            >
-              <div className="flex-1">
-                <p className="font-semibold text-gray-900">{item.name}</p>
-                <p className="text-sm text-gray-600">₹{item.pricePerUnit} per unit</p>
+      </div>
+
+      {/* Main Content */}
+      <div style={{
+        maxWidth: "1400px",
+        margin: "0 auto",
+        padding: isMobile ? "0" : "0 2rem",
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 380px",
+        gap: isMobile ? "0" : "2rem"
+      }}>
+        {/* Categories Section */}
+        <div style={{ display: isMobile ? "block" : "block" }}>
+          {filteredCategories.length === 0 ? (
+            <div style={{ padding: "2rem", textAlign: "center", color: "var(--muted)" }}>
+              No items match your search
+            </div>
+          ) : (
+            filteredCategories.map((category) => {
+              const categoryItems = categorizedItems.get(category) || [];
+              const isExpanded = expandedCategories.has(category);
+
+              return (
+                <div key={category} style={{ marginBottom: isMobile ? "0.5rem" : "1.5rem", background: isMobile ? "white" : "white", borderRadius: isMobile ? "0" : "8px", border: isMobile ? "none" : "1px solid var(--line)", overflow: "hidden" }}>
+                  {/* Category Header */}
+                  <button
+                    onClick={() => toggleCategory(category)}
+                    style={{
+                      width: "100%",
+                      padding: isMobile ? "1rem" : "1rem",
+                      background: "white",
+                      border: "none",
+                      borderBottom: "1px solid var(--line)",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      cursor: "pointer",
+                      transition: "background 0.2s"
+                    }}
+                    onMouseEnter={(e) => { if (!isMobile) e.currentTarget.style.background = "#f9f9f9"; }}
+                    onMouseLeave={(e) => { if (!isMobile) e.currentTarget.style.background = "white"; }}
+                  >
+                    <div style={{ textAlign: "left" }}>
+                      <p style={{ margin: 0, fontSize: isMobile ? "14px" : "16px", fontWeight: 700, color: "var(--ink)" }}>
+                        {category}
+                      </p>
+                      <p style={{ margin: "0.25rem 0 0", fontSize: "12px", color: "var(--muted)" }}>
+                        {categoryItems.length} items
+                      </p>
+                    </div>
+                    <span style={{ fontSize: "16px", transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.3s", color: "var(--muted)" }}>
+                      ▼
+                    </span>
+                  </button>
+
+                  {/* Category Items */}
+                  {isExpanded && (
+                    <div style={{ padding: isMobile ? "0" : "1rem", background: "white" }}>
+                      {categoryItems.map((item, index) => {
+                        const itemIndex = items.findIndex(i => i.name === item.name);
+                        return (
+                          <div
+                            key={index}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              padding: isMobile ? "1rem" : "1rem",
+                              borderBottom: index < categoryItems.length - 1 ? "1px solid var(--line)" : "none",
+                              gap: "1rem"
+                            }}
+                          >
+                            {/* Product Image */}
+                            {itemImages.get(item.name) && (
+                              <div style={{ flexShrink: 0 }}>
+                                <Image
+                                  src={itemImages.get(item.name)!}
+                                  alt={item.name}
+                                  width={60}
+                                  height={60}
+                                  style={{ borderRadius: "6px", objectFit: "cover" }}
+                                />
+                              </div>
+                            )}
+
+                            {/* Item Details */}
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <p style={{ margin: 0, fontSize: isMobile ? "14px" : "15px", fontWeight: 600, color: "var(--ink)" }}>
+                                {item.name}
+                              </p>
+                              <p style={{ margin: "0.25rem 0 0", fontSize: "13px", color: "var(--muted)" }}>
+                                ₹{item.pricePerUnit} per unit
+                              </p>
+                            </div>
+
+                            {/* Quantity Controls */}
+                            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                              <button
+                                onClick={() => handleDecrement(itemIndex)}
+                                style={{
+                                  width: "32px",
+                                  height: "32px",
+                                  border: "1px solid var(--line)",
+                                  borderRadius: "6px",
+                                  background: "white",
+                                  cursor: "pointer",
+                                  fontSize: "16px",
+                                  fontWeight: 700,
+                                  color: "var(--ink)",
+                                  transition: "all 0.2s"
+                                }}
+                                onMouseEnter={(e) => { e.currentTarget.style.background = "var(--green)"; e.currentTarget.style.color = "white"; e.currentTarget.style.borderColor = "var(--green)"; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.background = "white"; e.currentTarget.style.color = "var(--ink)"; e.currentTarget.style.borderColor = "var(--line)"; }}
+                              >
+                                −
+                              </button>
+                              <input
+                                type="number"
+                                value={item.quantity}
+                                onChange={(e) => handleQuantityChange(itemIndex, parseInt(e.target.value) || 0)}
+                                style={{
+                                  width: "40px",
+                                  textAlign: "center",
+                                  border: "1px solid var(--line)",
+                                  borderRadius: "6px",
+                                  padding: "0.5rem",
+                                  fontSize: "14px",
+                                  fontWeight: 600,
+                                  fontFamily: "inherit"
+                                }}
+                                min="0"
+                              />
+                              <button
+                                onClick={() => handleIncrement(itemIndex)}
+                                style={{
+                                  width: "32px",
+                                  height: "32px",
+                                  border: "1px solid var(--line)",
+                                  borderRadius: "6px",
+                                  background: "white",
+                                  cursor: "pointer",
+                                  fontSize: "16px",
+                                  fontWeight: 700,
+                                  color: "var(--ink)",
+                                  transition: "all 0.2s"
+                                }}
+                                onMouseEnter={(e) => { e.currentTarget.style.background = "var(--green)"; e.currentTarget.style.color = "white"; e.currentTarget.style.borderColor = "var(--green)"; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.background = "white"; e.currentTarget.style.color = "var(--ink)"; e.currentTarget.style.borderColor = "var(--line)"; }}
+                              >
+                                +
+                              </button>
+                            </div>
+
+                            {/* Line Total */}
+                            <div style={{ textAlign: "right", minWidth: "60px", flexShrink: 0 }}>
+                              <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "var(--green)" }}>
+                                ₹{item.quantity * item.pricePerUnit}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Sticky Sidebar */}
+        <div style={{ display: isMobile ? "none" : "block" }}>
+          <div style={{ position: "sticky", top: "2rem", background: "white", border: "1px solid var(--line)", borderRadius: "8px", padding: "1.5rem", spacing: "1rem" }}>
+            {/* Tier Indicator */}
+            <div style={{ marginBottom: "1.5rem", paddingBottom: "1.5rem", borderBottom: "1px solid var(--line)" }}>
+              <p style={{ margin: "0 0 1rem", fontSize: "12px", fontWeight: 700, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                Discount Tiers
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                {TIERS.map((tier) => (
+                  <div
+                    key={`${tier.min}-${tier.max}`}
+                    style={{
+                      padding: "0.75rem",
+                      borderRadius: "6px",
+                      textAlign: "center",
+                      background: currentTier?.min === tier.min && currentTier?.max === tier.max ? "var(--green)" : "#f5f5f5",
+                      color: currentTier?.min === tier.min && currentTier?.max === tier.max ? "white" : "var(--ink)",
+                      fontWeight: 700,
+                      fontSize: "14px",
+                      transition: "all 0.2s"
+                    }}
+                  >
+                    <div>{tier.discount}% off</div>
+                    <div style={{ fontSize: "12px", opacity: 0.8 }}>
+                      {tier.min}–{tier.max} units
+                    </div>
+                  </div>
+                ))}
               </div>
+              {totalItems === 0 && (
+                <p style={{ margin: "1rem 0 0", fontSize: "12px", color: "var(--muted)" }}>📦 Add items to unlock discounts</p>
+              )}
+            </div>
 
-              <div className="flex items-center gap-3">
-                {/* Quantity Controls */}
-                <div className="flex items-center border border-gray-300 rounded-lg">
-                  <button
-                    onClick={() => handleDecrement(index)}
-                    className="px-3 py-2 hover:bg-gray-100 font-semibold text-gray-700"
-                  >
-                    −
-                  </button>
-                  <input
-                    type="number"
-                    value={item.quantity}
-                    onChange={(e) => handleQuantityChange(index, parseInt(e.target.value) || 0)}
-                    className="w-16 px-2 py-2 text-center border-l border-r border-gray-300 font-semibold"
-                    min="0"
-                  />
-                  <button
-                    onClick={() => handleIncrement(index)}
-                    className="px-3 py-2 hover:bg-gray-100 font-semibold text-gray-700"
-                  >
-                    +
-                  </button>
+            {/* Price Section */}
+            <div style={{ marginBottom: "1.5rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.75rem", fontSize: "14px" }}>
+                <span style={{ color: "var(--muted)" }}>Subtotal</span>
+                <span style={{ fontWeight: 600, color: "var(--ink)" }}>₹{subtotal}</span>
+              </div>
+              {currentTier && discountAmount > 0 && (
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.75rem", fontSize: "14px", color: "var(--green)", fontWeight: 600 }}>
+                  <span>Discount ({currentTier.discount}%)</span>
+                  <span>−₹{discountAmount}</span>
                 </div>
-
-                {/* Line Total */}
-                <div className="text-right min-w-20">
-                  <p className="font-bold text-green-700">
-                    ₹{item.quantity * item.pricePerUnit}
-                  </p>
-                </div>
+              )}
+              <div style={{ display: "flex", justifyContent: "space-between", paddingTop: "0.75rem", borderTop: "1px solid var(--line)", fontSize: "18px", fontWeight: 700 }}>
+                <span style={{ color: "var(--ink)" }}>Total</span>
+                <span style={{ color: "var(--green)" }}>₹{finalTotal}</span>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Tier Indicator */}
-      <div className="mb-8 p-6 bg-gradient-to-r from-green-50 to-green-50 rounded-lg border border-green-200">
-        <p className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">
-          Discount Tiers
-        </p>
-        <div className="flex gap-2 flex-wrap">
-          {TIERS.map((tier) => (
-            <div
-              key={`${tier.min}-${tier.max}`}
-              className={`flex-1 min-w-32 px-4 py-3 rounded-lg text-center font-semibold transition-all transform ${
-                currentTier?.min === tier.min && currentTier?.max === tier.max
-                  ? "bg-green-700 text-white scale-105 shadow-lg"
-                  : "bg-white border-2 border-gray-300 text-gray-700"
-              }`}
-            >
-              <div className="text-lg">{tier.discount}%</div>
-              <div className="text-xs mt-1 opacity-90">
-                {tier.min}-{tier.max} units
-              </div>
+            {/* Quote Pending Badge */}
+            <div style={{ padding: "1rem", background: "#fff3cd", borderRadius: "6px", marginBottom: "1.5rem", borderLeft: "4px solid #ffc107" }}>
+              <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "#856404" }}>📝 Quote Pending</p>
+              <p style={{ margin: "0.5rem 0 0", fontSize: "12px", color: "#856404", lineHeight: 1.4 }}>
+                Manager will approve or adjust discount after submission. Final price via WhatsApp.
+              </p>
             </div>
-          ))}
-        </div>
-        {totalItems === 0 && (
-          <p className="text-sm text-gray-600 mt-3">📦 Add items to see your discount tier</p>
-        )}
-        {totalItems > 0 && currentTier && (
-          <p className="text-sm text-green-700 font-semibold mt-3">
-            ✓ You qualify for {currentTier.discount}% discount ({totalItems} units)
-          </p>
-        )}
-        {totalItems > 0 && !currentTier && (
-          <p className="text-sm text-orange-600 font-semibold mt-3">
-            ⚠ Add {25 - totalItems} more items to unlock 5% discount
-          </p>
-        )}
-      </div>
 
-      {/* Price Calculation Section */}
-      <div className="mb-8 p-6 bg-gray-50 rounded-lg border border-gray-200 space-y-3">
-        <div className="flex justify-between items-center text-gray-700">
-          <span>Subtotal:</span>
-          <span className="font-semibold">₹{subtotal}</span>
-        </div>
-
-        {currentTier && discountAmount > 0 && (
-          <div className="flex justify-between items-center text-green-700 font-semibold bg-green-50 px-3 py-2 rounded">
-            <span>Discount ({currentTier.discount}%):</span>
-            <span>-₹{discountAmount}</span>
-          </div>
-        )}
-
-        <div className="border-t-2 border-gray-300 pt-3">
-          <div className="flex justify-between items-center text-2xl font-bold text-gray-900">
-            <span>Total:</span>
-            <span className="text-green-700">₹{finalTotal}</span>
+            {/* Action Buttons */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <button
+                onClick={handleSubmit}
+                disabled={!isValid}
+                style={{
+                  width: "100%",
+                  padding: "0.75rem",
+                  background: isValid ? "var(--green)" : "var(--line)",
+                  color: isValid ? "white" : "var(--muted)",
+                  border: "none",
+                  borderRadius: "6px",
+                  fontWeight: 700,
+                  fontSize: "14px",
+                  cursor: isValid ? "pointer" : "not-allowed",
+                  transition: "all 0.2s"
+                }}
+                onMouseEnter={(e) => { if (isValid) e.currentTarget.style.opacity = "0.9"; }}
+                onMouseLeave={(e) => { if (isValid) e.currentTarget.style.opacity = "1"; }}
+              >
+                Continue to Review
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Quote Pending Badge */}
-      <div className="mb-8 p-4 bg-amber-50 border-l-4 border-amber-400 rounded">
-        <div className="flex gap-3">
-          <div className="text-2xl">📝</div>
-          <div>
-            <p className="font-semibold text-amber-900">Quote Pending Approval</p>
-            <p className="text-sm text-amber-800 mt-1">
-              Manager can approve or adjust the discount tier after submission. Final price will be confirmed via WhatsApp.
-            </p>
+      {/* Mobile Sticky Basket */}
+      {isMobile && (
+        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, background: "white", borderTop: "1px solid var(--line)", padding: "1rem", zIndex: 90 }}>
+          <div style={{ display: "flex", gap: "0.75rem", marginBottom: "0.75rem" }}>
+            <div style={{ flex: 1 }}>
+              <p style={{ margin: 0, fontSize: "12px", color: "var(--muted)" }}>Total</p>
+              <p style={{ margin: "0.25rem 0 0", fontSize: "18px", fontWeight: 700, color: "var(--green)" }}>₹{finalTotal}</p>
+            </div>
+            {currentTier && (
+              <div style={{ textAlign: "right" }}>
+                <p style={{ margin: 0, fontSize: "12px", color: "var(--muted)" }}>Discount</p>
+                <p style={{ margin: "0.25rem 0 0", fontSize: "16px", fontWeight: 700, color: "var(--green)" }}>−₹{discountAmount}</p>
+              </div>
+            )}
           </div>
+          <button
+            onClick={handleSubmit}
+            disabled={!isValid}
+            style={{
+              width: "100%",
+              padding: "0.75rem",
+              background: isValid ? "var(--green)" : "var(--line)",
+              color: isValid ? "white" : "var(--muted)",
+              border: "none",
+              borderRadius: "6px",
+              fontWeight: 700,
+              fontSize: "14px",
+              cursor: isValid ? "pointer" : "not-allowed"
+            }}
+          >
+            Continue to Review
+          </button>
         </div>
-      </div>
-
-      {/* Validation Message */}
-      {!isValid && (
-        <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-400 rounded">
-          <p className="text-sm text-red-700 font-semibold">
-            Please select at least 1 item with quantity greater than 0
-          </p>
-        </div>
-      )}
-
-      {/* Action Buttons */}
-      <div className="flex gap-3">
-        <button
-          onClick={() => {
-            setItems(items.map((item) => ({ ...item, quantity: 0 })));
-          }}
-          className="flex-1 px-4 py-3 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition-colors"
-        >
-          Clear All
-        </button>
-        <button
-          onClick={handleSubmit}
-          disabled={!isValid}
-          className={`flex-1 px-4 py-3 font-semibold rounded-lg transition-all transform ${
-            isValid
-              ? "bg-green-700 text-white hover:bg-green-800 hover:scale-105 cursor-pointer"
-              : "bg-gray-300 text-gray-500 cursor-not-allowed"
-          }`}
-        >
-          Continue to Review
-        </button>
-      </div>
-        </>
       )}
     </div>
   );

@@ -113,7 +113,7 @@ export default function CakeGallery({ onSelectDesign, selectedDesignId, onChange
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [customization, setCustomization] = useState<CakeCustomization>({
     flavor: "chocolate",
-    size: "1kg",
+    size: "0.5kg",
     filling: "none",
     topping: "none",
     specialRequests: "",
@@ -140,12 +140,15 @@ export default function CakeGallery({ onSelectDesign, selectedDesignId, onChange
     if (!selectedDesign) return 0;
     
     const baseFlavor = CUSTOMIZATION_OPTIONS.flavors.find((f) => f.id === customization.flavor);
-    const baseSize = CUSTOMIZATION_OPTIONS.sizes.find((s) => s.id === customization.size);
     const baseFilling = CUSTOMIZATION_OPTIONS.fillings.find((f) => f.id === customization.filling);
     const baseTopping = CUSTOMIZATION_OPTIONS.toppings.find((t) => t.id === customization.topping);
 
     const basePrice = selectedDesign.basePrice;
-    const sizeMultiplier = baseSize?.multiplier || 1;
+    
+    // Calculate size multiplier: 1kg = 1x, so for Nkg price = basePrice * N
+    const sizeInKg = parseFloat(customization.size);
+    const sizeMultiplier = sizeInKg;
+    
     const flavorPrice = baseFlavor?.price || 0;
     const fillingPrice = baseFilling?.price || 0;
     const toppingPrice = baseTopping?.price || 0;
@@ -383,37 +386,79 @@ export default function CakeGallery({ onSelectDesign, selectedDesignId, onChange
               <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>
                 📏 Size
               </label>
-              <div style={{ display: "grid", gap: "8px" }}>
-                {CUSTOMIZATION_OPTIONS.sizes.map((s) => (
-                  <button
-                    key={s.id}
-                    onClick={() => setCustomization({ ...customization, size: s.id })}
-                    style={{
-                      padding: "10px 12px",
-                      border: customization.size === s.id ? "2px solid var(--green)" : "1px solid var(--line)",
-                      borderRadius: "7px",
-                      backgroundColor: customization.size === s.id ? "#f0f8f5" : "white",
-                      fontSize: "13px",
-                      fontWeight: 700,
-                      cursor: "pointer",
-                      textAlign: "left",
-                      transition: "all 0.15s",
-                      color: "var(--ink)",
-                    }}
-                    onMouseEnter={(e) => {
-                      if (customization.size !== s.id) {
-                        e.currentTarget.style.borderColor = "var(--green)";
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (customization.size !== s.id) {
-                        e.currentTarget.style.borderColor = "var(--line)";
-                      }
-                    }}
-                  >
-                    {s.name}
-                  </button>
-                ))}
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                <button
+                  onClick={() => {
+                    const currentSize = parseFloat(customization.size);
+                    const newSize = Math.max(0.5, currentSize - 0.5);
+                    setCustomization({ ...customization, size: newSize.toFixed(1) + "kg" });
+                  }}
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    minWidth: "44px",
+                    padding: "0",
+                    border: "1px solid var(--line)",
+                    borderRadius: "6px",
+                    backgroundColor: "#fff",
+                    cursor: "pointer",
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    color: "var(--green)",
+                    transition: "all 0.15s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#f0f8f5";
+                    e.currentTarget.style.borderColor = "var(--green)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "#fff";
+                    e.currentTarget.style.borderColor = "var(--line)";
+                  }}
+                >
+                  −
+                </button>
+                
+                <div style={{ flex: 1, textAlign: "center" }}>
+                  <div style={{ fontSize: "28px", fontWeight: 700, color: "var(--ink)" }}>
+                    {customization.size}
+                  </div>
+                  <div style={{ fontSize: "11px", color: "var(--muted)", marginTop: "4px" }}>
+                    0.5kg - 10kg increments
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => {
+                    const currentSize = parseFloat(customization.size);
+                    const newSize = Math.min(10, currentSize + 0.5);
+                    setCustomization({ ...customization, size: newSize.toFixed(1) + "kg" });
+                  }}
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    minWidth: "44px",
+                    padding: "0",
+                    border: "1px solid var(--line)",
+                    borderRadius: "6px",
+                    backgroundColor: "#fff",
+                    cursor: "pointer",
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    color: "var(--green)",
+                    transition: "all 0.15s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#f0f8f5";
+                    e.currentTarget.style.borderColor = "var(--green)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "#fff";
+                    e.currentTarget.style.borderColor = "var(--line)";
+                  }}
+                >
+                  +
+                </button>
               </div>
             </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { rupees } from "@/lib/menu";
 import { useResponsive } from "@/hooks/useResponsive";
 import { responsiveGridStyles } from "./preorder-flow-styles";
@@ -139,7 +140,10 @@ export default function PreOrderFlow({
   );
   const [selectedType, setSelectedType] = useState<PreOrderType>(initialType || null);
   const [showSnackBoxBuilder, setShowSnackBoxBuilder] = useState(initialType === "snack-box");
-  const [selectedMenuItems, setSelectedMenuItems] = useState<Array<{ id: string; name: string; quantity: number; price: number }>>([]);
+  const [selectedMenuItems, setSelectedMenuItems] = useState<Array<{ id: string; name: string; variant: string; quantity: number; price: number }>>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
   const [formData, setFormData] = useState<Partial<PreOrderFormData>>({
     type: initialType || null,
     branchId: "",
@@ -156,6 +160,25 @@ export default function PreOrderFlow({
   // Get responsive styles
   const styles = responsiveGridStyles(isMobile, isTablet);
 
+  // Initialize menu state when switching to menu step
+  useEffect(() => {
+    if (step === "menu" && selectedType === "scheduled-order") {
+      const availableProducts = products.filter(p => p.product_variants.some(v => v.available));
+      const groupedProducts = availableProducts.reduce((acc: any, product: any) => {
+        const category = product.categories?.name || "Other";
+        if (!acc[category]) acc[category] = [];
+        acc[category].push(product);
+        return acc;
+      }, {});
+      const categories = Object.keys(groupedProducts);
+      
+      if (!selectedCategory && categories.length > 0) {
+        setSelectedCategory(categories[0]);
+        setExpandedCategories({ [categories[0]]: true });
+      }
+    }
+  }, [step, selectedType, products, selectedCategory]);
+
   const handleSelectType = (type: PreOrderType) => {
     setSelectedType(type);
     setFormData({ ...formData, type });
@@ -170,6 +193,35 @@ export default function PreOrderFlow({
       setStep("form");
     }
   };
+
+  const handleBackToTypeSelection = useCallback(() => {
+    try {
+      // If initialType was provided, close the flow entirely
+      if (initialType) {
+        onClose();
+      } else {
+        // Otherwise go back to type-selection
+        setStep("type-selection");
+      }
+      setSelectedType(null);
+      setSelectedMenuItems([]);
+      setShowSnackBoxBuilder(false);
+      setFormData({
+        type: null,
+        branchId: "",
+        pickupDate: "",
+        pickupTime: "",
+        customerName: "",
+        phoneNumber: "",
+        items: [],
+        totalPrice: 0,
+        advancePayment: 0,
+        paymentMethod: "cash",
+      });
+    } catch (error) {
+      console.error("Error in handleBackToTypeSelection:", error);
+    }
+  }, [initialType, onClose]);
 
   const handleSelectDesign = (design: CakeDesign, customization?: CakeCustomization) => {
     setFormData({ ...formData, selectedDesign: design, cakeCustomization: customization });
@@ -290,7 +342,7 @@ export default function PreOrderFlow({
   }
 
   // Type Selection Step
-  if (step === "type-selection") {
+  if (step === "type-selection" && !initialType) {
     return (
       <div style={{
         maxWidth: "1000px",
@@ -499,11 +551,6 @@ export default function PreOrderFlow({
     }, {});
 
     const categories = Object.keys(groupedProducts);
-    const [selectedCategory, setSelectedCategory] = useState<string>(categories[0] || "");
-    const [searchQuery, setSearchQuery] = useState<string>("");
-    const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
-      [categories[0] || ""]: true
-    });
     const categoryProducts = selectedCategory ? groupedProducts[selectedCategory] : [];
     
     // Calculate total items count
@@ -540,7 +587,7 @@ export default function PreOrderFlow({
         <div style={{ display: "none", maxWidth: "1400px", margin: "0 auto 2.5rem", padding: "2.5rem 2rem 0" }} className="desktop-header">
           <div style={{ flex: 1 }}>
             <button
-              onClick={() => setStep("type-selection")}
+              onClick={handleBackToTypeSelection}
               style={{
                 background: "none",
                 border: "none",
@@ -588,6 +635,35 @@ export default function PreOrderFlow({
         {/* MOBILE Header */}
         <div style={{ position: "sticky", top: 0, background: "#fff", zIndex: 100, borderBottom: "1px solid var(--line)", padding: "1rem", paddingTop: "1.25rem" }}>
           <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <button
+              onClick={() => {
+                try {
+                  if (step === "type-selection") {
+                    onClose();
+                  } else {
+                    handleBackToTypeSelection();
+                  }
+                } catch (error) {
+                  console.error("Error in back button:", error);
+                  onClose();
+                }
+              }}
+              style={{
+                background: "none",
+                border: "none",
+                color: "var(--muted)",
+                cursor: "pointer",
+                fontSize: "16px",
+                fontWeight: 700,
+                padding: "0.5rem",
+                marginLeft: "-0.5rem",
+                transition: "color 0.2s"
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--green)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted)"; }}
+            >
+              ← Back
+            </button>
             <div>
               <h2 style={{ fontSize: "24px", fontWeight: 700, margin: 0, color: "var(--ink)" }}>LastMinute</h2>
             </div>
@@ -695,7 +771,7 @@ export default function PreOrderFlow({
         </div>
 
         {/* MOBILE ACCORDION CONTENT - Main sections that expand/collapse */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 0, maxHeight: "calc(100vh - 400px)", overflowY: "auto" }}>
+        <div style={{ display: isMobile ? "flex" : "none", flexDirection: "column", gap: 0, maxHeight: "calc(100vh - 400px)", overflowY: "auto" }}>
           {Object.keys(filteredGroupedProducts).map((category) => {
             const categoryProds = filteredGroupedProducts[category];
             const isExpanded = expandedCategories[category];
@@ -776,7 +852,7 @@ export default function PreOrderFlow({
                               if (!isSelected) {
                                 setSelectedMenuItems([
                                   ...selectedMenuItems,
-                                  { id: variant.id, name: `${product.name} - ${variant.name}`, quantity: 1, price: priceInRupees }
+                                  { id: variant.id, name: product.name, variant: variant.name, quantity: 1, price: priceInRupees }
                                 ]);
                               }
                             }}
@@ -792,12 +868,25 @@ export default function PreOrderFlow({
                                 } else {
                                   setSelectedMenuItems([
                                     ...selectedMenuItems,
-                                    { id: variant.id, name: `${product.name} - ${variant.name}`, quantity: 1, price: priceInRupees }
+                                    { id: variant.id, name: product.name, variant: variant.name, quantity: 1, price: priceInRupees }
                                   ]);
                                 }
                               }}
-                              style={{ cursor: "pointer", width: "20px", height: "20px", minWidth: "20px" }}
+                              style={{ cursor: "pointer", width: "20px", height: "20px", minWidth: "20px", flexShrink: 0 }}
                             />
+
+                            {/* Product Image */}
+                            {product.image_path && (
+                              <div style={{ width: "60px", height: "60px", flexShrink: 0, borderRadius: "6px", overflow: "hidden" }}>
+                                <Image
+                                  src={product.image_path}
+                                  alt={product.name}
+                                  width={60}
+                                  height={60}
+                                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                                />
+                              </div>
+                            )}
 
                             {/* Product Info */}
                             <div style={{ flex: 1 }}>
@@ -825,7 +914,7 @@ export default function PreOrderFlow({
                                 >
                                   −
                                 </button>
-                                <span style={{ fontSize: "12px", fontWeight: 700, minWidth: "20px", textAlign: "center", color: "#fff" }}>
+                                <span style={{ fontSize: "12px", fontWeight: 700, minWidth: "20px", textAlign: "center", color: "var(--ink)" }}>
                                   {selectedItem?.quantity || 0}
                                 </span>
                                 <button
@@ -848,7 +937,7 @@ export default function PreOrderFlow({
                                   e.stopPropagation();
                                   setSelectedMenuItems([
                                     ...selectedMenuItems,
-                                    { id: variant.id, name: `${product.name} - ${variant.name}`, quantity: 1, price: priceInRupees }
+                                    { id: variant.id, name: product.name, variant: variant.name, quantity: 1, price: priceInRupees }
                                   ]);
                                 }}
                                 style={{
@@ -878,7 +967,7 @@ export default function PreOrderFlow({
         </div>
 
         {/* STICKY BOTTOM BASKET (Mobile) */}
-        {selectedMenuItems.length > 0 && (
+        {selectedMenuItems.length > 0 && isMobile && (
           <div style={{
             position: "fixed",
             bottom: 0,
@@ -922,7 +1011,7 @@ export default function PreOrderFlow({
         )}
 
         {/* MAIN CONTENT - Responsive Layout (3-Column on Desktop, 1-Column on Mobile) */}
-        <div style={{ display: isMobile ? "block" : "block" }} className="desktop-layout">
+        <div style={{ display: isMobile ? "none" : "block" }} className="desktop-layout">
           <div style={styles.grid as any}>
             {/* LEFT SIDEBAR - Categories */}
             <div style={styles.sidebar as any}>
@@ -996,7 +1085,7 @@ export default function PreOrderFlow({
                             if (!isSelected) {
                               setSelectedMenuItems([
                                 ...selectedMenuItems,
-                                { id: variant.id, name: `${product.name} - ${variant.name}`, quantity: 1, price: priceInRupees }
+                                { id: variant.id, name: product.name, variant: variant.name, quantity: 1, price: priceInRupees }
                               ]);
                             }
                           }}
@@ -1013,6 +1102,19 @@ export default function PreOrderFlow({
                             }
                           }}
                         >
+                          {/* Product Image */}
+                          {product.image_path && (
+                            <div style={{ width: "100%", height: "140px", marginBottom: "0.75rem", borderRadius: "6px", overflow: "hidden" }}>
+                              <Image
+                                src={product.image_path}
+                                alt={product.name}
+                                width={200}
+                                height={140}
+                                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                              />
+                            </div>
+                          )}
+
                           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "0.75rem", gap: "0.75rem" }}>
                             <div style={{ flex: 1 }}>
                               <input
@@ -1024,7 +1126,7 @@ export default function PreOrderFlow({
                                   } else {
                                     setSelectedMenuItems([
                                       ...selectedMenuItems,
-                                      { id: variant.id, name: `${product.name} - ${variant.name}`, quantity: 1, price: priceInRupees }
+                                      { id: variant.id, name: product.name, variant: variant.name, quantity: 1, price: priceInRupees }
                                     ]);
                                   }
                                 }}
@@ -1141,7 +1243,10 @@ export default function PreOrderFlow({
                     <div key={idx} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "0.5rem", marginBottom: idx < selectedMenuItems.length - 1 ? "1rem" : 0 }}>
                       <div>
                         <p style={{ margin: 0, fontSize: "13px", fontWeight: 600, color: "var(--ink)" }}>
-                          {item.quantity}× {item.name.split(" - ")[0]}
+                          {item.quantity}× {item.name}
+                        </p>
+                        <p style={{ margin: "2px 0 0", fontSize: "11px", color: "var(--muted)" }}>
+                          {item.variant}
                         </p>
                         <p style={{ margin: "2px 0 0", fontSize: "11px", color: "var(--muted)" }}>
                           ₹{item.price} each
@@ -1255,7 +1360,7 @@ export default function PreOrderFlow({
       <div style={{ maxWidth: "700px", margin: "0 auto", padding: "2.5rem 2rem" }}>
         <div style={{ marginBottom: "2rem" }}>
           <button
-            onClick={() => setStep("type-selection")}
+            onClick={handleBackToTypeSelection}
             style={{
               background: "none",
               border: "none",
@@ -1631,6 +1736,7 @@ export default function PreOrderFlow({
               </div>
               <BulkOrderForm
                 onSubmit={handleBulkOrderSubmit}
+                onBack={handleBackToTypeSelection}
               />
               <div style={{ marginTop: "1.5rem" }}>
                 <button
@@ -1693,7 +1799,7 @@ export default function PreOrderFlow({
           <button
             onClick={() => {
               if (selectedType === "custom-cake") setStep("gallery");
-              else setStep("type-selection");
+              else handleBackToTypeSelection();
             }}
             style={{
               padding: "12px 16px",

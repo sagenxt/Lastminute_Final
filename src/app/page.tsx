@@ -14,6 +14,7 @@ import WhatsAppSettings from "@/app/whatsapp-settings";
 import WhatsAppConsent from "@/app/whatsapp-consent";
 import QuickDemo from "@/app/quick-demo";
 import PreOrderFlow from "@/app/preorder-flow";
+import { useResponsive } from "@/hooks/useResponsive";
 import { filterAndSortMenu, rupees, startingPrice, type FoodFilter, type MenuProduct, type MenuVariant, type PriceSort } from "@/lib/menu";
 
 const statusLabels: Record<string, string> = {
@@ -249,6 +250,7 @@ function isPhoneLogin(value: string) {
 }
 
 export default function Home() {
+  const { isMobile } = useResponsive();
   const [{ supabase, initializationError }] = useState(() => {
     try {
       return { supabase: getClient(), initializationError: "" };
@@ -1443,26 +1445,73 @@ export default function Home() {
             </div>
           ) : view === "preorders" && persona === "customer" ? (
             showPreOrderFlow ? (
-              <div style={{
-                position: "fixed",
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: "rgba(0,0,0,0.5)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                zIndex: 1000,
-                overflow: "auto"
-              }}>
+              isMobile ? (
+                // Mobile: Show as modal
                 <div style={{
-                  backgroundColor: "white",
-                  borderRadius: "12px",
-                  maxHeight: "90vh",
-                  overflowY: "auto",
-                  margin: "1rem"
+                  position: "fixed",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: "rgba(0,0,0,0.5)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  zIndex: 1000,
+                  overflow: "auto"
                 }}>
+                  <div style={{
+                    backgroundColor: "white",
+                    borderRadius: "12px",
+                    maxHeight: "90vh",
+                    overflowY: "auto",
+                    margin: "1rem"
+                  }}>
+                    <PreOrderFlow
+                      branches={branches}
+                      products={products}
+                      initialType={selectedPreOrderType}
+                      onClose={() => {
+                        setShowPreOrderFlow(false);
+                        setSelectedPreOrderType(null);
+                      }}
+                      onSubmit={async (data) => {
+                        try {
+                          // Store pre-order in database
+                          const response = await fetch("/api/preorders", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              type: data.type,
+                              branchId: data.branchId,
+                              pickupDate: data.pickupDate,
+                              pickupTime: data.pickupTime,
+                              customerName: data.customerName,
+                              phoneNumber: data.phoneNumber,
+                              email: data.email,
+                              items: data.items,
+                              notes: data.customizationNotes,
+                              totalPrice: data.totalPrice,
+                              advancePayment: data.advancePayment,
+                              paymentMethod: data.paymentMethod,
+                            }),
+                          });
+                          if (response.ok) {
+                            setShowPreOrderFlow(false);
+                            setMessage("Pre-order requested successfully! Check your WhatsApp for quotation.");
+                            loadOrders();
+                          }
+                        } catch (error) {
+                          console.error("Error submitting pre-order:", error);
+                          setMessage("Error submitting pre-order");
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+              ) : (
+                // Desktop: Show as full page
+                <div style={{ width: "100%", minHeight: "100vh", background: "#fafafa" }}>
                   <PreOrderFlow
                     branches={branches}
                     products={products}
@@ -1470,6 +1519,7 @@ export default function Home() {
                     onClose={() => {
                       setShowPreOrderFlow(false);
                       setSelectedPreOrderType(null);
+                      setView("preorders");
                     }}
                     onSubmit={async (data) => {
                       try {
@@ -1496,6 +1546,7 @@ export default function Home() {
                           setShowPreOrderFlow(false);
                           setMessage("Pre-order requested successfully! Check your WhatsApp for quotation.");
                           loadOrders();
+                          setView("preorders");
                         }
                       } catch (error) {
                         console.error("Error submitting pre-order:", error);
@@ -1504,7 +1555,7 @@ export default function Home() {
                     }}
                   />
                 </div>
-              </div>
+              )
             ) : (
               <section className="orders-list">
                 <div style={{ padding: "2rem" }}>
