@@ -14,8 +14,8 @@ export function middleware(request: NextRequest) {
   // Content Security Policy - environment-specific
   const isDev = process.env.NODE_ENV === 'development';
   const connectSrc = isDev 
-    ? "'self' https: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*"
-    : "'self' https:";
+    ? "'self' https: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* wss://*"
+    : "'self' https: wss://qcaslvslkutbqqxllrjl.supabase.co";
   
   response.headers.set(
     'Content-Security-Policy',
