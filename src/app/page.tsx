@@ -1009,21 +1009,21 @@ export default function Home() {
       ) : !user ? (
         <section className="login-layout">
           <div className="welcome">
-            <p className="eyebrow">Freshly baked. Right on time.</p>
-            <h1>Good things<br />happen <em>last minute.</em></h1>
-            <p>Order from your neighbourhood Maama Bakers, or sign in to manage your store.</p>
-            <div className="feature-points"><span>01 / Made fresh</span><span>02 / Ready for pickup</span></div>
+            <p className="eyebrow">Maama Bakers</p>
+            <h1>Fresh Bakes,<br /><em>Smart Ordering</em></h1>
+            <p>Customers: Pre-order fresh bakes. Teams: Manage orders efficiently in one platform.</p>
+            <div className="feature-points"><span>📱 Easy mobile ordering</span><span>📊 Real-time management</span></div>
           </div>
           <div className="login-card">
             <p className="eyebrow">Your account</p>
-            <h2>{showSignup ? "Create account" : "Welcome back"}</h2>
-            <p className="muted">{showSignup ? "Join us today! Create your account to start ordering." : "Customers sign in with mobile OTP. Store teams use their work email."}</p>
+            <h2>{showSignup ? "Create account" : "Sign In"}</h2>
+            <p className="muted">{showSignup ? "Create your account—order fresh treats or manage your team." : "Choose your login method: Phone (customers) or Email (staff)."}</p>
             
             {!showSignup ? (
               <>
                 {!forgotPassword ? <form onSubmit={handleLogin} className="form-stack">
                   <label>
-                    Mobile number or work email
+                    Contact details
                     <input required autoComplete="username" value={login} onChange={(event) => {
                       setLogin(event.target.value);
                       setOtpSent(false);
@@ -1059,7 +1059,7 @@ export default function Home() {
             ) : (
               <>
                 <form onSubmit={handleSignup} className="form-stack">
-                  <p className="muted" style={{ marginBottom: "1rem", fontSize: "0.9rem" }}>Create your customer account to browse and place orders.</p>
+                  <p className="muted" style={{ marginBottom: "1rem", fontSize: "0.9rem" }}>Create your account to order fresh treats, track pickups, or manage your team.</p>
                   <label>
                     Full name
                     <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value})} placeholder="Your name" />
