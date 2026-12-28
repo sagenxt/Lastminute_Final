@@ -687,6 +687,26 @@ export default function Home() {
     setSignupOtpLoading(true);
     setSignupOtpError("");
     try {
+      // Check if phone number is already registered
+      console.log("Checking if phone number already exists...");
+      const checkResponse = await fetch('/api/auth/check-phone', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber: cleanPhone })
+      });
+
+      const checkData = await checkResponse.json();
+      if (!checkResponse.ok) {
+        throw new Error(checkData.error || "Failed to verify phone number");
+      }
+
+      if (checkData.exists) {
+        setSignupOtpError(`This phone number is already registered. Please sign in instead.`);
+        setSignupOtpLoading(false);
+        return;
+      }
+
+      console.log("Phone number is available, sending OTP...");
       const response = await fetch('/api/auth/otp/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -719,10 +739,10 @@ export default function Home() {
       }, 1000);
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : "Failed to send OTP";
-      if (errorMsg.includes("rate") || errorMsg.includes("limit")) {
-        setSignupOtpError("Too many requests. Please wait a minute before trying again.");
-      } else if (errorMsg.includes("phone")) {
+      if (errorMsg.includes("already registered")) {
         setSignupOtpError("This phone number is already registered. Please sign in instead.");
+      } else if (errorMsg.includes("rate") || errorMsg.includes("limit")) {
+        setSignupOtpError("Too many requests. Please wait a minute before trying again.");
       } else {
         setSignupOtpError(errorMsg);
       }
@@ -746,6 +766,7 @@ export default function Home() {
     setSignupOtpLoading(true);
     setSignupOtpError("");
     try {
+      console.log("Verifying OTP for:", cleanPhone);
       const response = await fetch('/api/auth/otp/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -757,6 +778,7 @@ export default function Home() {
         throw new Error(data.error || "Failed to verify OTP");
       }
 
+      console.log("OTP verified successfully");
       setSignupPhoneVerified(true);
       setSignupStep("otp-verify");
       setMessage("✅ OTP verified! Creating your account...");
@@ -764,6 +786,7 @@ export default function Home() {
       // Proceed to account creation after short delay
       setTimeout(() => handleCreateAccount(cleanPhone), 500);
     } catch (error) {
+      console.error("OTP verification error:", error);
       const errorMsg = error instanceof Error ? error.message : "Failed to verify OTP";
       if (errorMsg.includes("attempt")) {
         setSignupOtpError("Too many failed attempts. Please request a new OTP.");
@@ -807,22 +830,39 @@ export default function Home() {
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        console.error("Supabase signup error:", error);
+        // Handle unique constraint violation for phone number
+        if (error.message?.includes("duplicate key") || error.message?.includes("unique")) {
+          throw new Error("This phone number is already registered. Please sign in instead.");
+        }
+        throw error;
+      }
       if (!data.user?.id) throw new Error("Failed to create user account");
 
-      setMessage("✅ Account created successfully! Welcome!");
-      setShowSignup(false);
+      console.log("Account created successfully for:", data.user.id);
+      
+      // Show success message
+      setMessage("✅ Account created successfully! Welcome to Maama Bakers!");
       setSignupForm({ phone: "", name: "", otp: "" });
       setSignupStep("details");
       setSignupPhoneVerified(false);
       setSignupOtpExpiry(0);
+      
+      // Redirect to home page and close signup after 1.5 seconds
+      setTimeout(() => {
+        setShowSignup(false);
+        setView("menu");
+        setPersona("customer");
+      }, 1500);
     } catch (error) {
+      console.error("Account creation error:", error);
       const errorMsg = error instanceof Error ? error.message : "Account creation failed";
-      if (errorMsg.includes("already registered") || errorMsg.includes("already exists")) {
+      if (errorMsg.includes("already registered") || errorMsg.includes("already exists") || errorMsg.includes("duplicate")) {
         setSignupOtpError("This phone number is already registered. Please sign in instead.");
         setSignupStep("details");
       } else {
-        setSignupOtpError("We couldn't create your account. Please try again.");
+        setSignupOtpError(`Error: ${errorMsg}`);
         setSignupStep("details");
       }
     } finally {
@@ -1186,15 +1226,15 @@ export default function Home() {
                   {signupStep === "details" && (
                     <>
                       <label>
-                        Full name
-                        <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value})} placeholder="Your name" />
+                        Full name <span style={{ color: "#d32f2f" }}>*</span>
+                        <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value.trim()})} placeholder="Your name" />
                       </label>
                       <label>
-                        Phone number
+                        Phone number <span style={{ color: "#d32f2f" }}>*</span>
                         <input required type="tel" autoComplete="tel" value={signupForm.phone} onChange={(e) => setSignupForm({...signupForm, phone: e.target.value})} placeholder="+91 90000 00001" />
                       </label>
                       {signupOtpError && <div style={{ color: "#d32f2f", fontSize: "0.9rem", padding: "0.5rem", backgroundColor: "#ffebee", borderRadius: "4px" }}>{signupOtpError}</div>}
-                      <button className="primary-button" disabled={signupOtpLoading || !supabase}>
+                      <button className="primary-button" disabled={signupOtpLoading || !supabase || !signupForm.name.trim() || !signupForm.phone}>
                         {signupOtpLoading ? <><span className="spinner" /> Sending OTP...</> : "Send OTP via WhatsApp"}
                       </button>
                     </>
@@ -1241,7 +1281,12 @@ export default function Home() {
                   {signupStep === "otp-verify" && (
                     <div style={{ padding: "1rem", backgroundColor: "#e8f5e9", borderRadius: "4px", textAlign: "center" }}>
                       <p style={{ margin: 0, fontSize: "1.1rem" }}>✅ OTP Verified!</p>
-                      <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem", color: "#2e7d32" }}>Creating your account...</p>
+                      {loading && (
+                        <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem", color: "#2e7d32" }}>
+                          <span className="spinner" style={{ marginRight: "0.5rem" }} />
+                          Creating your account...
+                        </p>
+                      )}
                     </div>
                   )}
                 </form>
