@@ -278,7 +278,7 @@ export default function Home() {
   const [persona, setPersona] = useState("customer");
   const [branches, setBranches] = useState<BranchOption[]>([]);
   const [showSignup, setShowSignup] = useState(false);
-  const [signupForm, setSignupForm] = useState({ phone: "", password: "", name: "", confirmPassword: "", otp: "" });
+  const [signupForm, setSignupForm] = useState({ phone: "", name: "", otp: "" });
   const [signupStep, setSignupStep] = useState<"details" | "otp-sent" | "otp-verify">("details"); // details → otp-sent → otp-verify
   const [signupOtpLoading, setSignupOtpLoading] = useState(false);
   const [signupOtpError, setSignupOtpError] = useState("");
@@ -673,16 +673,8 @@ export default function Home() {
     if (!supabase) return;
 
     // Validate details form
-    if (!signupForm.name || !signupForm.phone || !signupForm.password) {
-      setSignupOtpError("Please fill in all required fields (Name, Phone, and Password).");
-      return;
-    }
-    if (signupForm.password.length < 8) {
-      setSignupOtpError("Password must be at least 8 characters long.");
-      return;
-    }
-    if (signupForm.password !== signupForm.confirmPassword) {
-      setSignupOtpError("The passwords you entered don't match. Please check and try again.");
+    if (!signupForm.name || !signupForm.phone) {
+      setSignupOtpError("Please fill in all required fields (Name and Phone).");
       return;
     }
     if (signupForm.phone.replace(/[^\d+]/g, "").length < 10) {
@@ -796,11 +788,14 @@ export default function Home() {
     try {
       // Generate internal email from phone number
       const internalEmail = `phone_${cleanPhone.replace(/[^\d]/g, "")}@lastminute.local`;
+      
+      // Generate random strong password (never shown to user)
+      const randomPassword = Math.random().toString(36).slice(-15) + "A1!";
 
       // Create the user account as CUSTOMER only
       const { data, error } = await supabase.auth.signUp({
         email: internalEmail,
-        password: signupForm.password,
+        password: randomPassword,
         options: {
           data: {
             display_name: signupForm.name,
@@ -817,7 +812,7 @@ export default function Home() {
 
       setMessage("✅ Account created successfully! Welcome!");
       setShowSignup(false);
-      setSignupForm({ phone: "", password: "", name: "", confirmPassword: "", otp: "" });
+      setSignupForm({ phone: "", name: "", otp: "" });
       setSignupStep("details");
       setSignupPhoneVerified(false);
       setSignupOtpExpiry(0);
@@ -1198,14 +1193,6 @@ export default function Home() {
                         Phone number
                         <input required type="tel" autoComplete="tel" value={signupForm.phone} onChange={(e) => setSignupForm({...signupForm, phone: e.target.value})} placeholder="+91 90000 00001" />
                       </label>
-                      <label>
-                        Password
-                        <input required type="password" autoComplete="new-password" value={signupForm.password} onChange={(e) => setSignupForm({...signupForm, password: e.target.value})} placeholder="At least 8 characters" />
-                      </label>
-                      <label>
-                        Confirm password
-                        <input required type="password" autoComplete="new-password" value={signupForm.confirmPassword} onChange={(e) => setSignupForm({...signupForm, confirmPassword: e.target.value})} placeholder="Confirm your password" />
-                      </label>
                       {signupOtpError && <div style={{ color: "#d32f2f", fontSize: "0.9rem", padding: "0.5rem", backgroundColor: "#ffebee", borderRadius: "4px" }}>{signupOtpError}</div>}
                       <button className="primary-button" disabled={signupOtpLoading || !supabase}>
                         {signupOtpLoading ? <><span className="spinner" /> Sending OTP...</> : "Send OTP via WhatsApp"}
@@ -1262,7 +1249,7 @@ export default function Home() {
                   <p className="muted">Already have an account?</p>
                   <button type="button" className="text-button" onClick={() => {
                     setShowSignup(false);
-                    setSignupForm({ phone: "", password: "", name: "", confirmPassword: "", otp: "" });
+                    setSignupForm({ phone: "", name: "", otp: "" });
                     setSignupStep("details");
                     setSignupPhoneVerified(false);
                     setSignupOtpError("");
