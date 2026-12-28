@@ -278,7 +278,12 @@ export default function Home() {
   const [persona, setPersona] = useState("customer");
   const [branches, setBranches] = useState<BranchOption[]>([]);
   const [showSignup, setShowSignup] = useState(false);
-  const [signupForm, setSignupForm] = useState({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
+  const [signupForm, setSignupForm] = useState({ phone: "", password: "", name: "", confirmPassword: "", otp: "" });
+  const [signupStep, setSignupStep] = useState<"details" | "otp-sent" | "otp-verify">("details"); // details → otp-sent → otp-verify
+  const [signupOtpLoading, setSignupOtpLoading] = useState(false);
+  const [signupOtpError, setSignupOtpError] = useState("");
+  const [signupOtpExpiry, setSignupOtpExpiry] = useState(0);
+  const [signupPhoneVerified, setSignupPhoneVerified] = useState(false);
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
@@ -662,47 +667,147 @@ export default function Home() {
     }
   }
 
-  async function handleSignup(event: FormEvent<HTMLFormElement>) {
+  // Step 1: Send OTP to phone
+  async function handleSendOTP(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
-    
-    // Validation with user-friendly messages
-    if (!signupForm.email || !signupForm.password || !signupForm.phone || !signupForm.name) {
-      setMessage("Please fill in all required fields (Name, Email, Phone, and Password).");
+
+    // Validate details form
+    if (!signupForm.name || !signupForm.phone || !signupForm.password) {
+      setSignupOtpError("Please fill in all required fields (Name, Phone, and Password).");
       return;
     }
     if (signupForm.password.length < 8) {
-      setMessage("Password must be at least 8 characters long.");
+      setSignupOtpError("Password must be at least 8 characters long.");
       return;
     }
     if (signupForm.password !== signupForm.confirmPassword) {
-      setMessage("The passwords you entered don't match. Please check and try again.");
-      return;
-    }
-    if (!signupForm.email.includes("@") || !signupForm.email.includes(".")) {
-      setMessage("Please enter a valid email address (e.g., user@example.com).");
+      setSignupOtpError("The passwords you entered don't match. Please check and try again.");
       return;
     }
     if (signupForm.phone.replace(/[^\d+]/g, "").length < 10) {
-      setMessage("Please enter a valid phone number (at least 10 digits).");
+      setSignupOtpError("Please enter a valid phone number (at least 10 digits).");
       return;
     }
 
-    setLoading(true);
-    setMessage("");
+    const cleanPhone = signupForm.phone.replace(/[^\d+]/g, "").startsWith("+") ? signupForm.phone.replace(/[^\d+]/g, "") : `+91${signupForm.phone.replace(/[^\d+]/g, "")}`;
+
+    setSignupOtpLoading(true);
+    setSignupOtpError("");
     try {
-      const cleanPhone = signupForm.phone.replace(/[^\d+]/g, "").startsWith("+") ? signupForm.phone.replace(/[^\d+]/g, "") : `+91${signupForm.phone.replace(/[^\d+]/g, "")}`;
+      const response = await fetch('/api/auth/otp/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber: cleanPhone })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send OTP");
+      }
+
+      setSignupStep("otp-sent");
+      setSignupOtpExpiry(300); // 5 minutes
+      setMessage("✅ OTP sent to WhatsApp! Check your phone.");
       
+      // Dev mode: show OTP in message if provided
+      if (data.code && process.env.NODE_ENV === "development") {
+        setSignupOtpError(`Dev mode - Use OTP: ${data.code}`);
+      }
+
+      // Start countdown timer
+      const timer = window.setInterval(() => {
+        setSignupOtpExpiry((exp) => {
+          if (exp <= 1) {
+            window.clearInterval(timer);
+            return 0;
+          }
+          return exp - 1;
+        });
+      }, 1000);
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : "Failed to send OTP";
+      if (errorMsg.includes("rate") || errorMsg.includes("limit")) {
+        setSignupOtpError("Too many requests. Please wait a minute before trying again.");
+      } else if (errorMsg.includes("phone")) {
+        setSignupOtpError("This phone number is already registered. Please sign in instead.");
+      } else {
+        setSignupOtpError(errorMsg);
+      }
+    } finally {
+      setSignupOtpLoading(false);
+    }
+  }
+
+  // Step 2: Verify OTP
+  async function handleVerifyOTP(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+
+    if (!signupForm.otp || signupForm.otp.length !== 6) {
+      setSignupOtpError("Please enter a valid 6-digit OTP");
+      return;
+    }
+
+    const cleanPhone = signupForm.phone.replace(/[^\d+]/g, "").startsWith("+") ? signupForm.phone.replace(/[^\d+]/g, "") : `+91${signupForm.phone.replace(/[^\d+]/g, "")}`;
+
+    setSignupOtpLoading(true);
+    setSignupOtpError("");
+    try {
+      const response = await fetch('/api/auth/otp/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber: cleanPhone, otp: signupForm.otp })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to verify OTP");
+      }
+
+      setSignupPhoneVerified(true);
+      setSignupStep("otp-verify");
+      setMessage("✅ OTP verified! Creating your account...");
+      
+      // Proceed to account creation after short delay
+      setTimeout(() => handleCreateAccount(cleanPhone), 500);
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : "Failed to verify OTP";
+      if (errorMsg.includes("attempt")) {
+        setSignupOtpError("Too many failed attempts. Please request a new OTP.");
+        setSignupStep("details");
+      } else if (errorMsg.includes("expired")) {
+        setSignupOtpError("OTP expired. Please request a new one.");
+        setSignupStep("details");
+      } else {
+        setSignupOtpError(errorMsg);
+      }
+    } finally {
+      setSignupOtpLoading(false);
+    }
+  }
+
+  // Step 3: Create account after OTP verification
+  async function handleCreateAccount(cleanPhone: string) {
+    if (!supabase || !signupPhoneVerified) return;
+
+    setLoading(true);
+    setSignupOtpError("");
+    try {
+      // Generate internal email from phone number
+      const internalEmail = `phone_${cleanPhone.replace(/[^\d]/g, "")}@lastminute.local`;
+
       // Create the user account as CUSTOMER only
       const { data, error } = await supabase.auth.signUp({
-        email: signupForm.email.trim(),
+        email: internalEmail,
         password: signupForm.password,
         options: {
-          emailRedirectTo: `${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`,
           data: {
             display_name: signupForm.name,
             phone: cleanPhone,
             role: "customer",
+            phone_verified: true,
+            phone_verified_at: new Date().toISOString(),
           },
         },
       });
@@ -710,18 +815,34 @@ export default function Home() {
       if (error) throw error;
       if (!data.user?.id) throw new Error("Failed to create user account");
 
-      setMessage("✅ Account created successfully! Please verify your email before signing in.");
+      setMessage("✅ Account created successfully! Welcome!");
       setShowSignup(false);
-      setSignupForm({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
+      setSignupForm({ phone: "", password: "", name: "", confirmPassword: "", otp: "" });
+      setSignupStep("details");
+      setSignupPhoneVerified(false);
+      setSignupOtpExpiry(0);
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : "Account creation failed";
       if (errorMsg.includes("already registered") || errorMsg.includes("already exists")) {
-        setMessage("This email is already registered. Please sign in instead.");
+        setSignupOtpError("This phone number is already registered. Please sign in instead.");
+        setSignupStep("details");
       } else {
-        setMessage("We couldn't create your account. Please check your information and try again.");
+        setSignupOtpError("We couldn't create your account. Please try again.");
+        setSignupStep("details");
       }
     } finally {
       setLoading(false);
+    }
+  }
+
+  // Handle signup form submission - orchestrate steps
+  async function handleSignup(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (signupStep === "details") {
+      await handleSendOTP(event);
+    } else if (signupStep === "otp-sent") {
+      await handleVerifyOTP(event);
     }
   }
 
@@ -1023,7 +1144,7 @@ export default function Home() {
           <div className="login-card">
             <p className="eyebrow">Your account</p>
             <h2>{showSignup ? "Create account" : "Sign In"}</h2>
-            <p className="muted">{showSignup ? "Create your account—order fresh treats or manage your team." : "Choose your login method: Phone (customers) or Email (staff)."}</p>
+            <p className="muted">{showSignup ? "👤 Customer signup: Create your account to order fresh treats." : "Choose your login method: Phone (customers) or Email (staff)."}</p>
             
             {!showSignup ? (
               <>
@@ -1066,35 +1187,85 @@ export default function Home() {
               <>
                 <form onSubmit={handleSignup} className="form-stack">
                   <p className="muted" style={{ marginBottom: "1rem", fontSize: "0.9rem" }}>Create your account to order fresh treats, track pickups, or manage your team.</p>
-                  <label>
-                    Full name
-                    <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value})} placeholder="Your name" />
-                  </label>
-                  <label>
-                    Email address
-                    <input required type="email" autoComplete="email" value={signupForm.email} onChange={(e) => setSignupForm({...signupForm, email: e.target.value})} placeholder="your@email.com" />
-                  </label>
-                  <label>
-                    Phone number
-                    <input required type="tel" autoComplete="tel" value={signupForm.phone} onChange={(e) => setSignupForm({...signupForm, phone: e.target.value})} placeholder="+91 90000 00001" />
-                  </label>
-                  <label>
-                    Password
-                    <input required type="password" autoComplete="new-password" value={signupForm.password} onChange={(e) => setSignupForm({...signupForm, password: e.target.value})} placeholder="At least 6 characters" />
-                  </label>
-                  <label>
-                    Confirm password
-                    <input required type="password" autoComplete="new-password" value={signupForm.confirmPassword} onChange={(e) => setSignupForm({...signupForm, confirmPassword: e.target.value})} placeholder="Confirm your password" />
-                  </label>
-                  <button className="primary-button" disabled={loading || !supabase}>
-                    {loading ? <><span className="spinner" /> Creating account</> : "Create account"}
-                  </button>
+                  
+                  {signupStep === "details" && (
+                    <>
+                      <label>
+                        Full name
+                        <input required value={signupForm.name} onChange={(e) => setSignupForm({...signupForm, name: e.target.value})} placeholder="Your name" />
+                      </label>
+                      <label>
+                        Phone number
+                        <input required type="tel" autoComplete="tel" value={signupForm.phone} onChange={(e) => setSignupForm({...signupForm, phone: e.target.value})} placeholder="+91 90000 00001" />
+                      </label>
+                      <label>
+                        Password
+                        <input required type="password" autoComplete="new-password" value={signupForm.password} onChange={(e) => setSignupForm({...signupForm, password: e.target.value})} placeholder="At least 8 characters" />
+                      </label>
+                      <label>
+                        Confirm password
+                        <input required type="password" autoComplete="new-password" value={signupForm.confirmPassword} onChange={(e) => setSignupForm({...signupForm, confirmPassword: e.target.value})} placeholder="Confirm your password" />
+                      </label>
+                      {signupOtpError && <div style={{ color: "#d32f2f", fontSize: "0.9rem", padding: "0.5rem", backgroundColor: "#ffebee", borderRadius: "4px" }}>{signupOtpError}</div>}
+                      <button className="primary-button" disabled={signupOtpLoading || !supabase}>
+                        {signupOtpLoading ? <><span className="spinner" /> Sending OTP...</> : "Send OTP via WhatsApp"}
+                      </button>
+                    </>
+                  )}
+
+                  {signupStep === "otp-sent" && (
+                    <>
+                      <div style={{ padding: "1rem", backgroundColor: "#e3f2fd", borderRadius: "4px", marginBottom: "1rem" }}>
+                        <p style={{ margin: 0, fontSize: "0.9rem" }}>
+                          📱 OTP sent to <strong>{signupForm.phone}</strong>
+                          <br />
+                          <span style={{ fontSize: "0.85rem", color: "#1565c0" }}>Expires in {Math.floor(signupOtpExpiry / 60)}:{String(signupOtpExpiry % 60).padStart(2, '0')}</span>
+                        </p>
+                      </div>
+                      <label>
+                        Enter 6-digit OTP
+                        <input 
+                          required 
+                          type="text" 
+                          inputMode="numeric"
+                          maxLength="6" 
+                          value={signupForm.otp} 
+                          onChange={(e) => setSignupForm({...signupForm, otp: e.target.value.replace(/[^\d]/g, '')})} 
+                          placeholder="000000"
+                          pattern="[0-9]{6}"
+                        />
+                      </label>
+                      {signupOtpError && <div style={{ color: "#d32f2f", fontSize: "0.9rem", padding: "0.5rem", backgroundColor: "#ffebee", borderRadius: "4px" }}>{signupOtpError}</div>}
+                      <button className="primary-button" disabled={signupOtpLoading || !supabase || signupForm.otp.length !== 6}>
+                        {signupOtpLoading ? <><span className="spinner" /> Verifying...</> : "Verify OTP"}
+                      </button>
+                      <button 
+                        type="button" 
+                        className="text-button" 
+                        onClick={() => { setSignupStep("details"); setSignupForm({...signupForm, otp: ""}); setSignupOtpExpiry(0); }}
+                        disabled={signupOtpLoading}
+                        style={{ marginTop: "0.5rem" }}
+                      >
+                        Back to edit
+                      </button>
+                    </>
+                  )}
+
+                  {signupStep === "otp-verify" && (
+                    <div style={{ padding: "1rem", backgroundColor: "#e8f5e9", borderRadius: "4px", textAlign: "center" }}>
+                      <p style={{ margin: 0, fontSize: "1.1rem" }}>✅ OTP Verified!</p>
+                      <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem", color: "#2e7d32" }}>Creating your account...</p>
+                    </div>
+                  )}
                 </form>
                 <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid #e0e0e0", textAlign: "center" }}>
                   <p className="muted">Already have an account?</p>
                   <button type="button" className="text-button" onClick={() => {
                     setShowSignup(false);
-                    setSignupForm({ email: "", password: "", phone: "", name: "", confirmPassword: "" });
+                    setSignupForm({ phone: "", password: "", name: "", confirmPassword: "", otp: "" });
+                    setSignupStep("details");
+                    setSignupPhoneVerified(false);
+                    setSignupOtpError("");
                     setMessage("");
                   }}>Sign in here</button>
                 </div>
