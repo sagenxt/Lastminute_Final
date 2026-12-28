@@ -40,6 +40,18 @@ const inMemoryOTPs = new Map<string, OTPRecord>();
 
 class OTPService {
   /**
+   * Clean up expired OTPs from in-memory storage
+   */
+  private cleanupExpiredOTPs(): void {
+    const now = new Date();
+    for (const [phone, otp] of inMemoryOTPs.entries()) {
+      if (new Date(otp.expires_at).getTime() < now.getTime()) {
+        inMemoryOTPs.delete(phone);
+      }
+    }
+  }
+
+  /**
    * Generate a random 6-digit OTP
    */
   private generateOTP(): string {
@@ -73,26 +85,32 @@ class OTPService {
   private async isRateLimited(
     phoneNumber: string
   ): Promise<{ limited: boolean; reason?: string }> {
+    // Clean up expired OTPs first
+    this.cleanupExpiredOTPs();
+
     const supabase = await createSupabaseServerClient();
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
     // Try database first
     const { data: recentAttempts, error } = await supabase
       .from("otp_requests")
-      .select("id")
+      .select("id, created_at")
       .eq("phone_number", phoneNumber)
       .eq("status", "pending")
-      .gte("created_at", oneHourAgo);
+      .gte("created_at", oneHourAgo)
+      .order("created_at", { ascending: false });
 
     // If DB table doesn't exist, check in-memory storage
     if (error?.code === "PGRST205") {
-      const recentOTPs = Array.from(inMemoryOTPs.values()).filter((otp) => {
-        return (
-          otp.phone_number === phoneNumber &&
-          otp.status === "pending" &&
-          new Date(otp.created_at).getTime() > new Date(oneHourAgo).getTime()
-        );
-      });
+      const recentOTPs = Array.from(inMemoryOTPs.values())
+        .filter((otp) => {
+          return (
+            otp.phone_number === phoneNumber &&
+            otp.status === "pending" &&
+            new Date(otp.created_at).getTime() > new Date(oneHourAgo).getTime()
+          );
+        })
+        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
       if (recentOTPs.length >= MAX_RESENDS_PER_HOUR) {
         return {
@@ -101,10 +119,11 @@ class OTPService {
         };
       }
 
-      const lastOTP = recentOTPs[recentOTPs.length - 1];
-      if (lastOTP) {
+      // Check cooldown between requests (only count unverified OTPs)
+      const lastUnverifiedOTP = recentOTPs.find((otp) => otp.status === "pending");
+      if (lastUnverifiedOTP) {
         const secondsSinceLastOTP = Math.floor(
-          (Date.now() - new Date(lastOTP.created_at).getTime()) / 1000
+          (Date.now() - new Date(lastUnverifiedOTP.created_at).getTime()) / 1000
         );
         if (secondsSinceLastOTP < RESEND_COOLDOWN_SECONDS) {
           return {
@@ -124,19 +143,11 @@ class OTPService {
       };
     }
 
-    // Check if last OTP is still valid and recently sent
-    const { data: lastOTP } = await supabase
-      .from("otp_requests")
-      .select("created_at")
-      .eq("phone_number", phoneNumber)
-      .eq("status", "pending")
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .single();
-
-    if (lastOTP) {
+    // Check cooldown: get the most recent pending OTP
+    const lastPendingOTP = recentAttempts && recentAttempts.length > 0 ? recentAttempts[0] : null;
+    if (lastPendingOTP) {
       const secondsSinceLastOTP = Math.floor(
-        (Date.now() - new Date(lastOTP.created_at).getTime()) / 1000
+        (Date.now() - new Date(lastPendingOTP.created_at).getTime()) / 1000
       );
       if (secondsSinceLastOTP < RESEND_COOLDOWN_SECONDS) {
         return {
