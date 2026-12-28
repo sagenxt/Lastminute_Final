@@ -201,14 +201,17 @@ class OTPService {
         .select()
         .single();
 
-      // If DB table doesn't exist, use in-memory storage for development
-      if (insertError?.code === "PGRST205" && isDev) {
+      // If DB table doesn't exist, use in-memory storage (development fallback)
+      if (insertError?.code === "PGRST205") {
         console.log(
-          `📱 Database not ready, using in-memory storage (development mode)`
+          `📱 Database not ready, using in-memory storage (fallback mode)`
         );
         const id = `dev-${Date.now()}-${Math.random().toString(36)}`;
         otpRecord = { id, ...otpData } as OTPRecord;
         inMemoryOTPs.set(formattedPhone, otpRecord);
+      } else if (insertError) {
+        console.error("Database insert error:", insertError);
+        return { success: false, error: "Failed to save OTP record" };
       } else if (dbRecord) {
         otpRecord = dbRecord;
       } else {
