@@ -1,0 +1,218 @@
+
+Running 37 tests using 1 worker
+
+Starting comprehensive E2E test suite...
+✓ Homepage loaded successfully
+  ✓   1 [chromium] › e2e-tests.spec.ts:14:3 › LastMinute App - E2E & Regression Testing › 1.1: Homepage loads successfully (814ms)
+✓ Page title: "LastMinute | Maama Bakers"
+  ✓   2 [chromium] › e2e-tests.spec.ts:24:3 › LastMinute App - E2E & Regression Testing › 1.2: Check page title and meta tags (143ms)
+✓ Loaded 20 CSS/JS resources
+  ✓   3 [chromium] › e2e-tests.spec.ts:33:3 › LastMinute App - E2E & Regression Testing › 1.3: Check for critical resources (CSS, JS) (114ms)
+⚠ Found 0 console errors
+  ✓   4 [chromium] › e2e-tests.spec.ts:49:3 › LastMinute App - E2E & Regression Testing › 1.4: Check for console errors on homepage (2.1s)
+✓ Found 1 navigation elements
+  ✓   5 [chromium] › e2e-tests.spec.ts:71:3 › LastMinute App - E2E & Regression Testing › 2.1: Test navigation menu (if exists) (169ms)
+✓ Invalid route returned status: 404
+  ✓   6 [chromium] › e2e-tests.spec.ts:80:3 › LastMinute App - E2E & Regression Testing › 2.2: Test invalid route handling (404) (112ms)
+✓ Back button navigation works
+  ✓   7 [chromium] › e2e-tests.spec.ts:89:3 › LastMinute App - E2E & Regression Testing › 2.3: Test back button functionality (1.2s)
+✓ Found 0 login/signup elements
+  ✓   8 [chromium] › e2e-tests.spec.ts:109:3 › LastMinute App - E2E & Regression Testing › 3.1: Check for login/signup options (152ms)
+⚠ No login form found
+  ✓   9 [chromium] › e2e-tests.spec.ts:120:3 › LastMinute App - E2E & Regression Testing › 3.2: Test login form validation (empty fields) (105ms)
+✓ Found 0 phone input fields
+  ✓  10 [chromium] › e2e-tests.spec.ts:137:3 › LastMinute App - E2E & Regression Testing › 3.3: Test phone login flow (if available) (154ms)
+✓ Found 0 product cards
+  ✓  11 [chromium] › e2e-tests.spec.ts:149:3 › LastMinute App - E2E & Regression Testing › 4.1: Check for product listings (153ms)
+✓ Found 0 filter elements
+  ✓  12 [chromium] › e2e-tests.spec.ts:161:3 › LastMinute App - E2E & Regression Testing › 4.2: Test product filtering (if available) (159ms)
+⚠ No search input found
+  ✓  13 [chromium] › e2e-tests.spec.ts:173:3 › LastMinute App - E2E & Regression Testing › 4.3: Test product search functionality (134ms)
+✓ Found 0 sorting options
+  ✓  14 [chromium] › e2e-tests.spec.ts:193:3 › LastMinute App - E2E & Regression Testing › 4.4: Test sorting/ordering options (133ms)
+✓ Found 0 add to cart buttons
+  ✓  15 [chromium] › e2e-tests.spec.ts:207:3 › LastMinute App - E2E & Regression Testing › 5.1: Test add to cart functionality (143ms)
+✓ Cart persistence works: [{"id":1,"quantity":2}]
+  ✓  16 [chromium] › e2e-tests.spec.ts:227:3 › LastMinute App - E2E & Regression Testing › 5.2: Check cart persistence (127ms)
+✓ Found 0 pre-order elements
+  ✓  17 [chromium] › e2e-tests.spec.ts:249:3 › LastMinute App - E2E & Regression Testing › 6.1: Check for pre-order options (149ms)
+✓ Found 0 file input fields
+  ✓  18 [chromium] › e2e-tests.spec.ts:260:3 › LastMinute App - E2E & Regression Testing › 6.2: Test design upload in pre-order (138ms)
+✓ Found 0 date picker elements
+  ✓  19 [chromium] › e2e-tests.spec.ts:269:3 › LastMinute App - E2E & Regression Testing › 6.3: Test lead time/delivery date selection (133ms)
+✓ Admin path accessible: /admin
+  ✓  20 [chromium] › e2e-tests.spec.ts:284:3 › LastMinute App - E2E & Regression Testing › 7.1: Check for admin access (133ms)
+✓ Found 0 dashboard elements
+  ✓  21 [chromium] › e2e-tests.spec.ts:302:3 › LastMinute App - E2E & Regression Testing › 7.2: Check admin dashboard elements (84ms)
+✓ /api/menu status: 400
+  ✓  22 [chromium] › e2e-tests.spec.ts:317:3 › LastMinute App - E2E & Regression Testing › 8.1: Test /api/menu endpoint (79ms)
+✓ /api/branches status: 200
+  ✓  23 [chromium] › e2e-tests.spec.ts:329:3 › LastMinute App - E2E & Regression Testing › 8.2: Test /api/branches endpoint (79ms)
+✓ /api/catalogue status: 401
+  ✓  24 [chromium] › e2e-tests.spec.ts:336:3 › LastMinute App - E2E & Regression Testing › 8.3: Test /api/catalogue endpoint (111ms)
+✓ /api/pickup-slots status: 400
+  ✓  25 [chromium] › e2e-tests.spec.ts:343:3 › LastMinute App - E2E & Regression Testing › 8.4: Test /api/pickup-slots endpoint (50ms)
+✓ Page load time: 625ms
+  ✓  26 [chromium] › e2e-tests.spec.ts:353:3 › LastMinute App - E2E & Regression Testing › 9.1: Measure page load time (662ms)
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✘  27 [chromium] › e2e-tests.spec.ts:364:3 › LastMinute App - E2E & Regression Testing › 9.2: Check for memory leaks (page size) (288ms)
+Starting comprehensive E2E test suite...
+✓ Total network requests: 22
+  ✓  28 [chromium] › e2e-tests.spec.ts:373:3 › LastMinute App - E2E & Regression Testing › 9.3: Count network requests (2.1s)
+✓ Mobile viewport width: 375px
+  ✓  29 [chromium] › e2e-tests.spec.ts:388:3 › LastMinute App - E2E & Regression Testing › 10.1: Test mobile viewport (iPhone) (186ms)
+✓ Tablet viewport loaded successfully
+  ✓  30 [chromium] › e2e-tests.spec.ts:396:3 › LastMinute App - E2E & Regression Testing › 10.2: Test tablet viewport (iPad) (101ms)
+✓ Desktop viewport loaded successfully
+  ✓  31 [chromium] › e2e-tests.spec.ts:403:3 › LastMinute App - E2E & Regression Testing › 10.3: Test desktop viewport (110ms)
+✓ App handles API responses correctly
+  ✓  32 [chromium] › e2e-tests.spec.ts:413:3 › LastMinute App - E2E & Regression Testing › 11.1: Test handling of empty/null responses (112ms)
+  ✓  33 [chromium] › e2e-tests.spec.ts:425:3 › LastMinute App - E2E & Regression Testing › 11.2: Test special characters in search (127ms)
+  ✓  34 [chromium] › e2e-tests.spec.ts:439:3 › LastMinute App - E2E & Regression Testing › 11.3: Test rapid form submissions (135ms)
+✓ XSS protection: 0/3 blocked
+  ✓  35 [chromium] › e2e-tests.spec.ts:456:3 › LastMinute App - E2E & Regression Testing › 12.1: Check for XSS vulnerabilities (73ms)
+✓ Found 0 CSRF/token inputs
+  ✓  36 [chromium] › e2e-tests.spec.ts:479:3 › LastMinute App - E2E & Regression Testing › 12.2: Check for CSRF tokens (128ms)
+✓ Security headers found: none
+
+================================================================================
+E2E TEST SUITE COMPLETED
+================================================================================
+
+Please review the logs above for detailed results.
+  ✓  37 [chromium] › e2e-tests.spec.ts:490:3 › LastMinute App - E2E & Regression Testing › 12.3: Check for sensitive headers (108ms)
+
+
+  1) [chromium] › e2e-tests.spec.ts:364:3 › LastMinute App - E2E & Regression Testing › 9.2: Check for memory leaks (page size) 
+
+    TypeError: page.metrics is not a function
+
+      367 |     await page.goto(BASE_URL);
+      368 |     
+    > 369 |     const metrics = await page.metrics();
+          |                                ^
+      370 |     console.log(`✓ Memory usage: ${(metrics.JSHeapUsedSize / 1024 / 1024).toFixed(2)}MB`);
+      371 |   });
+      372 |
+        at /Users/vinodbandaru/Documents/Lastminute 2/e2e-tests.spec.ts:369:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-9.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-5.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-14.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-10.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-8.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #8: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-12.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #9: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-13.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #10: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-11.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #11: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-15.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #12: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-18.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #13: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-17.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #14: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-7.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #15: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-19.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #16: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-6.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #17: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-23.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #18: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-22.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #19: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-21.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #20: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #21: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-25.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #22: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-20.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #23: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-24.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #24: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-16.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #25: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-26.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #26: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #27: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/test-failed-27.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/error-context.md
+
+    Error Context: test-results/e2e-tests-LastMinute-App---550b8-for-memory-leaks-page-size--chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e-tests.spec.ts:364:3 › LastMinute App - E2E & Regression Testing › 9.2: Check for memory leaks (page size) 
+  36 passed (12.2s)

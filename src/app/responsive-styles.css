@@ -1,0 +1,393 @@
+/* Mobile-First Responsive Styles */
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Mobile: 390px - 767px */
+@media (max-width: 767px) {
+  /* Layout */
+  .app-shell {
+    padding: 0 4vw 20px;
+  }
+
+  /* Header & Navigation */
+  .topbar {
+    min-height: 70px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand-group,
+  .header-actions {
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .header-location select {
+    max-width: 100px;
+    font-size: 11px;
+  }
+
+  .install-button {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .account-trigger {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .account-panel {
+    width: calc(100vw - 24px);
+    padding: 12px;
+  }
+
+  /* Login Layout */
+  .login-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 20px 4vw 40px;
+    min-height: auto;
+  }
+
+  .welcome h1,
+  .dashboard-heading h1 {
+    font-size: clamp(28px, 5vw, 36px);
+  }
+
+  .welcome > p:not(.eyebrow) {
+    max-width: 100%;
+  }
+
+  .feature-points {
+    flex-direction: column;
+    gap: 15px;
+    font-size: 10px;
+  }
+
+  .login-card {
+    padding: clamp(16px, 3vw, 24px);
+  }
+
+  .login-card h2 {
+    font-size: 24px;
+  }
+
+  /* Forms */
+  .form-stack {
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .form-stack input,
+  .dashboard-heading select {
+    height: 44px; /* Touch target minimum */
+    padding: 0 12px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .primary-button {
+    min-height: 44px; /* Touch target minimum */
+    padding: 12px 16px;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  /* Dashboard */
+  .dashboard {
+    padding: 30px 0 15px;
+  }
+
+  .dashboard-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: clamp(24px, 5vw, 32px);
+  }
+
+  .dashboard-heading select {
+    width: 100%;
+    min-width: auto;
+  }
+
+  /* Tabs */
+  .tabs {
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .tabs button {
+    padding: 10px 1px;
+    font-size: 12px;
+  }
+
+  /* Store Navigation */
+  .store-nav {
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .store-nav button {
+    padding: 8px 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .store-nav-icon {
+    display: block; /* Show menu icon on mobile */
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Hero Section */
+  .store-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .store-hero-copy {
+    padding: 0;
+  }
+
+  .store-hero h1 {
+    font-size: clamp(24px, 5vw, 32px);
+  }
+
+  .store-hero p:not(.eyebrow) {
+    font-size: 13px;
+    margin: 12px 0 15px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .primary-button {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .hero-deals {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .store-hero-image {
+    min-height: 250px;
+    margin-top: 15px;
+  }
+
+  /* Menu */
+  .menu-heading {
+    margin: 20px 0 12px;
+  }
+
+  .menu-heading h2 {
+    font-size: clamp(24px, 5vw, 28px);
+  }
+
+  .menu-heading p:not(.eyebrow) {
+    font-size: 12px;
+  }
+
+  .menu-filters {
+    gap: 8px;
+  }
+
+  .menu-filters input {
+    height: 44px; /* Touch target minimum */
+    padding: 0 12px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .category-filters {
+    gap: 6px;
+  }
+
+  /* Product Layout */
+  .product-layout {
+    padding: 15px 0;
+  }
+
+  /* QA Demo */
+  .qa-demo {
+    padding: clamp(16px, 3vw, 24px);
+  }
+
+  .qa-demo-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .qa-demo-heading h2 {
+    font-size: clamp(20px, 4vw, 24px);
+  }
+
+  .qa-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .qa-demo-grid button {
+    padding: 14px;
+  }
+}
+
+/* Tablet: 768px - 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Layout */
+  .app-shell {
+    padding: 0 5vw 25px;
+  }
+
+  /* Login Layout */
+  .login-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 30px 5vw 50px;
+  }
+
+  .welcome h1,
+  .dashboard-heading h1 {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  /* Forms */
+  .form-stack input,
+  .dashboard-heading select {
+    height: 44px; /* Touch target minimum */
+  }
+
+  .primary-button {
+    min-height: 44px; /* Touch target minimum */
+  }
+
+  /* Tabs */
+  .tabs {
+    gap: 20px;
+  }
+
+  /* Hero Section */
+  .store-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .store-hero h1 {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  /* QA Demo */
+  .qa-demo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 1024px and up */
+@media (min-width: 1024px) {
+  /* Forms - standard size */
+  .form-stack input,
+  .dashboard-heading select {
+    height: 47px;
+  }
+
+  .primary-button {
+    display: inline-block;
+    width: auto;
+  }
+
+  /* Tabs */
+  .tabs {
+    gap: 25px;
+  }
+
+  /* QA Demo */
+  .qa-demo-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* ============================================
+   UNIVERSAL RESPONSIVE STYLES
+   ============================================ */
+
+/* Touch targets - all buttons */
+button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  min-height: 44px;
+  font-size: 16px; /* Prevents zoom on iOS */
+}
+
+/* No horizontal scroll */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Flexible images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container queries - future enhancement */
+@supports (container-type: inline-size) {
+  .container {
+    container-type: inline-size;
+  }
+}
+
+/* Print styles */
+@media print {
+  .topbar,
+  .footer,
+  .install-button,
+  .account {
+    display: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .login-card,
+  .qa-demo,
+  .store-hero {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

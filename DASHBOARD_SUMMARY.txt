@@ -1,0 +1,107 @@
+================================================================================
+        BAKERY MANAGER PRE-ORDERS DASHBOARD - IMPLEMENTATION COMPLETE
+================================================================================
+
+DASHBOARD PAGE (/admin/preorders)
+├── Status Tabs (5 categories with live counts)
+│   ├── Pending Quotation (yellow) - Needs manager approval
+│   ├── Awaiting Payment (orange) - Quote approved, waiting payment
+│   ├── Confirmed (blue) - Payment received
+│   ├── Ready for Pickup (green) - Order prepared
+│   └── Completed (gray) - Order collected
+│
+├── Order Cards Display
+│   ├── Customer Info (name, phone, email)
+│   ├── Order Details (type, pickup date)
+│   ├── Financial Info (total, advance due/paid, balance)
+│   ├── Item Breakdown (name, quantity, unit price)
+│   ├── Custom Notes
+│   └── Action Buttons (Review Quotation, View Details)
+│
+└── Empty State Messaging
+    └── Context-aware messages per status
+
+QUOTATION REVIEW MODAL
+├── Sections
+│   ├── Header (customer name, close button)
+│   ├── Customer Info (phone, email, pickup date, type)
+│   ├── Items List (shows all items with pricing)
+│   ├── Design Reference (for custom cakes - shows image)
+│   ├── Bulk Order Info (shows qty, recommends discounts)
+│   └── Pricing Editor
+│       ├── Final Price (editable)
+│       ├── Advance Due (editable)
+│       └── Balance Due (calculated)
+│
+├── Action Buttons
+│   ├── Approve ✓ (green)
+│   │   └── Updates status to awaiting_payment
+│   ├── Revise ◇ (orange)
+│   │   └── Requests customer to resubmit
+│   └── Reject ✕ (red)
+│       └── Opens reason input field
+│
+└── Error Handling
+    └── Shows validation errors, server errors
+
+API ENDPOINTS
+├── GET /api/admin/preorders
+│   ├── Lists pre-orders by status/branch
+│   └── Branch-scoped access control
+│
+├── POST /api/admin/preorders/{id}/approve
+│   ├── Input: final_price (paise), advance_due (paise)
+│   ├── Action: Updates status → awaiting_payment
+│   └── Log: Creates audit event
+│
+├── POST /api/admin/preorders/{id}/revise
+│   ├── Input: final_price, advance_due, message (optional)
+│   ├── Action: Sets revision_requested flag
+│   └── Log: Creates audit event
+│
+└── POST /api/admin/preorders/{id}/reject
+    ├── Input: reason (required)
+    ├── Action: Updates status → rejected
+    └── Log: Creates audit event
+
+SECURITY & ACCESS CONTROL
+├── Authentication Required
+│   └── All endpoints validate user is logged in
+├── Role-Based Access
+│   └── Only admin/manager roles can access
+├── Branch Isolation
+│   └── Managers only see their branch's pre-orders
+└── Audit Trail
+    └── All actions logged with user ID and timestamp
+
+INTEGRATION
+├── Admin Navigation
+│   ├── Sidebar: "Pre-Orders" link
+│   └── Dashboard: "Manage Pre-Orders" quick action
+├── Database
+│   ├── Reads from: preorders, users
+│   └── Writes to: preorders, preorder_events
+└── Status Flow
+    pending_quotation → awaiting_payment → confirmed → ready_for_pickup → completed
+                   ↘ rejected
+                   ↘ pending_quotation (after revision)
+
+FILES CREATED (7 total)
+├── Dashboard UI
+│   ├── src/app/admin/preorders/page.tsx (main dashboard)
+│   └── src/components/admin/QuotationModal.tsx (modal)
+├── API Routes
+│   ├── src/app/api/admin/preorders/route.ts (list)
+│   ├── src/app/api/admin/preorders/[id]/approve/route.ts
+│   ├── src/app/api/admin/preorders/[id]/revise/route.ts
+│   └── src/app/api/admin/preorders/[id]/reject/route.ts
+├── Documentation
+│   └── PREORDERS_DASHBOARD_README.md
+
+FILES MODIFIED (2 total)
+├── src/app/admin/layout.tsx (added "Pre-Orders" nav link)
+└── src/app/admin/page.tsx (added quick action card)
+
+BUILD STATUS: ✓ SUCCESS (no new TypeScript errors)
+
+================================================================================

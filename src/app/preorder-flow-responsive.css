@@ -1,0 +1,311 @@
+/* Preorder Flow Mobile Responsive Styles */
+
+/* ============================================
+   MOBILE: 390px - 767px
+   ============================================ */
+@media (max-width: 767px) {
+  .preorder-modal-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+
+  .preorder-modal-content {
+    width: 100%;
+    max-height: 95vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+  }
+
+  /* Grid Layout - Mobile Single Column */
+  .preorder-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Categories - Horizontal Scroll on Mobile */
+  .preorder-categories {
+    display: flex !important;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    margin-bottom: 20px;
+  }
+
+  .preorder-categories > button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    font-size: 13px;
+  }
+
+  /* Products Grid - 2 Columns on Mobile */
+  .preorder-products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    padding: 0 !important;
+  }
+
+  .preorder-products-grid > div {
+    padding: 10px !important;
+  }
+
+  /* Right Sidebar (Basket) - Full Width on Mobile */
+  .preorder-basket {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    border-top: 1px solid var(--line);
+    padding: 15px;
+    margin: 0 -20px -20px;
+    display: grid !important;
+    gap: 12px;
+  }
+
+  /* Quantity Controls - Larger Buttons */
+  .quantity-control {
+    display: flex !important;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quantity-control button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+  }
+
+  .quantity-control input {
+    min-height: 44px !important;
+    text-align: center;
+    width: 50px;
+    font-size: 16px;
+  }
+
+  /* Buttons - Full Width on Mobile */
+  .preorder-action-buttons {
+    display: grid;
+    gap: 12px;
+  }
+
+  .preorder-action-buttons button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Form Fields - Mobile Optimized */
+  .preorder-form-field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .preorder-form-field input,
+  .preorder-form-field select,
+  .preorder-form-field textarea {
+    min-height: 44px;
+    padding: 12px;
+    font-size: 16px; /* Prevents iOS zoom */
+  }
+
+  /* Progress Bar - Responsive */
+  .progress-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar > div {
+    height: 3px;
+  }
+
+  /* Step Content - Mobile Optimized */
+  .preorder-step {
+    padding: 20px 0;
+  }
+
+  /* Accordion/Expandable Sections */
+  .accordion-toggle {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .accordion-content {
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 12px;
+  }
+}
+
+/* ============================================
+   TABLET: 768px - 1023px
+   ============================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Grid Layout - 2 Columns */
+  .preorder-grid {
+    display: grid !important;
+    grid-template-columns: 150px 1fr 180px !important;
+    gap: 20px !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+  }
+
+  /* Products Grid - 3 Columns on Tablet */
+  .preorder-products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 15px !important;
+  }
+
+  /* Buttons - Standard Size */
+  .preorder-action-buttons button {
+    min-height: 44px;
+  }
+
+  /* Form Fields */
+  .preorder-form-field input,
+  .preorder-form-field select,
+  .preorder-form-field textarea {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   DESKTOP: 1024px and up
+   ============================================ */
+@media (min-width: 1024px) {
+  /* Grid Layout - 3 Columns (Original) */
+  .preorder-grid {
+    display: grid !important;
+    grid-template-columns: 220px 1fr 320px !important;
+    gap: 32px !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 40px 32px !important;
+  }
+
+  /* Products Grid - 4+ Columns */
+  .preorder-products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  /* Categories - Vertical Stack on Desktop */
+  .preorder-categories {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Buttons - Regular Size */
+  .preorder-action-buttons button {
+    display: inline-block;
+    width: auto;
+    min-height: 44px;
+  }
+}
+
+/* ============================================
+   UNIVERSAL STYLES
+   ============================================ */
+
+/* All Interactive Elements */
+.preorder-grid * {
+  box-sizing: border-box;
+}
+
+/* Prevent Horizontal Scroll */
+.preorder-container {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Images Responsive */
+.preorder-product-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Inputs & Selects */
+input,
+select,
+textarea {
+  width: 100%;
+  font-family: inherit;
+}
+
+/* Touch States */
+@media (hover: none) and (pointer: coarse) {
+  /* Mobile/Touch Styles */
+  .preorder-grid > div {
+    padding: 15px;
+  }
+
+  .preorder-products-grid > div:active {
+    opacity: 0.9;
+  }
+
+  button:active {
+    opacity: 0.8;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .preorder-modal-wrapper,
+  .preorder-basket {
+    display: none;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .preorder-modal-content {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .preorder-products-grid > div {
+    background: #2a2a2a;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
